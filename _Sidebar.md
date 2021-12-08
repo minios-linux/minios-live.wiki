@@ -1,1 +1,1 @@
-Slax on CD/DVD
+https://minios.ru
