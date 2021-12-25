@@ -24,5 +24,6 @@ Boot parameters (also known as cheatcodes) are used to affect the boot process o
 |ssh|Enable ssh.|ssh|
 |ssh_key=|The name of the ssh public key file, which should be located in the system folder on the media (along with the main .sb modules). By default, the system looks for a file named **authorized_keys**.|ssh_key=my_public_keys|
 |cloud|Special mode to run as a cloud-init host.|cloud|
+|hide_credentials|Hide credentials displayed as a prompt in the console at system startup.|hide_credentials|
 
 Separate commands by space. See manual pages man bootparam for more cheatcodes common for all Linuxes.
