@@ -22,7 +22,7 @@ Boot parameters (also known as cheatcodes) are used to affect the boot process o
 |||default_target=multi-user|
 |||default_target=emergency|
 |enable_services=|Enable services on boot.|enable_services=ssh,firewalld|
-|disable_services=|Disableservices on boot.|disable_services=docker|
+|disable_services=|Disable services on boot.|disable_services=docker|
 |ssh_key=|The name of the ssh public key file, which should be located in the system folder on the media (along with the main .sb modules). By default, the system looks for a file named **authorized_keys**.|ssh_key=my_public_keys|
 |cloud|Special mode to run as a cloud-init host.|cloud|
 |hide_credentials|Hide credentials displayed as a prompt in the console at system startup.|hide_credentials|
