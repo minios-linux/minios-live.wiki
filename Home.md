@@ -1,1 +1,1 @@
-Welcome to the minios-live wiki!
+Welcome to the MiniOS wiki!
