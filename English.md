@@ -1,0 +1,2 @@
+* [Install MiniOS on hard disk or USB flash drive](https://github.com/crim50n/minios-live/wiki/Install-MiniOS-on-hard-disk-or-USB-flash-drive)
+* [Command line parameters (cheatcodes)](https://github.com/crim50n/minios-live/wiki/Command-line-parameters-(cheatcodes))
