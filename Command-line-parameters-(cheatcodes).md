@@ -24,6 +24,9 @@ Boot parameters (also known as cheatcodes) are used to affect the boot process o
 |enable_services=|Enable services on boot.|enable_services=ssh,firewalld|
 |disable_services=|Disable services on boot.|disable_services=docker|
 |ssh_key=|The name of the ssh public key file, which should be located in the system folder on the media (along with the main .sb modules). By default, the system looks for a file named **authorized_keys**.|ssh_key=my_public_keys|
+|scripts=|Scripts are run when the multi-user target (init 3) is reached. To run scripts, they must be located in the minios/scripts folder. The scripts variable can be set to interactive, background, or false. By default, when scripts are found in the specified folder, the system only boots up to the multi-user target, after which it interactively runs the scripts in alphabetical order. With scripts=background, the system boots as usual, scripts are executed in the background. When scripts=false, scripts are not loaded, even if they are located in the scripts folder.|scripts=interactive|
+|||scripts=background|
+|||scripts=false|
 |cloud|Special mode to run as a cloud-init host.|cloud|
 |hide_credentials|Hide credentials displayed as a prompt in the console at system startup.|hide_credentials|
 
