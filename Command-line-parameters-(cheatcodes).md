@@ -1,4 +1,3 @@
-### This article is relevant for scripts version 2.1.
 Boot parameters (also known as cheatcodes) are used to affect the boot process of MiniOS. Some of them are common for all Linuxes, others are specific for MiniOS only. You can use them to disable desired kind of hardware detection, to start MiniOS from hard drive, etc. To use cheatcodes with syslinux, press `Esc` key to activate boot menu during MiniOS startup as usual, and when you see the boot menu, press `Tab`, edit the boot parameters, then press Enter. For grub, press `E` to edit, then `F10` to boot. A command line will appear at the bottom of the screen, which you can edit or add new boot parameters at the end. Some grub options cannot be changed interactively. To change them, edit `boot/grub/grub.cfg`.
 
 |Cheatcode    |Meaning	    |Example      |
