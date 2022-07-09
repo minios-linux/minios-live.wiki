@@ -6,8 +6,8 @@ Boot parameters (also known as cheatcodes) are used to affect the boot process o
 |||from=/Downloads/minios.iso
 |||from=http://domain.com/minios.iso
 |noload=|Disable loading of particular .sb modules specify as regular expression.|noload=04-xfce-apps
-|||noload=xfce-apps\|browser
-|||noload=04\|05
+|||noload=xfce-apps\,browser
+|||noload=04\,05
 |nosound|Mute sound on startup.|nosound
 |toram|Activate Copy to RAM feature.|minios.flags=toram
 |perch|Activate Persistent Changes feature.|minios.flags=toram,perch
