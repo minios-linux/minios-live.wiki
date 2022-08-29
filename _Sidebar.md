@@ -1,1 +1,1 @@
-https://minios.ru
+https://minios.dev
