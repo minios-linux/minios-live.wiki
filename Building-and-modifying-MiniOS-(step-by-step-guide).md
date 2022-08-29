@@ -1,6 +1,6 @@
 # Building and modifying MiniOS (step by step guide)
 
-#### First steps
+## First steps
 
 To complete all the steps, you will need a workstation with **Debian 11**/**Ubuntu 20.04** installed, or any distribution with **Docker** installed. First, let's look at building pre-configured MiniOS variants.
 
@@ -8,14 +8,14 @@ To complete all the steps, you will need a workstation with **Debian 11**/**Ubun
 git clone --depth=1 https://github.com/minios-linux/minios-live.git
 ```
 
-###### For Debian 11/Ubuntu 20.04
+#### For Debian 11/Ubuntu 20.04
 
 ```
 cd minios-live
 ./install -
 ```
 
-###### For Docker
+#### For Docker
 
 ```
 cd minios-live/docker
@@ -41,13 +41,13 @@ INITRD_TYPE="wird"
 
 Run build after editing
 
-###### For Debian 11/Ubuntu 20.04
+#### For Debian 11/Ubuntu 20.04
 
 ```
 ./install -
 ```
 
-###### For Docker
+#### For Docker
 
 ```
 docker run -it --name mlc --privileged --device-cgroup-rule='b 7:* rmw' -v /dev:/dev -v /home/username/build:/build local/mlc /build/ minios-live/install-
@@ -55,13 +55,13 @@ docker run -it --name mlc --privileged --device-cgroup-rule='b 7:* rmw' -v /dev:
 
 As a result, you should get MiniOS Minimum based on Debian 10, compressed by lz4 with initrd UIRD.
 
-#### Modification
+## Modification
 
-##### Base system modification
+### Base system modification
 
 The base system **00-core** is built from scripts located in **minios-live/linux-live/basesystem/00-core**, where you can find package lists for each build option and change them (part of packages installed by the **install** script, since the same package may have different names in different distributions). The **rootcopy-install** folder is also located there, the data from it is automatically copied to the system before installation starts. To copy data to the system after installation, create a **rootcopy-postinstall** folder and place the data in it. At the very end, the **postinstall** script is executed.
 
-##### Modifying/creating modules
+### Modifying/creating modules
 
 The scripts from which the modules are assembled are located in **minios-live/linux-live/scripts**, you cannot change the names of modules 00-09. The names of the build scripts, package lists and folders are the same as for the base system, but now the **build** script is added to them. It specifies the operations of building software from source codes, this script is executed after **install**. In this case, the data obtained after the execution of **install** is stored in the **squashfs-root** folder. After assembling the software, the compiled files must be copied to this folder, at the end of the script, you must add these lines
 
@@ -83,7 +83,7 @@ cp -r 10-galculator 10-openshot
 
 replace **packages.list** galculator with openshot.
 
-##### Building the system with the inclusion of its modules
+### Building the system with the inclusion of its modules
 
 The building of the system with modules is carried out from folders in **minios-live/linux-live/modules**, where there are links to script folders from which modules are built. In **minios-live/linux-live/modules** there is a script **create\_symlinks.sh** that can be used to create a module structure. For example, we want to build MiniOS with Chromium instead of Firefox, for this we need to edit **create\_symlinks.sh**.
 
@@ -109,7 +109,7 @@ done
 
 Then run the script: `create_symlinks.sh xfce-chromium` change **DESKTOP\_ENVIRONMENT** in **buildconfig** to xfce-chromium. Note to keep "xfce" if you are using XFCE in the system variant name.
 
-##### Building modules for the built system
+### Building modules for the built system
 
 Let's say you've just built a system and you need to make changes to a module. In the folder **minios-live/build/bullseye-standard-amd64/image/minios** (for other options, the folder may be called differently), delete the module and all modules that are alphabetically located after it, then run the build:
 `./install build_modules -`
