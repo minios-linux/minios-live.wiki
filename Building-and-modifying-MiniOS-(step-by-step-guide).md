@@ -4,7 +4,7 @@
 
 To complete all the steps, you will need a workstation with **Debian 11**/**Ubuntu 20.04** installed, or any distribution with **Docker** installed. First, let's look at building pre-configured MiniOS variants.
 
-```
+```tpl
 git clone --depth=1 https://github.com/minios-linux/minios-live.git
 ```
 
