@@ -8,14 +8,14 @@
 git clone --depth=1 https://github.com/minios-linux/minios-live.git
 ```
 
-##### Для Debian 11/Ubuntu 20.04
+### Для Debian 11/Ubuntu 20.04
 
 ```
 cd minios-live
 ./install -
 ```
 
-##### Для Docker
+### Для Docker
 
 ```
 cd minios-live/docker
@@ -41,13 +41,13 @@ INITRD_TYPE="uird"
 
 После редактирования запустите сборку
 
-##### Для Debian 11/Ubuntu 20.04
+### Для Debian 11/Ubuntu 20.04
 
 ```
 ./install -
 ```
 
-##### Для Docker
+### Для Docker
 
 ```
 docker run -it --name mlc --privileged --device-cgroup-rule='b 7:* rmw' -v /dev:/dev -v /home/username/build:/build local/mlc /build/minios-live/install -
