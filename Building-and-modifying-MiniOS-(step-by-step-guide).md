@@ -8,14 +8,14 @@ To complete all the steps, you will need a workstation with **Debian 11**/**Ubun
 git clone --depth=1 https://github.com/minios-linux/minios-live.git
 ```
 
-#### For Debian 11/Ubuntu 20.04
+### For Debian 11/Ubuntu 20.04
 
 ```
 cd minios-live
 ./install -
 ```
 
-#### For Docker
+### For Docker
 
 ```
 cd minios-live/docker
@@ -41,13 +41,13 @@ INITRD_TYPE="wird"
 
 Run build after editing
 
-#### For Debian 11/Ubuntu 20.04
+### For Debian 11/Ubuntu 20.04
 
 ```
 ./install -
 ```
 
-#### For Docker
+### For Docker
 
 ```
 docker run -it --name mlc --privileged --device-cgroup-rule='b 7:* rmw' -v /dev:/dev -v /home/username/build:/build local/mlc /build/ minios-live/install-
