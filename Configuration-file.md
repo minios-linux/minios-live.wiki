@@ -16,6 +16,7 @@ SCRIPTS="true"
 HIDE_CREDENTIALS="false"
 AUTOLOGIN="true"
 SYSTEM_TYPE="puzzle"
+EXPORT_LOGS="false"
 CORE_BUNDLE_PREFIX="00-core"
 BEXT="sb"
 ```
@@ -49,6 +50,7 @@ AUTOLOGIN
 | HIDE\_CREDENTIALS | Hide credentials displayed as tooltip in tty. Disabled by default. | HIDE\_CREDENTIALS=false | <ul><li>MiniOS Live Kit</li></ul><ul><li>Slax Live Kit</li></ul><ul><li>UIRD</li></ul> |
 | AUTOLOGIN | Enable/disable automatic login. Enabled by default. | AUTOLOGIN=true | <ul><li>MiniOS Live Kit</li></ul><ul><li>Slax Live Kit</li></ul><ul><li>UIRD</li></ul> |
 | SYSTEM\_TYPE | Select the operating mode of the system. If you plan to install software exclusively by modules, you must use "puzzle", if you want to install software using apt, then "classic". The default setting is "puzzle". | SYSTEM\_TYPE=puzzle<br>SYSTEM\_TYPE=classic | <ul><li>MiniOS Live Kit</li></ul><ul><li>Slax Live Kit</li></ul><ul><li>UIRD</li></ul> |
+| EXPORT_LOGS | If true, when booting from a writable media, MiniOS logs are copied to the minios/logs folder during boot. The default value is "false" | EXPORT_LOGS="false" | <ul><li>MiniOS Live Kit</li></ul><ul><li>Slax Live Kit</li></ul><ul><li>UIRD</li> |
 | CORE\_BUNDLE\_PREFIX | A service parameter that tells utilities in the system the name of the module with the base system. | CORE\_BUNDLE\_PREFIX=00-core | <ul><li>MiniOS Live Kit</li></ul><ul><li>Slax Live Kit</li></ul><ul><li>UIRD</li></ul> |
 | BEXT | A service parameter that indicates to utilities in the system the extension in the module file name. | BEXT=sb | <ul><li>MiniOS Live Kit</li></ul><ul><li>Slax Live Kit</li></ul><ul><li>UIRD</li></ul> |
 
