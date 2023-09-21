@@ -16,7 +16,7 @@ Boot parameters (kernel parameters) are used to influence the MiniOS boot proces
 | user\_name= | User name. If you specify the user name <strong>root</strong>, then the user profile will not be created, the **user\_password** parameter will be ignored. In the current version, this parameter can be equal to either <strong>root</strong> or <strong>live</strong>. | user\_name=live |
 | user\_password= | User password. | user\_password=evil |
 | host\_name= | System host name. | host\_name=minios |
-| default\_target= | Systemd target. You can learn more about systemd targets [here](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_basic_system_settings/working-with-systemd-targets_configuring-basic-system-settings). | default\_target=graphical<br>default\_target=multi-user<br>default\_target=emergency |
+| default\_target= | Systemd target. You can learn more about systemd targets [here](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_basic_system_settings/working-with-systemd-targets_configuring-basic-system-settings). | default\_target=graphical<br>default\_target=multi-user<br>default\_target=rescue |
 | enable\_services= | Enable services at boot. | enable\_services=ssh,firewalld |
 | disable\_services= | Disable services at boot. | disable\_services=docker |
 | ssh\_key= | Name of the ssh public key file that must be located in the system folder on the media (along with the main .sb modules). By default, the system looks for a file named <strong>authorized_keys</strong>. | ssh_key=my_public_keys |
