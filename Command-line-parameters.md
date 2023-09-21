@@ -4,10 +4,11 @@ Boot parameters (kernel parameters) are used to influence the MiniOS boot proces
 
 | Option | Value | Example |
 | ------- | -------- | ------ |
-| from= | Load MiniOS data from a specified directory, device, or even an ISO file. | from=/minios/<br>from=/dev/sr0/minios<br>from=/Downloads/minios.iso<br>from=http://domain.com/minios.iso |
-| noload= | Disable loading of certain .sb modules specified as a regular expression. | noload=04-xfce-apps<br>noload=xfce-apps,browser<br>noload=04,05 |
+| from= | Load MiniOS data from a specified directory, device, or even an ISO file. | from=/minios/<br>from=/dev/sr0/minios<br>from=/dev/disk/by-label/MyFlash/minios<br>from=/Downloads/minios.iso<br>from=http://domain.com/minios.iso<br>from=ask<br>from=ask/customdir |
+| load= | Enable loading of certain .sb modules specified as a regular expression. | load=00-core<br>load=core,minios,kernel,firmware<br>load=00,01,02<br>load=00-03 |
+| noload= | Disable loading of certain .sb modules specified as a regular expression. | noload=05-xfce-apps<br>noload=xfce-apps,firefox<br>noload=05,06<br>noload=04-06 |
 | nosound | Disable sound at startup (used only in the Fluxbox environment variant). | nosound |
-| perchdir= | Select a profile or perform an action with a profile. Can take as a value the profile number or the values resume (resume previous session), new (start new session), ask (select session at startup). If the perchdir option is missing, the loading will be performed in "clean" mode. | perchdir=1<br>perchdir=resume<br>perchdir=new<br>perchdir=ask |
+| perchdir= | Select a profile or perform an action with a profile. Can take as a value the profile number or the values resume (resume previous session), new (start new session), ask (select session at startup). If the perchdir option is missing, the loading will be performed in "clean" mode. | perchdir=1<br>perchdir=resume<br>perchdir=new<br>perchdir=ask<br>perchdir=/dev/sda1/changes<br>perchdir=/dev/disk/by-label/MyFlash/changes<br>perchdir=askdisk<br>perchdir=askdisk/customdir |
 | toram | Activate the copy to RAM function. | toram |
 | text | Disable X startup and remain only in text console. | text |
 | debug | Enable debugging when starting MiniOS. | debug |
