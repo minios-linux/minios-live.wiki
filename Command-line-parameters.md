@@ -4,7 +4,7 @@ Boot parameters (kernel parameters) are used to influence the MiniOS boot proces
 
 | Option | Value | Example |
 | ------- | -------- | ------ |
-| from= | Load MiniOS data from a specified directory, device, or even an ISO file. | from=/minios/<br>from=/dev/sr0/minios<br>from=/dev/disk/by-label/MyFlash/minios<br>from=/Downloads/minios.iso<br>from=http://domain.com/minios.iso<br>from=ask<br>from=ask/customdir |
+| from= | Load MiniOS data from a specified directory, device, or even an ISO file. | from=/minios/<br>from=/Downloads/minios.iso<br>from=http://domain.com/minios.iso<br>from=/dev/sr0/minios<br>from=/dev/disk/by-label/MyFlash/minios<br>from=ask<br>from=ask/customdir |
 | load= | Enable loading of certain .sb modules specified as a regular expression. | load=00-core<br>load=core,minios,kernel,firmware<br>load=00,01,02<br>load=00-03 |
 | noload= | Disable loading of certain .sb modules specified as a regular expression. | noload=05-xfce-apps<br>noload=xfce-apps,firefox<br>noload=05,06<br>noload=04-06 |
 | nosound | Disable sound at startup (used only in the Fluxbox environment variant). | nosound |
