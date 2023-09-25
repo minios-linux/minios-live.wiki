@@ -9,9 +9,14 @@ Boot parameters (kernel parameters) are used to influence the MiniOS boot proces
 | noload= | Disable loading of certain .sb modules specified as a regular expression. | noload=05-xfce-apps<br>noload=xfce-apps,firefox<br>noload=05,06<br>noload=04-06 |
 | nosound | Disable sound at startup (used only in the Fluxbox environment variant). | nosound |
 | perchdir= | Select a profile or perform an action with a profile. Can take as a value the profile number or the values resume (resume previous session), new (start new session), ask (select session at startup). If the perchdir option is missing, the loading will be performed in "clean" mode. | perchdir=1<br>perchdir=resume<br>perchdir=new<br>perchdir=ask<br>perchdir=/dev/sda1/changes<br>perchdir=/dev/disk/by-label/MyFlash/changes<br>perchdir=askdisk<br>perchdir=askdisk/customdir |
+| perchsize= | The size of the DynFileFS virtual file system, which is used to store data on non-Linux file systems such as FAT32 and NTFS. By default, a 16 GB file system is created. If your disk is smaller, you should specify the required size in MB in the bootloader configuration file. | perchsize=4000<br>perchsize=32000 |
+| dynfilefs | Force DynFileFS permanent change files even on Linux filesystems. | dynfilefs |
 | toram | Activate the copy to RAM function. | toram |
 | text | Disable X startup and remain only in text console. | text |
 | debug | Enable debugging when starting MiniOS. | debug |
+| nozram | Disable zram swap. | nozram |
+| zramsize= | Specify zram swap size in MB. | zramsize=512<br>zramsize=2048 |
+| zramcomp= | Specify zram compression type. For Debian 12, the available options are: lzo lzo-rle lz4 lz4hc zstd, default is lzo-rle. | zramcomp=lzo<br>zramcomp=lz4 |
 | root\_password= | Root user password. | root\_password=toor |
 | user\_name= | User name. If you specify the user name <strong>root</strong>, then the user profile will not be created, the **user\_password** parameter will be ignored. In the current version, this parameter can be equal to either <strong>root</strong> or <strong>live</strong>. | user\_name=live |
 | user\_password= | User password. | user\_password=evil |
