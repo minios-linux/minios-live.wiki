@@ -1,4 +1,8 @@
-## MiniOS configuration file
+# MiniOS configuration file
+
+- [MiniOS configuration file](#minios-configuration-file)
+  - [Description of parameters](#description-of-parameters)
+  - [Important!](#important)
 
 MiniOS differs from most classic flash distributions in that some parameters can be set before boot in a fairly simple configuration file `minios/minios.conf`, which minimizes the amount of work required when creating your own modules to create embedded systems. Optionally, some of the parameters can be set in the boot parameters. Boot options take precedence over the configuration file. Some parameters in this file are service ones and it is better not to change them. Below is an example of a standard configuration file:
 

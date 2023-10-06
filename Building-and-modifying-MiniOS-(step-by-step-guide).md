@@ -1,21 +1,33 @@
 # Building and modifying MiniOS (step by step guide)
 
+- [Building and modifying MiniOS (step by step guide)](#building-and-modifying-minios-step-by-step-guide)
+  - [First steps](#first-steps)
+    - [Running the build in Debian 12/Ubuntu 22.04](#running-the-build-in-debian-12ubuntu-2204)
+    - [Running the build in Docker](#running-the-build-in-docker)
+    - [Running the build in Debian 12/Ubuntu 22.04 after editing a configuration file](#running-the-build-in-debian-12ubuntu-2204-after-editing-a-configuration-file)
+    - [Running the build in Docker after editing a configuration file](#running-the-build-in-docker-after-editing-a-configuration-file)
+  - [Modification](#modification)
+    - [Base system modification](#base-system-modification)
+    - [Modifying/creating modules](#modifyingcreating-modules)
+    - [Building the system with the inclusion of its modules](#building-the-system-with-the-inclusion-of-its-modules)
+    - [Building modules for the built system](#building-modules-for-the-built-system)
+
 ## First steps
 
-To complete all the steps, you will need a workstation with **Debian 11**/**Ubuntu 20.04** installed, or any distribution with **Docker** installed. First, let's look at building pre-configured MiniOS variants.
+To complete all the steps, you will need a workstation with **Debian 12**/**Ubuntu 22.04** installed, or any distribution with **Docker** installed. First, let's look at building pre-configured MiniOS variants.
 
 ```
 git clone --depth=1 https://github.com/minios-linux/minios-live.git
 ```
 
-### For Debian 11/Ubuntu 20.04
+### Running the build in Debian 12/Ubuntu 22.04
 
 ```
 cd minios-live
 ./install -
 ```
 
-### For Docker
+### Running the build in Docker
 
 ```
 cd minios-live/docker
@@ -32,28 +44,27 @@ which they can accept. Let's change a few parameters and see what happens.
 ```
 DISTRIBUTION="buster"
 DISTRIBUTION_ARCH="i386"
-DESKTOP_ENVIRONMENT="xfce"
+DESKTOP_ENVIRONMENT="lxqt"
 PACKAGE_VARIANT="minimum"
 COMP_TYPE="lz4"
 KERNEL_AUFS="true"
-INITRD_TYPE="wird"
 ```
 
 Run build after editing
 
-### For Debian 11/Ubuntu 20.04
+### Running the build in Debian 12/Ubuntu 22.04 after editing a configuration file
 
 ```
 ./install -
 ```
 
-### For Docker
+### Running the build in Docker after editing a configuration file
 
 ```
 docker run -it --name mlc --privileged --device-cgroup-rule='b 7:* rmw' -v /dev:/dev -v /home/username/build:/build local/mlc /build/ minios-live/install-
 ```
 
-As a result, you should get MiniOS Minimum based on Debian 10, compressed by lz4 with initrd UIRD.
+As a result, you should get MiniOS Minimum based on Debian 10, compressed by lz4 with LXQT desktop (LXQT is not supported as a primary DE, so the appearance may be far from ideal).
 
 ## Modification
 
