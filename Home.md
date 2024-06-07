@@ -1,7 +1,7 @@
 # Welcome to the MiniOS wiki!
 
 ## Instructions
-  - [Install MiniOS on hard disk or USB flash drive](https://github.com/minios-linux/minios-live/wiki/Install-MiniOS-on-hard-disk-or-USB-flash-drive)
+  - [Installing MiniOS on a USB Flash Drive](https://github.com/minios-linux/minios-live/wiki/Installing-MiniOS-on-a-USB-Flash-Drive)
   - [Command line parameters](https://github.com/minios-linux/minios-live/wiki/Command-line-parameters)
   - [Configuration file](https://github.com/minios-linux/minios-live/wiki/Configuration-file)
   - [Creating modules](https://github.com/minios-linux/minios-live/wiki/Creating-modules)
