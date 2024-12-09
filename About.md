@@ -20,23 +20,11 @@ Built upon the solid foundation of Debian, MiniOS inherits all the strengths of 
 
 ## MiniOS Editions: Customized for Your Needs 📦
 
-### 🪶 **Flux Edition**: The Sleek Speedster
-The **Flux Edition** is a testament to simplicity and speed. With the Fluxbox desktop environment, it's perfect for those who value efficiency and minimalism.
-
-### 🌿 **Minimum Edition**: The Essentialist's Dream
-The **Minimum Edition** is the epitome of 'less is more'. Stripped down to the bare essentials, it's ideal for older systems or users who prefer a no-frills approach.
-
 ### 🚀 **Standard Edition**: The Reliable Workhorse
 The **Standard Edition** is your go-to for daily tasks. Reliable, well-equipped, and ready for action, it's the backbone of the MiniOS lineup.
 
-### 💼 **Maximum Edition**: The Power User's Toolkit
-The **Maximum Edition** is packed with additional programs for those who need more from their OS. It's the extended version for in-depth work and creativity.
-
-### 🛠️ **Ultra Edition**: The Professional's Suite
-The **Ultra Edition** is the most comprehensive build, offering all possible tools for professional use. It's the ultimate package for the pros.
-
-### 🧩 **Puzzle Edition**: The Customizer's Paradise
-The **Puzzle Edition** is for the tinkerers and the tweakers. It's a modular marvel that lets you piece together your perfect system, one component at a time.
+### 🧰 **Toolbox Edition**: The Power User’s Toolkit
+The Toolbox Edition is designed for professionals and power users who need a robust set of utilities for system administration, disk partitioning, and data recovery tasks. It’s the ultimate toolkit for those who need advanced system management capabilities.
 
 ## Why Choose MiniOS? 💡
 
