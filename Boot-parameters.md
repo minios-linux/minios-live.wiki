@@ -1,10 +1,24 @@
 # Command line parameters
 
-Boot parameters (kernel parameters) are used to influence the MiniOS boot process. Some of them are common to all Linux distributions, others are specific only to MiniOS. You can use them to disable a desired type of hardware detection, to start MiniOS from a hard disk, etc. To use the options with syslinux, press <kbd>Esc</kbd> to activate the boot menu while MiniOS is running as usual, and when you see the boot menu, press <kbd>Tab</kbd>, edit the boot options, then press Enter. For grub, press <kbd>E</kbd> to edit, then <kbd>F10</kbd> to boot. A command line will appear at the bottom of the screen, at the end of which you can edit or add new boot parameters. Some grub parameters cannot be changed interactively. To change them, edit `boot/grub/grub.cfg`.
+## How to Use Boot Parameters
+Boot parameters, also known as kernel parameters, are commands that you can enter to customize the boot process of MiniOS. They can be used to disable hardware detection, start MiniOS from a specific device, and more.
 
-| Option | Value | Example |
+### For Syslinux:
+- Press <kbd>Esc</kbd> during the MiniOS boot sequence to access the boot menu.
+- Press <kbd>Tab</kbd> to edit the boot options.
+- Enter your desired parameters and press Enter to boot.
+
+### For Grub:
+- Press <kbd>E</kbd> when you see the grub menu.
+- Edit the boot parameters at the end of the command line.
+- Press <kbd>F10</kbd> to boot with the new settings.
+
+## Boot Parameters Table
+The table below lists the boot parameters available in MiniOS, their functions, and examples of how to use them.
+
+| **Parameter** | **Description** | **Example Usage** |
 | ------- | -------- | ------ |
-| from= | Load MiniOS data from a specified directory, device, or even an ISO file. | from=/minios/<br>from=/Downloads/minios.iso<br>from=http://domain.com/minios.iso<br>from=/dev/sr0/minios<br>from=/dev/disk/by-label/MyFlash/minios<br>from=ask<br>from=ask/customdir |
+| from= | Load MiniOS data from a specified directory, device, or even an ISO file. | from=/minios/<br>from=/Downloads/minios.iso<br>from=http://domain.com/minios.iso<br>from=/dev/sr0/minios<br>from=/dev/disk/by-label/MyFlash/minios<br>from=askdisk<br>from=askdisk/customdir |
 | load= | Enable loading of certain .sb modules specified as a regular expression. | load=00-core<br>load=core,minios,kernel,firmware<br>load=00,01,02<br>load=00-03 |
 | noload= | Disable loading of certain .sb modules specified as a regular expression. | noload=05-xfce-apps<br>noload=xfce-apps,firefox<br>noload=05,06<br>noload=04-06 |
 | nosound | Disable sound at startup (used only in the Fluxbox environment variant). | nosound |
