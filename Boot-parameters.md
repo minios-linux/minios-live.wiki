@@ -16,32 +16,35 @@ Boot parameters, also known as kernel parameters, are commands that you can ente
 ## Boot Parameters Table
 The table below lists the boot parameters available in MiniOS, their functions, and examples of how to use them.
 
-| **Parameter** | **Description** | **Example Usage** |
-| ------- | -------- | ------ |
-| from= | Load MiniOS data from a specified directory, device, or even an ISO file. | from=/minios/<br>from=/Downloads/minios.iso<br>from=http://domain.com/minios.iso<br>from=/dev/sr0/minios<br>from=/dev/disk/by-label/MyFlash/minios<br>from=askdisk<br>from=askdisk/customdir |
-| load= | Enable loading of certain .sb modules specified as a regular expression. | load=00-core<br>load=core,minios,kernel,firmware<br>load=00,01,02<br>load=00-03 |
-| noload= | Disable loading of certain .sb modules specified as a regular expression. | noload=05-xfce-apps<br>noload=xfce-apps,firefox<br>noload=05,06<br>noload=04-06 |
-| nosound | Disable sound at startup (used only in the Fluxbox environment variant). | nosound |
-| perchdir= | Select a profile or perform an action with a profile. Can take as a value the profile number or the values resume (resume previous session), new (start new session), ask (select session at startup). If the perchdir option is missing, the loading will be performed in "clean" mode. | perchdir=1<br>perchdir=resume<br>perchdir=new<br>perchdir=ask<br>perchdir=/dev/sda1/changes<br>perchdir=/dev/disk/by-label/MyFlash/changes<br>perchdir=askdisk<br>perchdir=askdisk/customdir |
-| perchsize= | The size of the DynFileFS virtual file system, which is used to store data on non-Linux file systems such as FAT32 and NTFS. By default, a 16 GB file system is created. If your disk is smaller, you should specify the required size in MB in the bootloader configuration file. | perchsize=4000<br>perchsize=32000 |
-| dynfilefs | Force DynFileFS permanent change files even on Linux filesystems. | dynfilefs |
-| toram | Activate the copy to RAM function. | toram |
-| text | Disable X startup and remain only in text console. | text |
-| debug | Enable debugging when starting MiniOS. | debug |
-| nozram | Disable zram swap. | nozram |
-| zramsize= | Specify zram swap size in MB. | zramsize=512<br>zramsize=2048 |
-| zramcomp= | Specify zram compression type. For Debian 12, the available options are: lzo lzo-rle lz4 lz4hc zstd, default is lzo-rle. | zramcomp=lzo<br>zramcomp=lz4 |
-| root\_password= | Root user password. | root\_password=toor |
-| user\_name= | User name. If you specify the user name <strong>root</strong>, then the user profile will not be created, the **user\_password** parameter will be ignored. In the current version, this parameter can be equal to either <strong>root</strong> or <strong>live</strong>. | user\_name=live |
-| user\_password= | User password. | user\_password=evil |
-| host\_name= | System host name. | host\_name=minios |
-| default\_target= | Systemd target. You can learn more about systemd targets [here](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_basic_system_settings/working-with-systemd-targets_configuring-basic-system-settings). | default\_target=graphical<br>default\_target=multi-user<br>default\_target=rescue |
-| enable\_services= | Enable services at boot. | enable\_services=ssh,firewalld |
-| disable\_services= | Disable services at boot. | disable\_services=docker |
-| ssh\_key= | Name of the ssh public key file that must be located in the system folder on the media (along with the main .sb modules). By default, the system looks for a file named <strong>authorized_keys</strong>. | ssh_key=my_public_keys |
-| scripts= | Scripts are launched when reaching multi-user target (init 3). To run scripts, they must be located in the minios/scripts folder. The scripts variable can be equal to true or false. By default, when scripts are found in the specified folder, the system launches scripts in alphabetical order in interactive mode on tty2. If the default target is graphical, the desktop environment is started, you must manually switch to tty2 with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F2</kbd> to observe the script execution. With scripts=false, scripts are not loaded even if they are located in the scripts folder. | scripts=true<br>scripts=false |
-| cloud | Special mode for running as a cloud-init host. | cloud |
-| hide_credentials | Hide credentials displayed as a hint in the console when starting the system. | hide_credentials |
-| autologin= | Enable/disable automatic login to the system. Enabled by default.| autologin=true<br>autologin=false |
+| Parameter | Description | Example Usage | Available in Version |
+|---|---|---|---|
+| `from` | Loads MiniOS data from a specified directory, device, or ISO file. | `from=/minios/`<br>`from=/Downloads/minios.iso`<br>`from=http://domain.com/minios.iso`<br>`from=/dev/sr0/minios`<br>`from=/dev/disk/by-label/MyFlash/minios`<br>`from=askdisk`<br>`from=askdisk/customdir` | 4, Nightly |
+| `load` | Enables loading of specified `.sb` modules using a regular expression. | `load=00-core`<br>`load=core,minios,kernel,firmware`<br>`load=00,01,02`<br>`load=00-03` | 4, Nightly |
+| `noload` | Disables loading of specified `.sb` modules using a regular expression. | `noload=05-xfce-apps`<br>`noload=xfce-apps,firefox`<br>`noload=05,06`<br>`noload=04-06` | 4, Nightly |
+| `nosound` | Disables sound at startup. (Only applicable in the Fluxbox environment.) | `nosound` | 4, Nightly (Fluxbox only) |
+| `perchdir` | Selects a profile or performs an action with a profile. Accepts the profile number or the keywords `resume` (resume previous session), `new` (start a new session), or `ask` (select session at startup). If omitted, MiniOS starts in "clean" mode. | `perchdir=1`<br>`perchdir=resume`<br>`perchdir=new`<br>`perchdir=ask`<br>`perchdir=/dev/sda1/changes`<br>`perchdir=/dev/disk/by-label/MyFlash/changes`<br>`perchdir=askdisk`<br>`perchdir=askdisk/customdir` | 4, Nightly |
+| `perchsize` | Sets the size of the DynFileFS virtual file system (in MB), used for storing data on non-Linux file systems (e.g., FAT32, NTFS). Defaults to 16GB.  Use this option if your target disk is smaller. | `perchsize=4000`<br>`perchsize=32000` | 4, Nightly |
+| `dynfilefs` | Forces DynFileFS permanent changes files even on Linux filesystems. | `dynfilefs` | 4, Nightly |
+| `casper-rw` | Forces casper-rw (raw image file) permanent changes files. | `casper-rw` | Nightly |
+| `toram` | Copies the system to RAM. | `toram` | 4, Nightly |
+| `text` | Disables the X server and starts in text console mode. | `text` | 4, Nightly |
+| `debug` | Enables debugging output during startup. | `debug` | 4, Nightly |
+| `nozram` | Disables zram swap. | `nozram` | 4, Nightly |
+| `zramsize` | Sets the zram swap size (in MB). | `zramsize=512`<br>`zramsize=2048` | 4, Nightly |
+| `zramcomp` | Specifies the zram compression algorithm.  Available options for Debian 12: `lzo`, `lzo-rle`, `lz4`, `lz4hc`, `zstd`. Defaults to `lzo-rle`. | `zramcomp=lzo`<br>`zramcomp=lz4` | 4, Nightly |
+| `root_password` | Sets the root user password. | `root_password=toor` | 4, Nightly |
+| `user_name` | Sets the user name.  Currently, only `root` or `live` are supported. If set to `root`, no user profile is created and `user_password` is ignored. | `user_name=live` | 4, Nightly |
+| `user_password` | Sets the user password. | `user_password=evil` | 4, Nightly |
+| `host_name` | Sets the system hostname. | `host_name=minios` | 4, Nightly |
+| `default_target` | Sets the default systemd target. See [systemd targets](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_basic_system_settings/working-with-systemd-targets_configuring-basic-system-settings) for more information. | `default_target=graphical`<br>`default_target=multi-user`<br>`default_target=rescue` | 4, Nightly |
+| `enable_services` | Enables specified systemd services at boot. | `enable_services=ssh,firewalld` | 4, Nightly |
+| `disable_services` | Disables specified systemd services at boot. | `disable_services=docker` | 4, Nightly |
+| `ssh_key` | Specifies the name of the SSH public key file located in the system folder on the boot media (alongside the `.sb` modules). Defaults to `authorized_keys`. | `ssh_key=my_public_keys` | 4, Nightly |
+| `scripts` | Controls execution of scripts in the `minios/scripts` folder.  If scripts are present and this option is true (or omitted), they are executed alphabetically in interactive mode on tty2 after reaching the multi-user target (init 3). If the default target is graphical, switch to tty2 manually using <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>F2</kbd>. Setting this to `false` prevents script execution. | `scripts=true`<br>`scripts=false` | 4, Nightly |
+| `cloud` | Enables cloud-init mode. | `cloud` | 4, Nightly |
+| `hide_credentials` | Hides login credentials displayed as a hint in the console during startup. | `hide_credentials` | 4, Nightly |
+| `autologin` | Enables or disables automatic login. Enabled by default. | `autologin=true`<br>`autologin=false` | 4, Nightly |
+| `novirtres` | Disables automatic screen resolution changes in virtual machines. The default resolution in virtual machines is 1280x800. (Only applicable in the XFCE environment.) | `novirtres` | Nightly (XFCE only) |
+| `virtres` | Sets the screen resolution in virtual machines (width x height).  (Only applicable in the XFCE environment.) | `virtres=1920x1080`<br>`virtres=1024x768` | Nightly (XFCE only) |
 
 Separate commands with spaces. See the `man bootparam` reference pages for additional kernel parameters common to all Linux distributions.
