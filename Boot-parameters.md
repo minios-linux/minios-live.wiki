@@ -36,7 +36,7 @@ The table below lists the boot parameters available in MiniOS, their functions, 
 | `user_name` | Sets the user name.  Currently, only `root` or `live` are supported. If set to `root`, no user profile is created and `user_password` is ignored. | `user_name=live` | 4, Nightly |
 | `user_password` | Sets the user password. | `user_password=evil` | 4, Nightly |
 | `host_name` | Sets the system hostname. | `host_name=minios` | 4, Nightly |
-| `default_target` | Sets the default systemd target. See [systemd targets](https://access.redhat.com/documentation/en-us/red_hat_enterprise_linux/8/html/configuring_basic_system_settings/working-with-systemd-targets_configuring-basic-system-settings) for more information. | `default_target=graphical`<br>`default_target=multi-user`<br>`default_target=rescue` | 4, Nightly |
+| `default_target` | Sets the default systemd target. | `default_target=graphical`<br>`default_target=multi-user`<br>`default_target=rescue` | 4, Nightly |
 | `enable_services` | Enables specified systemd services at boot. | `enable_services=ssh,firewalld` | 4, Nightly |
 | `disable_services` | Disables specified systemd services at boot. | `disable_services=docker` | 4, Nightly |
 | `ssh_key` | Specifies the name of the SSH public key file located in the system folder on the boot media (alongside the `.sb` modules). Defaults to `authorized_keys`. | `ssh_key=my_public_keys` | 4, Nightly |

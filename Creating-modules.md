@@ -1,6 +1,5 @@
 # Creating modules
 
-<div style="text-align: justify">
 There are quite a lot of utilities for creating modules in MiniOS. All of them are designed to use the terminal.
 
 **apt2sb** - installs packages from repositories and packages them into a module.<br>

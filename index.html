@@ -46,76 +46,6 @@
             text-decoration: underline;
         }
 
-        /* button-11 */
-        .button-11 {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            padding: 6px 14px;
-            font-family: -apple-system, BlinkMacSystemFont, 'Roboto', sans-serif;
-            border-radius: 6px;
-            color: #3D3D3D;
-            background: #fff;
-            border: none;
-            box-shadow: 0px 0.5px 1px rgba(0, 0, 0, 0.1);
-            user-select: none;
-            -webkit-user-select: none;
-            touch-action: manipulation;
-        }
-
-        .button-11:focus {
-            box-shadow: 0px 0.5px 1px rgba(0, 0, 0, 0.1), 0px 0px 0px 3.5px rgba(58, 108, 217, 0.5);
-            outline: 0;
-        }
-
-        /* button-30 */
-        .button-30 {
-            align-items: center;
-            appearance: none;
-            background-color: #FCFCFD;
-            border-radius: 4px;
-            border-width: 0;
-            box-shadow: rgba(45, 35, 66, 0.4) 0 2px 4px, rgba(45, 35, 66, 0.3) 0 7px 13px -3px, #D6D6E7 0 -3px 0 inset;
-            box-sizing: border-box;
-            color: #36395A;
-            cursor: pointer;
-            display: inline-flex;
-            font-family: "JetBrains Mono", monospace;
-            height: 48px;
-            justify-content: center;
-            line-height: 1;
-            list-style: none;
-            overflow: hidden;
-            padding-left: 16px;
-            padding-right: 16px;
-            position: relative;
-            text-align: left;
-            text-decoration: none;
-            transition: box-shadow .15s, transform .15s;
-            user-select: none;
-            -webkit-user-select: none;
-            touch-action: manipulation;
-            white-space: nowrap;
-            will-change: box-shadow, transform;
-            font-size: 18px;
-        }
-
-        .button-30:focus {
-            box-shadow: #D6D6E7 0 0 0 1.5px inset, rgba(45, 35, 66, 0.4) 0 2px 4px, rgba(45, 35, 66, 0.3) 0 7px 13px -3px, #D6D6E7 0 -3px 0 inset;
-        }
-
-        .button-30:hover {
-            box-shadow: rgba(45, 35, 66, 0.4) 0 4px 8px, rgba(45, 35, 66, 0.3) 0 7px 13px -3px, #D6D6E7 0 -3px 0 inset;
-            transform: translateY(-2px);
-        }
-
-        .button-30:active {
-            box-shadow: #D6D6E7 0 3px 7px inset;
-            transform: translateY(2px);
-        }
-
-
-        /* button-38 */
         .button-38 {
             background-color: #FFFFFF;
             border: 0;
@@ -169,8 +99,12 @@
         // Function to load and convert the Markdown file
         function loadMarkdown(file) {
             toc.length = 0; // Clear the TOC array before rendering new content
+
+            // Append .md to the filename for the actual file request
+            var mdFile = file.endsWith('.md') ? file : file + '.md';
+
             var xhr = new XMLHttpRequest();
-            xhr.open('GET', file, true);
+            xhr.open('GET', mdFile, true);
             xhr.onreadystatechange = function () {
                 if (xhr.readyState === 4 && xhr.status === 200) {
                     var markdown = xhr.responseText;
@@ -185,13 +119,13 @@
                     }
 
                     // Show or hide the return button based on the loaded file
-                    if (file !== 'Home.md') {
+                    if (file !== 'Home') {
                         document.getElementById('home-button').style.display = 'block';
                     } else {
                         document.getElementById('home-button').style.display = 'none';
                     }
 
-                    // Update the URL with the file name
+                    // Update the URL without the .md extension
                     history.pushState(null, '', `?page=${file}`);
 
                     // Render TOC if available
@@ -214,12 +148,11 @@
                         if (targetElement) {
                             targetElement.scrollIntoView({ behavior: 'smooth' });
                         }
-                    } else if (url.endsWith('.md')) {
-                        event.preventDefault();
-                        loadMarkdown(url);
                     } else {
-                        event.preventDefault(); // Prevent default navigation
-                        window.open(url, '_blank');
+                        // Remove .md extension if present
+                        var cleanUrl = url.replace(/\.md$/, '');
+                        event.preventDefault();
+                        loadMarkdown(cleanUrl);
                     }
                 });
             });
@@ -251,13 +184,13 @@
 
         // Add event listener for the return button
         document.getElementById('home-button').addEventListener('click', function () {
-            loadMarkdown('Home.md');
+            loadMarkdown('Home');
         });
 
         // Load your initial Markdown file
         function loadInitialMarkdown() {
             var params = new URLSearchParams(window.location.search);
-            var file = params.get('page') || 'Home.md';
+            var file = params.get('page') || 'Home';
             loadMarkdown(file);
         }
 

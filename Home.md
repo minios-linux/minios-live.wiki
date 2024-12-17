@@ -1,5 +1,7 @@
 # Welcome to the MiniOS wiki!
 
+[About MiniOS](About-MiniOS)
+
 ## Instructions
   - [Installing MiniOS on a USB Flash Drive](Installing-MiniOS-on-a-USB-Flash-Drive)
   - [Boot parameters](Boot-parameters)
