@@ -1,10 +1,5 @@
 # Creating modules
 
-- [Creating modules](#creating-modules)
-  - [apt2sb](#apt2sb)
-  - [scr2sb](#scr2sb)
-  - [upg2sb](#upg2sb)
-
 <div style="text-align: justify">
 There are quite a lot of utilities for creating modules in MiniOS. All of them are designed to use the terminal.
 
@@ -15,7 +10,7 @@ There are quite a lot of utilities for creating modules in MiniOS. All of them a
 In this article we will only cover the first three utilities, as they are much easier to use than minios-modules.
 
 ## apt2sb
-To build a module using apt2sb, simply list the packages you want to package in the module, e.g. `apt2sb chromium chromium-sandbox`. Running this command in the folder where the command was run will result in a chromium.sb module that will contain the Chromium browser. This module will be built relative to all the modules that are loaded into the system, which means that it will require all of them to run, since the libraries required for the program to work may already be installed in the system and may be contained in the lower modules. 
+To build a module using apt2sb, simply list the packages you want to package in the module, e.g. `apt2sb chromium chromium-sandbox`. Running this command in the folder where the command was run will result in a chromium.sb module that will contain the Chromium browser. This module will be built relative to all the modules that are loaded into the system, which means that it will require all of them to run, since the libraries required for the program to work may already be installed in the system and may be contained in the lower modules.
 
 Using the `-l`/`--level` option we can specify on which top module we need to build our module. For example, the `apt2sb -l 4 chromium chromium-sandbox` command will filter out all modules numbered 04 and above when building, i.e. the module will be built based on modules numbered 00-03. As a result of executing this command, we will get the 04-chromium.sb module in the folder from which the command was executed. This module will have a larger size than the package in the previous example because it will include all the libraries necessary to run the program, which could be contained in modules with numbers 04 and higher, but it will be able to run both in the presence of modules with numbers 04-xx and in their absence.
 

@@ -1,19 +1,4 @@
-% Full Guide to Installing MiniOS on a USB Flash Drive
-
-# Full Guide to Installing MiniOS on a USB Flash Drive
-
-- [Full Guide to Installing MiniOS on a USB Flash Drive](#full-guide-to-installing-minios-on-a-usb-flash-drive)
-  - [1. Download the MiniOS ISO File](#1-download-the-minios-iso-file)
-  - [2. Create a Bootable USB Drive](#2-create-a-bootable-usb-drive)
-    - [Original Method (Windows/Linux/MacOS)](#original-method-windowslinuxmacos)
-    - [Using Rufus (Windows)](#using-rufus-windows)
-    - [Using UNetbootin (Windows/Linux/MacOS)](#using-unetbootin-windowslinuxmacos)
-    - [Using Ventoy (Windows/Linux)](#using-ventoy-windowslinux)
-    - [Using Balena Etcher (Windows/Linux/MacOS)](#using-balena-etcher-windowslinuxmacos)
-    - [Using `dd` (Linux)](#using-dd-linux)
-    - [Using `dd` (MacOS)](#using-dd-macos)
-  - [3. Booting from the USB Drive](#3-booting-from-the-usb-drive)
-  - [4. Notes](#4-notes)
+# Installing MiniOS on a USB Flash Drive
 
 ## 1. Download the MiniOS ISO File
 - Download the MiniOS ISO file from the official website.

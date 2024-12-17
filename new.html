@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading...</title>
+    <script src="https://cdn.jsdelivr.net/npm/showdown@latest/dist/showdown.min.js"></script>
+</head>
+<body>
+    <button id="home-button" style="display:none;">Return to Table of Contents</button>
+    <div id="content"></div>
+
+    <script>
+        // Create a converter object with table support enabled
+        var converter = new showdown.Converter({tables: true});
+
+        // Function to load and convert the Markdown file
+        function loadMarkdown(file) {
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', file, true);
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4 && xhr.status === 200) {
+                    var markdown = xhr.responseText;
+                    var html = converter.makeHtml(markdown);
+                    document.getElementById('content').innerHTML = html;
+                    updateLinks();
+
+                    // Extract the first heading and set it as the document title
+                    var firstHeading = markdown.match(/^#\s(.+)$/m);
+                    if (firstHeading) {
+                        document.title = firstHeading[1];
+                    }
+
+                    if (file !== 'Test.md') {
+                        document.getElementById('home-button').style.display = 'block';
+                    } else {
+                        document.getElementById('home-button').style.display = 'none';
+                    }
+                }
+            };
+            xhr.send();
+        }
+
+        // Update links inside the converted HTML
+        function updateLinks() {
+            var links = document.querySelectorAll('#content a');
+            links.forEach(function(link) {
+                link.addEventListener('click', function(event) {
+                    event.preventDefault();
+                    var url = link.getAttribute('href');
+                    if (url.endsWith('.md')) {
+                        loadMarkdown(url);
+                    } else {
+                        window.open(url, '_blank');
+                    }
+                });
+            });
+        }
+
+        // Handler for "Return to Table of Contents" button
+        document.getElementById('home-button').addEventListener('click', function() {
+            loadMarkdown('Test.md');
+        });
+
+        // Load your initial Markdown file
+        loadMarkdown('Test.md');
+    </script>
+</body>
+</html>

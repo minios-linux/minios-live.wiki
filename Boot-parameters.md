@@ -1,4 +1,4 @@
-# Command line parameters
+# Boot parameters
 
 ## How to Use Boot Parameters
 Boot parameters, also known as kernel parameters, are commands that you can enter to customize the boot process of MiniOS. They can be used to disable hardware detection, start MiniOS from a specific device, and more.

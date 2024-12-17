@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Markdown with Table Support</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/github-markdown-css/4.0.0/github-markdown.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/showdown@latest/dist/showdown.min.js"></script>
+    <style>
+        .markdown-body {
+            box-sizing: border-box;
+            min-width: 200px;
+            max-width: 980px;
+            margin: 0 auto;
+            padding: 45px;
+        }
+
+        /* Button style */
+        #home-button {
+            display: none;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            text-align: center;
+            text-decoration: none;
+            font-size: 14px;
+            margin: 10px auto;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: background-color 0.3s ease;
+            width: fit-content;
+        }
+
+        #home-button:hover {
+            background-color: #0056b3;
+        }
+
+        /* Centering the button within the interface */
+        .button-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="button-container">
+        <button id="home-button">Return to Table of Contents</button>
+    </div>
+    <div id="content" class="markdown-body"></div>
+
+    <script>
+        // Create a converter object with table support enabled
+        var converter = new showdown.Converter({tables: true});
+
+        // Function to load and convert the Markdown file
+        function loadMarkdown(file, updateHistory = true) {
+            var xhr = new XMLHttpRequest();
+            xhr.open('GET', file, true);
+            xhr.onreadystatechange = function () {
+                if (xhr.readyState === 4 && xhr.status === 200) {
+                    var markdown = xhr.responseText;
+                    var html = converter.makeHtml(markdown);
+                    document.getElementById('content').innerHTML = html;
+                    updateLinks();
+
+                    // Extract the first heading and set it as the document title
+                    var firstHeading = markdown.match(/^#\s(.+)$/m);
+                    if (firstHeading) {
+                        document.title = firstHeading[1];
+                        document.getElementById('page-title').textContent = firstHeading[1];
+                    } else {
+                        document.title = file;
+                        document.getElementById('page-title').textContent = file;
+                    }
+
+                    if (file !== 'Home.md') {
+                        document.getElementById('home-button').style.display = 'block';
+                    } else {
+                        document.getElementById('home-button').style.display = 'none';
+                    }
+
+                    // Update the URL without reloading the page
+                    if (updateHistory) {
+                        history.pushState({file: file}, document.title, `?file=${file}`);
+                    }
+                }
+            };
+            xhr.send();
+        }
+
+        // Update links inside the converted HTML
+        function updateLinks() {
+            var links = document.querySelectorAll('#content a');
+            links.forEach(function(link) {
+                link.addEventListener('click', function(event) {
+                    var url = new URL(link.href, window.location.origin);
+
+                    // Check if the link is a hash link (anchor)
+                    if (url.hash && url.pathname === window.location.pathname) {
+                        // Allow default browser behavior for hash links
+                        return;
+                    }
+
+                    // Check if the link is to a Markdown file
+                    if (url.pathname.endsWith('.md')) {
+                        event.preventDefault();
+                        loadMarkdown(url.pathname.substring(url.pathname.lastIndexOf('/') + 1));
+                    } else {
+                        // Open external links in a new tab
+                        window.open(url.href, '_blank');
+                    }
+                });
+            });
+        }
+
+        // Handler for "Return to Table of Contents" button
+        document.getElementById('home-button').addEventListener('click', function() {
+            loadMarkdown('Home.md');
+        });
+
+        // Handle browser navigation (back/forward buttons)
+        window.addEventListener('popstate', function(event) {
+            if (event.state && event.state.file) {
+                loadMarkdown(event.state.file, false);
+            } else {
+                loadMarkdown('Home.md', false);
+            }
+        });
+
+        // Load the initial Markdown file based on URL parameter or default to Home.md
+        const urlParams = new URLSearchParams(window.location.search);
+        const initialFile = urlParams.get('file') || 'Home.md';
+        loadMarkdown(initialFile);
+    </script>
+</body>
+</html>
