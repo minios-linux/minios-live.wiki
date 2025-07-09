@@ -2,20 +2,6 @@
 
 This guide covers the complete process for building MiniOS, including system builds, module development, and advanced configuration options.
 
-## Table of Contents
-
-1. [Overview](#overview)
-2. [Getting Started](#getting-started)
-3. [Build Tools](#build-tools)
-4. [Project Structure](#project-structure)
-5. [Build Process](#build-process)
-6. [Configuration System](#configuration-system)
-7. [Module System](#module-system)
-8. [Package Management with Condinaut](#package-management-with-condinaut)
-9. [Building Your First ISO](#building-your-first-iso)
-10. [Advanced Customization](#advanced-customization)
-11. [Troubleshooting](#troubleshooting)
-
 ## Overview
 
 MiniOS uses a modular build system where the operating system is constructed from individual modules in SquashFS format. Each module contains specific software packages or components, and they are loaded in a sequential order to form the complete system.
@@ -65,7 +51,7 @@ minios-cmd -d bookworm -a amd64 -de xfce -pv standard
 minios-cmd -d bookworm -a amd64 -de xfce -pv toolbox -c zstd -l en_US -tz "Europe/Prague"
 ```
 
-For detailed usage information, see the [minios-cmd documentation](docs/minios-cmd.md).
+For detailed usage information, see the [minios-cmd documentation](https://github.com/minios-linux/minios-live/blob/master/docs/minios-cmd.md).
 
 ### minios-live (Advanced)
 
@@ -88,7 +74,7 @@ The core build script that orchestrates the step-by-step build process:
 ./minios-live build-chroot - build-live
 ```
 
-For detailed usage information, see the [minios-live documentation](docs/minios-live.md).
+For detailed usage information, see the [minios-live documentation](https://github.com/minios-linux/minios-live/blob/master/docs/minios-live.md).
 
 ## Project Structure
 
@@ -423,7 +409,7 @@ fi
 
 ### Advanced Condinaut Syntax
 
-As documented in `linux-live/condinaut.list.md`, condinaut supports:
+As documented in [linux-live/condinaut.list.md](https://github.com/minios-linux/minios-live/blob/master/linux-live/condinaut.list.md), condinaut supports:
 
 - **Basic packages**: `package-name`
 - **Version specifications**: 
