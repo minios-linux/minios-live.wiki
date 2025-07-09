@@ -20,11 +20,16 @@ Built upon the solid foundation of Debian, MiniOS inherits all the strengths of 
 
 ## MiniOS Editions: Customized for Your Needs 📦
 
-### 🚀 **Standard Edition**: The Reliable Workhorse
-The **Standard Edition** is your go-to for daily tasks. Reliable, well-equipped, and ready for action, it's the backbone of the MiniOS lineup.
+### 🚀 **Standard**: The Reliable Workhorse
+MiniOS Standard is your go-to for daily tasks. Reliable, well-equipped, and ready for action, it's the backbone of the MiniOS lineup.
 
-### 🧰 **Toolbox Edition**: The Power User’s Toolkit
-The Toolbox Edition is designed for professionals and power users who need a robust set of utilities for system administration, disk partitioning, and data recovery tasks. It’s the ultimate toolkit for those who need advanced system management capabilities.
+### 🧰 **Toolbox**: The Power User’s Toolkit
+MiniOS Toolbox is designed for professionals and power users who need a robust set of utilities for system administration, disk partitioning, and data recovery tasks. It’s the ultimate toolkit for those who need advanced system management capabilities.
+
+### ⚡ **Ultra**: The All-in-One Powerhouse
+MiniOS Ultra is the most comprehensive version of MiniOS, combining all features and tools from the Standard and Toolbox editions, plus additional software for development, multimedia, and advanced networking. Ideal for users who want a complete portable workstation with everything ready out of the box.
+
+For a detailed list of packages included in each edition, see: [Package List](Packages)
 
 ## Why Choose MiniOS? 💡
 
