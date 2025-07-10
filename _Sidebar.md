@@ -7,10 +7,10 @@
 
 **📖 User Guide**
   - [Installing MiniOS on a USB Flash Drive](Installing-MiniOS-on-a-USB-Flash-Drive)
-  - [Boot parameters](Boot-parameters)
-  - [Configuration file](Configuration-file)
+  - [Boot parameters](Boot-Parameters)
+  - [Configuration file](Configuration-File)
 
 **🛠️ Development**
   - [Building MiniOS](Building-MiniOS)
-  - [Creating modules](Creating-modules)
+  - [Creating modules](Creating-Modules)
   - [Guide to Replacing the Kernel in MiniOS](Kernel-Replacement)
