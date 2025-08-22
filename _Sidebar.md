@@ -6,11 +6,21 @@
   - [Quick Start Guide](Quick-Start)
 
 **📖 User Guide**
-  - [Installing MiniOS on a USB Flash Drive](Installing-MiniOS-on-a-USB-Flash-Drive)
-  - [Boot parameters](Boot-Parameters)
-  - [Configuration file](Configuration-File)
+  - [Hardware Compatibility](Hardware-Compatibility)
+  - [Installing MiniOS](Installing-MiniOS)
+  - [Boot Menus](Boot-Menus)
+  - [Configuration File](Configuration-File)
+  - [Boot Parameters](Boot-Parameters)
+  - [live-config Parameters](live-config)
+  - [Session Management](Session-Management)
+  - [Kernel Management](Kernel-Management)
+  - [Security Hardening](Security-Hardening)
+  - [Performance Optimization](Performance-Optimization)
+  - [Virtualization](Virtualization)
+  - [System Architecture](System-Architecture)
+  - [Package List](Packages)
 
 **🛠️ Development**
   - [Building MiniOS](Building-MiniOS)
-  - [Creating modules](Creating-Modules)
-  - [Guide to Replacing the Kernel in MiniOS](Kernel-Replacement)
+  - [Creating Modules](Creating-Modules)
+  - [CondinAPT](CondinAPT)

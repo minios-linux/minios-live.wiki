@@ -1,20 +1,30 @@
-[**🏠 Home**](index.md)
+[**🏠 Home**](index)
 
-[**📋 About MiniOS**](About-MiniOS.md)
+[**📋 About MiniOS**](About-MiniOS)
 
-[**🚀 Getting Started**](Quick-Start.md)
+[**🚀 Getting Started**](Quick-Start)
 
 [**📖 User Guide**]()
 
-- [Installing MiniOS on a USB Flash Drive](Installing-MiniOS-on-a-USB-Flash-Drive.md)
-- [Boot parameters](Boot-parameters.md)
-- [Configuration file](Configuration-file.md)
+- [Hardware Compatibility](Hardware-Compatibility)
+- [Installing MiniOS](Installing-MiniOS)
+- [Boot Menus](Boot-Menus)
+- [Configuration File](Configuration-File)
+- [Boot Parameters](Boot-Parameters)
+- [live-config Parameters](live-config)
+- [Session Management](Session-Management)
+- [Kernel Management](Kernel-Management)
+- [Security Hardening](Security-Hardening)
+- [Performance Optimization](Performance-Optimization)
+- [Virtualization](Virtualization)
+- [System Architecture](System-Architecture)
+- [Package List](Packages)
 
 [**🛠️ Development**]()
 
-- [Building MiniOS](Building-MiniOS.md)
-- [Creating modules](Creating-modules.md)
-- [Guide to Replacing the Kernel in MiniOS](Kernel-Replacement.md)
+- [Building MiniOS](Building-MiniOS)
+- [Creating Modules](Creating-Modules)
+- [CondinAPT](CondinAPT)
 
 [gimmick:theme (inverse: false)](spacelab)
 
