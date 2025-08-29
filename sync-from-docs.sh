@@ -41,10 +41,10 @@ for file in "$WIKI_DIR"/*.md; do
         echo "Processing links in $filename"
         
         # Convert [text](file.md) to [text](file)
-        sed -i 's/\(\[[^]]*\]\)(\([^)]*\)\.md)/\1(\2)/g' "$file"
+        sed -i '/\(\[[^]]*\]\)(https\?:\/\/.*\.md)/!s/\(\[[^]]*\]\)(\([^)]*\)\.md)/\1(\2)/g' "$file"
         
         # Convert [text](file.md#anchor) to [text](file#anchor)
-        sed -i 's/\(\[[^]]*\]\)(\([^)]*\)\.md#\([^)]*\))/\1(\2#\3)/g' "$file"
+        sed -i '/\(\[[^]]*\]\)(https\?:\/\/.*\.md#.*)/!s/\(\[[^]]*\]\)(\([^)]*\)\.md#\([^)]*\))/\1(\2#\3)/g' "$file"
     fi
 done
 
