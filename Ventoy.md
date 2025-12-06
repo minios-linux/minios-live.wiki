@@ -13,7 +13,7 @@ Ventoy is a popular tool for creating bootable USB drives that allows you to sto
 ## Drive Requirements
 
 ### Drive Size
-See [Hardware Compatibility Guide](Hardware-Compatibility#system-requirements) for detailed system requirements and drive sizes.
+See [Hardware Compatibility Guide](/installation/Hardware-Compatibility#system-requirements) for detailed system requirements and drive sizes.
 
 ## Installing Ventoy
 

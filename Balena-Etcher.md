@@ -11,7 +11,7 @@ Balena Etcher is a convenient cross-platform program for writing ISO images to U
 ## Drive Requirements
 
 ### Drive Size
-See [Hardware Compatibility Guide](Hardware-Compatibility#system-requirements) for detailed system requirements and drive sizes.
+See [Hardware Compatibility Guide](/installation/Hardware-Compatibility#system-requirements) for detailed system requirements and drive sizes.
 
 ## Preparation
 

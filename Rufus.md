@@ -11,7 +11,7 @@ Rufus is a popular utility for Windows that helps format and create bootable USB
 ## Drive Requirements
 
 ### Drive Size
-See [Hardware Compatibility Guide](Hardware-Compatibility#system-requirements) for detailed system requirements and drive sizes.
+See [Hardware Compatibility Guide](/installation/Hardware-Compatibility#system-requirements) for detailed system requirements and drive sizes.
 
 ## Installing Rufus
 
