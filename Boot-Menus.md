@@ -142,4 +142,3 @@ For a complete list of available boot parameters, see **[Boot Parameters](Boot-P
 - Modify `set timeout=10` to change menu timeout
 - Change `set default=0` to change default menu option
 - Add custom menu entries
-

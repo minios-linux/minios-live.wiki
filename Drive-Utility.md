@@ -13,7 +13,7 @@ Drive Utility is a graphical tool for writing MiniOS ISO images to USB drives.
 ## Drive Requirements
 
 ### Drive Size (for MiniOS writing)
-See [Hardware Compatibility Guide](/installation/Hardware-Compatibility#system-requirements) for detailed system requirements and drive sizes.
+See [Hardware Compatibility Guide](Hardware-Compatibility#system-requirements) for detailed system requirements and drive sizes.
 
 ### Supported Filesystems
 - **FAT32**: maximum compatibility

@@ -1,6 +1,12 @@
-# Welcome to the MiniOS wiki! 🌟
+# MiniOS Wiki
 
-**MiniOS** is a reliable and user-friendly portable Linux distribution with a graphical interface. Built on Debian, it offers flexibility and portability for system recovery, portable computing, and daily use.
+**Reliable and user-friendly portable Linux**
+
+Built on Debian, offering flexibility for system recovery and daily use.
+
+- **Portable**: Run from USB with persistent changes.
+- **Modular**: Easy to customize with SquashFS modules.
+- **Debian-based**: Stable and compatible foundation.
 
 ## 📋 About MiniOS
   - **[Overview](About-MiniOS)**
