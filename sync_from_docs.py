@@ -30,40 +30,6 @@ SOURCE_GLOBS = [
     "installation/**/*.md",
 ]
 
-SIDEBAR_TEXT_KEYS = {
-    "About MiniOS": "sidebar.about",
-    "Overview": "sidebar.overview",
-    "System Architecture": "sidebar.systemArchitecture",
-    "Installation": "sidebar.installation",
-    "Quick Start Guide": "sidebar.quickStartGuide",
-    "Hardware Compatibility": "sidebar.hardwareCompatibility",
-    "Installing MiniOS": "sidebar.installingMiniOS",
-    "MiniOS Installer": "sidebar.miniosInstaller",
-    "USB Creation Tools": "sidebar.usbCreationTools",
-    "UNetbootin": "sidebar.unetbootin",
-    "dd command": "sidebar.ddCommand",
-    "Drive Utility": "sidebar.driveUtility",
-    "Original Method": "sidebar.originalMethod",
-    "Configuration": "sidebar.configuration",
-    "Boot Menus": "sidebar.bootMenus",
-    "Boot Parameters": "sidebar.bootParameters",
-    "Configuration File": "sidebar.configurationFile",
-    "live-config Parameters": "sidebar.liveConfigParameters",
-    "Session Management": "sidebar.sessionManagement",
-    "Administration": "sidebar.administration",
-    "Package List": "sidebar.packageList",
-    "Kernel Management": "sidebar.kernelManagement",
-    "Security Hardening": "sidebar.securityHardening",
-    "Performance Optimization": "sidebar.performanceOptimization",
-    "Virtualization": "sidebar.virtualization",
-    "Development": "sidebar.development",
-    "Building MiniOS": "sidebar.buildingMiniOS",
-    "Creating Modules": "sidebar.creatingModules",
-    "Rebuilding ISO": "sidebar.rebuildingIso",
-    "CondinAPT": "sidebar.condinapt",
-    "CondinAPT in MiniOS": "sidebar.condinaptInMinios",
-}
-
 ICONS = {
     "About MiniOS": "📋",
     "Installation": "🚀",
@@ -95,13 +61,12 @@ def messages(locale: str) -> dict[str, str]:
 SOURCE_MESSAGES = messages("en")
 
 
-def msg(locale: str, text: str) -> str:
-    key = SIDEBAR_TEXT_KEYS.get(text, text)
+def msg(locale: str, key: str, fallback: str) -> str:
     if locale != "en":
         value = messages(locale).get(key)
         if isinstance(value, str) and value:
             return value
-    return SOURCE_MESSAGES.get(key, text)
+    return SOURCE_MESSAGES.get(key, fallback)
 
 
 def page_slug_from_link(link: str) -> str:
@@ -230,7 +195,7 @@ def index_features(text: str) -> list[dict[str, str]]:
 def nav_items(items: list[dict], locale: str) -> list[str]:
     lines = []
     for item in items:
-        text = msg(locale, item["text"])
+        text = msg(locale, item["key"], item["text"])
         if "link" in item:
             lines.append(f'  - **[{text}]({wiki_slug(page_slug_from_link(item["link"]), locale)})**')
         else:
@@ -254,7 +219,7 @@ def write_home(sidebar: list[dict], locale: str = "en") -> None:
     lines.append("")
     for section in sidebar:
         title = section["text"]
-        lines.append(f"## {ICONS.get(title, '📂')} {msg(locale, title)}")
+        lines.append(f"## {ICONS.get(title, '📂')} {msg(locale, section['key'], title)}")
         lines.extend(nav_items(section.get("items", []), locale))
         lines.append("")
     lines.extend(
@@ -272,7 +237,7 @@ def write_home(sidebar: list[dict], locale: str = "en") -> None:
 def sidebar_links_for_items(items: list[dict], locale: str, indent: str = "  ") -> list[str]:
     lines = []
     for item in items:
-        text = msg(locale, item["text"])
+        text = msg(locale, item["key"], item["text"])
         if "link" in item:
             lines.append(f'{indent}- [{text}]({wiki_slug(page_slug_from_link(item["link"]), locale)})')
         else:
@@ -295,7 +260,7 @@ def write_sidebar(sidebar: list[dict], locales: list[str]) -> None:
         lines.append(f"## {title}")
         for section in sidebar:
             section_title = section["text"]
-            lines.append(f"**{ICONS.get(section_title, '📂')} {msg(locale, section_title)}**")
+            lines.append(f"**{ICONS.get(section_title, '📂')} {msg(locale, section['key'], section_title)}**")
             lines.extend(sidebar_links_for_items(section.get("items", []), locale))
             lines.append("")
     (WIKI_DIR / "_Sidebar.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
