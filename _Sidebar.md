@@ -11,321 +11,457 @@
   - [ru](Home-ru)
 
 ## English
-**📋 About MiniOS**
-  - [Overview](About-MiniOS)
-  - [System Architecture](System-Architecture)
+**📂 Getting started**
+  - [Quick start](Quick-Start)
+  - [About MiniOS](About-MiniOS)
+  - [Hardware compatibility](Hardware-Compatibility)
 
-**🚀 Installation**
-  - [Quick Start Guide](Quick-Start)
-  - [Hardware Compatibility](Hardware-Compatibility)
-  - [Installing MiniOS](Installing-MiniOS)
-  - [MiniOS Installer](MiniOS-Installer)
-  - [USB Creation Tools](USB-Creation-Tools)
+**📂 Installing MiniOS**
+  - [Installation methods](Installation-Methods)
+  - [Verifying downloads](Verifying-Downloads)
+  - Installation tools
     - [Rufus](Rufus)
     - [Ventoy](Ventoy)
     - [Balena Etcher](Balena-Etcher)
-    - [UNetbootin](UNetbootin)
-    - [dd command](dd)
     - [Drive Utility](Drive-Utility)
-    - [Original Method](Original-Method)
+    - [dd](dd)
+  - [Manual file-based installation](Manual-File-Based-Installation)
+  - [MiniOS Installer](MiniOS-Installer)
 
-**⚙️ Configuration**
-  - [Boot Menus](Boot-Menus)
-  - [Boot Parameters](Boot-Parameters)
-  - [Configuration File](Configuration-File)
-  - [live-config Parameters](live-config)
-  - [Session Management](Session-Management)
+**📂 Using MiniOS**
+  - [Boot modes](Boot-Modes)
+  - [Sessions and persistence](Sessions-and-Persistence)
+  - [MiniOS applications](MiniOS-Applications)
+  - [Networking](Networking)
+  - [Installing software](Installing-Software)
 
-**🛡️ Administration**
-  - [Package List](Packages)
-  - [Kernel Management](Kernel-Management)
-  - [Security Hardening](Security-Hardening)
-  - [Performance Optimization](Performance-Optimization)
+**📂 Preparing and customizing MiniOS**
+  - [Preconfiguring MiniOS](Preconfiguring-MiniOS)
+  - [Managing modules](Managing-Modules)
+  - [Managing kernels](Managing-Kernels)
+  - [Creating custom MiniOS images](Creating-Custom-MiniOS-Images)
+  - [Customizing the boot menu](Customizing-the-Boot-Menu)
+
+**📂 Maintenance and recovery**
+  - [Updating MiniOS](Updating-MiniOS)
+  - [Backing up MiniOS](Backing-Up-MiniOS)
+  - [Troubleshooting](Troubleshooting)
+  - [Security](Security)
+  - [Performance](Performance)
   - [Virtualization](Virtualization)
+
+**📂 Reference**
+  - [System architecture](System-Architecture)
+  - Boot process
+    - [System discovery](System-Discovery)
+    - [Module loading](Module-Loading)
+    - [Persistence internals](Persistence-Internals)
+    - [Network boot](Network-Boot)
+  - [Boot parameters](Boot-Parameters)
+  - Configuration
+    - [config.conf](config.conf)
+    - [live-config](live-config)
+  - [Package and edition contents](Package-and-Edition-Contents)
 
 **🛠️ Development**
   - [Building MiniOS](Building-MiniOS)
-  - [Creating Modules](Creating-Modules)
-  - [Rebuilding ISO](Rebuilding-ISO)
   - [CondinAPT](CondinAPT)
-  - [CondinAPT in MiniOS](CondinAPT-MiniOS)
 
 ## de
-**📋 Über MiniOS**
-  - [Übersicht](About-MiniOS-de)
-  - [Systemarchitektur](System-Architecture-de)
-
-**🚀 Installation**
-  - [Schnellstartanleitung](Quick-Start-de)
+**📂 Erste Schritte**
+  - [Schnellstart](Quick-Start-de)
+  - [Über MiniOS](About-MiniOS-de)
   - [Hardware-Kompatibilität](Hardware-Compatibility-de)
-  - [MiniOS Installation](Installing-MiniOS-de)
-  - [MiniOS Installer](MiniOS-Installer-de)
-  - [USB-Erstellungstools](USB-Creation-Tools-de)
+
+**📂 MiniOS installieren**
+  - [Installationsmethoden](Installation-Methods-de)
+  - [Downloads verifizieren](Verifying-Downloads-de)
+  - Installationswerkzeuge
     - [Rufus](Rufus-de)
     - [Ventoy](Ventoy-de)
     - [Balena Etcher](Balena-Etcher-de)
-    - [UNetbootin](UNetbootin-de)
-    - [dd-Befehl](dd-de)
-    - [Laufwerksdienstprogramm](Drive-Utility-de)
-    - [Originalmethode](Original-Method-de)
+    - [Laufwerksprogramm](Drive-Utility-de)
+    - [dd](dd-de)
+  - [Manuelle dateibasierte Installation](Manual-File-Based-Installation-de)
+  - [MiniOS-Installationsprogramm](MiniOS-Installer-de)
 
-**⚙️ Konfiguration**
-  - [Boot-Menüs](Boot-Menus-de)
-  - [Boot-Parameter](Boot-Parameters-de)
-  - [Konfigurationsdatei](Configuration-File-de)
-  - [live-config-Parameter](live-config-de)
-  - [Sitzungsverwaltung](Session-Management-de)
+**📂 MiniOS verwenden**
+  - [Startmodi](Boot-Modes-de)
+  - [Sitzungen und Persistenz](Sessions-and-Persistence-de)
+  - [MiniOS-Anwendungen](MiniOS-Applications-de)
+  - [Netzwerk](Networking-de)
+  - [Software installieren](Installing-Software-de)
 
-**🛡️ Administration**
-  - [Paketliste](Packages-de)
-  - [Kernel-Verwaltung](Kernel-Management-de)
-  - [Sicherheits-Härtung](Security-Hardening-de)
-  - [Leistungsoptimierung](Performance-Optimization-de)
+**📂 MiniOS vorbereiten und anpassen**
+  - [MiniOS vorkonfigurieren](Preconfiguring-MiniOS-de)
+  - [Module verwalten](Managing-Modules-de)
+  - [Kernel verwalten](Managing-Kernels-de)
+  - [Eigene MiniOS-Images erstellen](Creating-Custom-MiniOS-Images-de)
+  - [Startmenü anpassen](Customizing-the-Boot-Menu-de)
+
+**📂 Wartung und Wiederherstellung**
+  - [MiniOS aktualisieren](Updating-MiniOS-de)
+  - [MiniOS sichern](Backing-Up-MiniOS-de)
+  - [Fehlerbehebung](Troubleshooting-de)
+  - [Sicherheit](Security-de)
+  - [Leistung](Performance-de)
   - [Virtualisierung](Virtualization-de)
+
+**📂 Referenz**
+  - [Systemarchitektur](System-Architecture-de)
+  - Startvorgang
+    - [Systemerkennung](System-Discovery-de)
+    - [Modulladen](Module-Loading-de)
+    - [Persistenz-Interna](Persistence-Internals-de)
+    - [Netzwerkstart](Network-Boot-de)
+  - [Startparameter](Boot-Parameters-de)
+  - Konfiguration
+    - [config.conf](config.conf-de)
+    - [live-config](live-config-de)
+  - [Paket- und Editionsinhalte](Package-and-Edition-Contents-de)
 
 **🛠️ Entwicklung**
   - [MiniOS erstellen](Building-MiniOS-de)
-  - [Module erstellen](Creating-Modules-de)
-  - [ISO neu erstellen](Rebuilding-ISO-de)
   - [CondinAPT](CondinAPT-de)
-  - [CondinAPT in MiniOS](CondinAPT-MiniOS-de)
 
 ## es
-**📋 Acerca de MiniOS**
-  - [Descripción General](About-MiniOS-es)
-  - [Arquitectura del Sistema](System-Architecture-es)
+**📂 Primeros pasos**
+  - [Inicio rápido](Quick-Start-es)
+  - [Acerca de MiniOS](About-MiniOS-es)
+  - [Compatibilidad de hardware](Hardware-Compatibility-es)
 
-**🚀 Instalación**
-  - [Guía de Inicio Rápido](Quick-Start-es)
-  - [Compatibilidad de Hardware](Hardware-Compatibility-es)
-  - [Instalando MiniOS](Installing-MiniOS-es)
-  - [Instalador de MiniOS](MiniOS-Installer-es)
-  - [Herramientas para Crear USB](USB-Creation-Tools-es)
+**📂 Instalando MiniOS**
+  - [Métodos de instalación](Installation-Methods-es)
+  - [Verificación de descargas](Verifying-Downloads-es)
+  - Herramientas de instalación
     - [Rufus](Rufus-es)
     - [Ventoy](Ventoy-es)
     - [Balena Etcher](Balena-Etcher-es)
-    - [UNetbootin](UNetbootin-es)
-    - [comando dd](dd-es)
-    - [Utilidad de Discos](Drive-Utility-es)
-    - [Método Original](Original-Method-es)
+    - [Utilidad de disco](Drive-Utility-es)
+    - [dd](dd-es)
+  - [Instalación manual basada en archivos](Manual-File-Based-Installation-es)
+  - [Instalador de MiniOS](MiniOS-Installer-es)
 
-**⚙️ Configuración**
-  - [Menús de Arranque](Boot-Menus-es)
-  - [Parámetros de Arranque](Boot-Parameters-es)
-  - [Archivo de Configuración](Configuration-File-es)
-  - [Parámetros de live-config](live-config-es)
-  - [Gestión de Sesiones](Session-Management-es)
+**📂 Usar MiniOS**
+  - [Modos de arranque](Boot-Modes-es)
+  - [Sesiones y persistencia](Sessions-and-Persistence-es)
+  - [Aplicaciones de MiniOS](MiniOS-Applications-es)
+  - [Redes](Networking-es)
+  - [Instalación de software](Installing-Software-es)
 
-**🛡️ Administración**
-  - [Lista de Paquetes](Packages-es)
-  - [Gestión del Kernel](Kernel-Management-es)
-  - [Endurecimiento de Seguridad](Security-Hardening-es)
-  - [Optimización de Rendimiento](Performance-Optimization-es)
+**📂 Preparar y personalizar MiniOS**
+  - [Preconfiguración de MiniOS](Preconfiguring-MiniOS-es)
+  - [Gestión de módulos](Managing-Modules-es)
+  - [Gestión de kernels](Managing-Kernels-es)
+  - [Creación de imágenes personalizadas de MiniOS](Creating-Custom-MiniOS-Images-es)
+  - [Personalizar el menú de arranque](Customizing-the-Boot-Menu-es)
+
+**📂 Mantenimiento y recuperación**
+  - [Actualizar MiniOS](Updating-MiniOS-es)
+  - [Copia de seguridad de MiniOS](Backing-Up-MiniOS-es)
+  - [Solución de problemas](Troubleshooting-es)
+  - [Seguridad](Security-es)
+  - [Rendimiento](Performance-es)
   - [Virtualización](Virtualization-es)
+
+**📂 Referencia**
+  - [Arquitectura del sistema](System-Architecture-es)
+  - Proceso de arranque
+    - [Descubrimiento del sistema](System-Discovery-es)
+    - [Carga de módulos](Module-Loading-es)
+    - [Internos de persistencia](Persistence-Internals-es)
+    - [Arranque por red](Network-Boot-es)
+  - [Parámetros de arranque](Boot-Parameters-es)
+  - Configuración
+    - [config.conf](config.conf-es)
+    - [live-config](live-config-es)
+  - [Contenido de paquetes y ediciones](Package-and-Edition-Contents-es)
 
 **🛠️ Desarrollo**
   - [Compilar MiniOS](Building-MiniOS-es)
-  - [Crear Módulos](Creating-Modules-es)
-  - [Reconstruir ISO](Rebuilding-ISO-es)
   - [CondinAPT](CondinAPT-es)
-  - [CondinAPT en MiniOS](CondinAPT-MiniOS-es)
 
 ## fr
-**📋 À propos de MiniOS**
-  - [Aperçu](About-MiniOS-fr)
-  - [Architecture du système](System-Architecture-fr)
-
-**🚀 Installation**
-  - [Guide de démarrage rapide](Quick-Start-fr)
+**📂 Premiers pas**
+  - [Démarrage rapide](Quick-Start-fr)
+  - [À propos de MiniOS](About-MiniOS-fr)
   - [Compatibilité matérielle](Hardware-Compatibility-fr)
-  - [Installation de MiniOS](Installing-MiniOS-fr)
-  - [Programme d’installation MiniOS](MiniOS-Installer-fr)
-  - [Outils de création USB](USB-Creation-Tools-fr)
+
+**📂 Installation de MiniOS**
+  - [Méthodes d'installation](Installation-Methods-fr)
+  - [Vérification des téléchargements](Verifying-Downloads-fr)
+  - Outils d'installation
     - [Rufus](Rufus-fr)
     - [Ventoy](Ventoy-fr)
     - [Balena Etcher](Balena-Etcher-fr)
-    - [UNetbootin](UNetbootin-fr)
-    - [commande dd](dd-fr)
     - [Utilitaire de disque](Drive-Utility-fr)
-    - [Méthode originale](Original-Method-fr)
+    - [dd](dd-fr)
+  - [Installation manuelle basée sur les fichiers](Manual-File-Based-Installation-fr)
+  - [Programme d’installation MiniOS](MiniOS-Installer-fr)
 
-**⚙️ Configuration**
-  - [Menus de démarrage](Boot-Menus-fr)
-  - [Paramètres de démarrage](Boot-Parameters-fr)
-  - [Fichier de configuration](Configuration-File-fr)
-  - [Paramètres live-config](live-config-fr)
-  - [Gestion de session](Session-Management-fr)
+**📂 Utiliser MiniOS**
+  - [Modes de démarrage](Boot-Modes-fr)
+  - [Sessions et persistance](Sessions-and-Persistence-fr)
+  - [Applications MiniOS](MiniOS-Applications-fr)
+  - [Réseau](Networking-fr)
+  - [Installation de logiciels](Installing-Software-fr)
 
-**🛡️ Administration**
-  - [Liste des paquets](Packages-fr)
-  - [Gestion du noyau](Kernel-Management-fr)
-  - [Renforcement de la sécurité](Security-Hardening-fr)
-  - [Optimisation des performances](Performance-Optimization-fr)
+**📂 Préparer et personnaliser MiniOS**
+  - [Préconfiguration de MiniOS](Preconfiguring-MiniOS-fr)
+  - [Gestion des modules](Managing-Modules-fr)
+  - [Gestion des noyaux](Managing-Kernels-fr)
+  - [Créer des images MiniOS personnalisées](Creating-Custom-MiniOS-Images-fr)
+  - [Personnaliser le menu de démarrage](Customizing-the-Boot-Menu-fr)
+
+**📂 Maintenance et récupération**
+  - [Mise à jour de MiniOS](Updating-MiniOS-fr)
+  - [Sauvegarder MiniOS](Backing-Up-MiniOS-fr)
+  - [Dépannage](Troubleshooting-fr)
+  - [Sécurité](Security-fr)
+  - [Performance](Performance-fr)
   - [Virtualisation](Virtualization-fr)
 
+**📂 Référence**
+  - [Architecture du système](System-Architecture-fr)
+  - Processus de démarrage
+    - [Découverte du système](System-Discovery-fr)
+    - [Chargement des modules](Module-Loading-fr)
+    - [Internes de la persistance](Persistence-Internals-fr)
+    - [Démarrage réseau](Network-Boot-fr)
+  - [Paramètres de démarrage](Boot-Parameters-fr)
+  - Configuration
+    - [config.conf](config.conf-fr)
+    - [live-config](live-config-fr)
+  - [Contenu des paquets et éditions](Package-and-Edition-Contents-fr)
+
 **🛠️ Développement**
-  - [Compilation de MiniOS](Building-MiniOS-fr)
-  - [Création de modules](Creating-Modules-fr)
-  - [Reconstruction de l’ISO](Rebuilding-ISO-fr)
+  - [Compiler MiniOS](Building-MiniOS-fr)
   - [CondinAPT](CondinAPT-fr)
-  - [CondinAPT dans MiniOS](CondinAPT-MiniOS-fr)
 
 ## id
-**📋 Tentang MiniOS**
-  - [Ikhtisar](About-MiniOS-id)
-  - [Arsitektur Sistem](System-Architecture-id)
+**📂 Memulai**
+  - [Mulai cepat](Quick-Start-id)
+  - [Tentang MiniOS](About-MiniOS-id)
+  - [Kompatibilitas perangkat keras](Hardware-Compatibility-id)
 
-**🚀 Instalasi**
-  - [Panduan Mulai Cepat](Quick-Start-id)
-  - [Kompatibilitas Perangkat Keras](Hardware-Compatibility-id)
-  - [Menginstal MiniOS](Installing-MiniOS-id)
-  - [Installer MiniOS](MiniOS-Installer-id)
-  - [Alat Pembuatan USB](USB-Creation-Tools-id)
+**📂 Menginstal MiniOS**
+  - [Metode instalasi](Installation-Methods-id)
+  - [Memverifikasi unduhan](Verifying-Downloads-id)
+  - Alat instalasi
     - [Rufus](Rufus-id)
     - [Ventoy](Ventoy-id)
     - [Balena Etcher](Balena-Etcher-id)
-    - [UNetbootin](UNetbootin-id)
-    - [Perintah dd](dd-id)
-    - [Drive Utility](Drive-Utility-id)
-    - [Metode Original](Original-Method-id)
+    - [Utilitas Disk](Drive-Utility-id)
+    - [dd](dd-id)
+  - [Instalasi manual berbasis file](Manual-File-Based-Installation-id)
+  - [Penginstal MiniOS](MiniOS-Installer-id)
 
-**⚙️ Konfigurasi**
-  - [Menu Boot](Boot-Menus-id)
-  - [Parameter Boot](Boot-Parameters-id)
-  - [Berkas Konfigurasi](Configuration-File-id)
-  - [Parameter live-config](live-config-id)
-  - [Manajemen Sesi](Session-Management-id)
+**📂 Menggunakan MiniOS**
+  - [Mode boot](Boot-Modes-id)
+  - [Sesi dan persistensi](Sessions-and-Persistence-id)
+  - [Aplikasi MiniOS](MiniOS-Applications-id)
+  - [Jaringan](Networking-id)
+  - [Menginstal perangkat lunak](Installing-Software-id)
 
-**🛡️ Administrasi**
-  - [Daftar Paket](Packages-id)
-  - [Manajemen Kernel](Kernel-Management-id)
-  - [Penguatan Keamanan](Security-Hardening-id)
-  - [Optimasi Performa](Performance-Optimization-id)
+**📂 Menyiapkan dan menyesuaikan MiniOS**
+  - [Pra-konfigurasi MiniOS](Preconfiguring-MiniOS-id)
+  - [Mengelola modul](Managing-Modules-id)
+  - [Mengelola kernel](Managing-Kernels-id)
+  - [Membuat citra MiniOS kustom](Creating-Custom-MiniOS-Images-id)
+  - [Menyesuaikan menu boot](Customizing-the-Boot-Menu-id)
+
+**📂 Pemeliharaan dan pemulihan**
+  - [Memperbarui MiniOS](Updating-MiniOS-id)
+  - [Mencadangkan MiniOS](Backing-Up-MiniOS-id)
+  - [Pemecahan masalah](Troubleshooting-id)
+  - [Keamanan](Security-id)
+  - [Performa](Performance-id)
   - [Virtualisasi](Virtualization-id)
+
+**📂 Referensi**
+  - [Arsitektur sistem](System-Architecture-id)
+  - Proses boot
+    - [Penemuan sistem](System-Discovery-id)
+    - [Pemuatan modul](Module-Loading-id)
+    - [Internal persistensi](Persistence-Internals-id)
+    - [Boot jaringan](Network-Boot-id)
+  - [Parameter boot](Boot-Parameters-id)
+  - Konfigurasi
+    - [config.conf](config.conf-id)
+    - [live-config](live-config-id)
+  - [Isi paket dan edisi](Package-and-Edition-Contents-id)
 
 **🛠️ Pengembangan**
   - [Membangun MiniOS](Building-MiniOS-id)
-  - [Membuat Modul](Creating-Modules-id)
-  - [Membangun Ulang ISO](Rebuilding-ISO-id)
   - [CondinAPT](CondinAPT-id)
-  - [CondinAPT di MiniOS](CondinAPT-MiniOS-id)
 
 ## it
-**📋 Informazioni su MiniOS**
-  - [Panoramica](About-MiniOS-it)
-  - [Architettura di Sistema](System-Architecture-it)
+**📂 Per iniziare**
+  - [Avvio rapido](Quick-Start-it)
+  - [Informazioni su MiniOS](About-MiniOS-it)
+  - [Compatibilità hardware](Hardware-Compatibility-it)
 
-**🚀 Installazione**
-  - [Guida Rapida](Quick-Start-it)
-  - [Compatibilità Hardware](Hardware-Compatibility-it)
-  - [Installazione di MiniOS](Installing-MiniOS-it)
-  - [Installatore MiniOS](MiniOS-Installer-it)
-  - [Strumenti per Creare USB](USB-Creation-Tools-it)
+**📂 Installazione di MiniOS**
+  - [Metodi di installazione](Installation-Methods-it)
+  - [Verifica dei download](Verifying-Downloads-it)
+  - Strumenti di installazione
     - [Rufus](Rufus-it)
     - [Ventoy](Ventoy-it)
     - [Balena Etcher](Balena-Etcher-it)
-    - [UNetbootin](UNetbootin-it)
-    - [comando dd](dd-it)
-    - [Utility Disco](Drive-Utility-it)
-    - [Metodo Originale](Original-Method-it)
+    - [Utilità disco](Drive-Utility-it)
+    - [dd](dd-it)
+  - [Installazione manuale basata su file](Manual-File-Based-Installation-it)
+  - [Installatore MiniOS](MiniOS-Installer-it)
 
-**⚙️ Configurazione**
-  - [Menu di Avvio](Boot-Menus-it)
-  - [Parametri di Avvio](Boot-Parameters-it)
-  - [File di Configurazione](Configuration-File-it)
-  - [Parametri live-config](live-config-it)
-  - [Gestione Sessione](Session-Management-it)
+**📂 Usare MiniOS**
+  - [Modalità di avvio](Boot-Modes-it)
+  - [Sessioni e persistenza](Sessions-and-Persistence-it)
+  - [Applicazioni MiniOS](MiniOS-Applications-it)
+  - [Rete](Networking-it)
+  - [Installazione software](Installing-Software-it)
 
-**🛡️ Amministrazione**
-  - [Elenco Pacchetti](Packages-it)
-  - [Gestione Kernel](Kernel-Management-it)
-  - [Rafforzamento della Sicurezza](Security-Hardening-it)
-  - [Ottimizzazione Prestazioni](Performance-Optimization-it)
+**📂 Preparare e personalizzare MiniOS**
+  - [Preconfigurazione di MiniOS](Preconfiguring-MiniOS-it)
+  - [Gestione dei moduli](Managing-Modules-it)
+  - [Gestione dei kernel](Managing-Kernels-it)
+  - [Creazione di immagini MiniOS personalizzate](Creating-Custom-MiniOS-Images-it)
+  - [Personalizzazione del menu di avvio](Customizing-the-Boot-Menu-it)
+
+**📂 Manutenzione e ripristino**
+  - [Aggiornamento di MiniOS](Updating-MiniOS-it)
+  - [Backup di MiniOS](Backing-Up-MiniOS-it)
+  - [Risoluzione dei problemi](Troubleshooting-it)
+  - [Sicurezza](Security-it)
+  - [Prestazioni](Performance-it)
   - [Virtualizzazione](Virtualization-it)
+
+**📂 Riferimento**
+  - [Architettura di sistema](System-Architecture-it)
+  - Processo di avvio
+    - [Rilevamento del sistema](System-Discovery-it)
+    - [Caricamento dei moduli](Module-Loading-it)
+    - [Interni della persistenza](Persistence-Internals-it)
+    - [Avvio da rete](Network-Boot-it)
+  - [Parametri di avvio](Boot-Parameters-it)
+  - Configurazione
+    - [config.conf](config.conf-it)
+    - [live-config](live-config-it)
+  - [Contenuto di pacchetti ed edizioni](Package-and-Edition-Contents-it)
 
 **🛠️ Sviluppo**
   - [Compilare MiniOS](Building-MiniOS-it)
-  - [Creazione Moduli](Creating-Modules-it)
-  - [Ricostruzione ISO](Rebuilding-ISO-it)
   - [CondinAPT](CondinAPT-it)
-  - [CondinAPT in MiniOS](CondinAPT-MiniOS-it)
 
 ## pt-BR
-**📋 Sobre o MiniOS**
-  - [Visão Geral](About-MiniOS-pt-BR)
-  - [Arquitetura do Sistema](System-Architecture-pt-BR)
+**📂 Primeiros passos**
+  - [Início rápido](Quick-Start-pt-BR)
+  - [Sobre o MiniOS](About-MiniOS-pt-BR)
+  - [Compatibilidade de hardware](Hardware-Compatibility-pt-BR)
 
-**🚀 Instalação**
-  - [Guia de Início Rápido](Quick-Start-pt-BR)
-  - [Compatibilidade de Hardware](Hardware-Compatibility-pt-BR)
-  - [Instalando o MiniOS](Installing-MiniOS-pt-BR)
-  - [Instalador do MiniOS](MiniOS-Installer-pt-BR)
-  - [Ferramentas de Criação de USB](USB-Creation-Tools-pt-BR)
+**📂 Instalando o MiniOS**
+  - [Métodos de instalação](Installation-Methods-pt-BR)
+  - [Verificando downloads](Verifying-Downloads-pt-BR)
+  - Ferramentas de instalação
     - [Rufus](Rufus-pt-BR)
     - [Ventoy](Ventoy-pt-BR)
     - [Balena Etcher](Balena-Etcher-pt-BR)
-    - [UNetbootin](UNetbootin-pt-BR)
-    - [comando dd](dd-pt-BR)
-    - [Utilitário de Disco](Drive-Utility-pt-BR)
-    - [Método Original](Original-Method-pt-BR)
+    - [Utilitário de disco](Drive-Utility-pt-BR)
+    - [dd](dd-pt-BR)
+  - [Instalação manual baseada em arquivos](Manual-File-Based-Installation-pt-BR)
+  - [Instalador do MiniOS](MiniOS-Installer-pt-BR)
 
-**⚙️ Configuração**
-  - [Menus de Boot](Boot-Menus-pt-BR)
-  - [Parâmetros de Boot](Boot-Parameters-pt-BR)
-  - [Arquivo de Configuração](Configuration-File-pt-BR)
-  - [Parâmetros live-config](live-config-pt-BR)
-  - [Gerenciamento de Sessão](Session-Management-pt-BR)
+**📂 Usar MiniOS**
+  - [Modos de boot](Boot-Modes-pt-BR)
+  - [Sessões e persistência](Sessions-and-Persistence-pt-BR)
+  - [Aplicativos MiniOS](MiniOS-Applications-pt-BR)
+  - [Rede](Networking-pt-BR)
+  - [Instalando softwares](Installing-Software-pt-BR)
 
-**🛡️ Administração**
-  - [Lista de Pacotes](Packages-pt-BR)
-  - [Gerenciamento de Kernel](Kernel-Management-pt-BR)
-  - [Reforço de Segurança](Security-Hardening-pt-BR)
-  - [Otimização de Desempenho](Performance-Optimization-pt-BR)
+**📂 Preparando e personalizando o MiniOS**
+  - [Pré-configurando o MiniOS](Preconfiguring-MiniOS-pt-BR)
+  - [Gerenciando módulos](Managing-Modules-pt-BR)
+  - [Gerenciando kernels](Managing-Kernels-pt-BR)
+  - [Criando imagens personalizadas do MiniOS](Creating-Custom-MiniOS-Images-pt-BR)
+  - [Personalizando o menu de boot](Customizing-the-Boot-Menu-pt-BR)
+
+**📂 Manutenção e recuperação**
+  - [Atualizando o MiniOS](Updating-MiniOS-pt-BR)
+  - [Fazendo backup do MiniOS](Backing-Up-MiniOS-pt-BR)
+  - [Solução de problemas](Troubleshooting-pt-BR)
+  - [Segurança](Security-pt-BR)
+  - [Desempenho](Performance-pt-BR)
   - [Virtualização](Virtualization-pt-BR)
 
+**📂 Referência**
+  - [Arquitetura do sistema](System-Architecture-pt-BR)
+  - Processo de boot
+    - [Descoberta do sistema](System-Discovery-pt-BR)
+    - [Carregamento de módulos](Module-Loading-pt-BR)
+    - [Internos da persistência](Persistence-Internals-pt-BR)
+    - [Boot pela rede](Network-Boot-pt-BR)
+  - [Parâmetros de boot](Boot-Parameters-pt-BR)
+  - Configuração
+    - [config.conf](config.conf-pt-BR)
+    - [live-config](live-config-pt-BR)
+  - [Conteúdo dos pacotes e edições](Package-and-Edition-Contents-pt-BR)
+
 **🛠️ Desenvolvimento**
-  - [Compilando o MiniOS](Building-MiniOS-pt-BR)
-  - [Criando Módulos](Creating-Modules-pt-BR)
-  - [Reconstruindo ISO](Rebuilding-ISO-pt-BR)
+  - [Compilando MiniOS](Building-MiniOS-pt-BR)
   - [CondinAPT](CondinAPT-pt-BR)
-  - [CondinAPT no MiniOS](CondinAPT-MiniOS-pt-BR)
 
 ## ru
-**📋 О MiniOS**
-  - [Обзор](About-MiniOS-ru)
-  - [Архитектура системы](System-Architecture-ru)
-
-**🚀 Установка**
-  - [Краткое руководство](Quick-Start-ru)
+**📂 Начало работы**
+  - [Быстрый старт](Quick-Start-ru)
+  - [О MiniOS](About-MiniOS-ru)
   - [Совместимость с оборудованием](Hardware-Compatibility-ru)
-  - [Установка MiniOS](Installing-MiniOS-ru)
-  - [Установщик MiniOS](MiniOS-Installer-ru)
-  - [Инструменты для создания USB](USB-Creation-Tools-ru)
+
+**📂 Установка MiniOS**
+  - [Методы установки](Installation-Methods-ru)
+  - [Проверка загрузок](Verifying-Downloads-ru)
+  - Инструменты установки
     - [Rufus](Rufus-ru)
     - [Ventoy](Ventoy-ru)
     - [Balena Etcher](Balena-Etcher-ru)
-    - [UNetbootin](UNetbootin-ru)
-    - [команда dd](dd-ru)
-    - [Утилита дисков](Drive-Utility-ru)
-    - [Оригинальный метод](Original-Method-ru)
+    - [Дисковая утилита](Drive-Utility-ru)
+    - [dd](dd-ru)
+  - [Ручная установка на основе файлов](Manual-File-Based-Installation-ru)
+  - [Установщик MiniOS](MiniOS-Installer-ru)
 
-**⚙️ Конфигурация**
-  - [Меню загрузки](Boot-Menus-ru)
-  - [Параметры загрузки](Boot-Parameters-ru)
-  - [Файл конфигурации](Configuration-File-ru)
-  - [Параметры live-config](live-config-ru)
-  - [Управление сессией](Session-Management-ru)
+**📂 Использование MiniOS**
+  - [Режимы загрузки](Boot-Modes-ru)
+  - [Сессии и постоянство](Sessions-and-Persistence-ru)
+  - [Приложения MiniOS](MiniOS-Applications-ru)
+  - [Сетевые подключения](Networking-ru)
+  - [Установка программ](Installing-Software-ru)
 
-**🛡️ Администрирование**
-  - [Список пакетов](Packages-ru)
-  - [Управление ядром](Kernel-Management-ru)
-  - [Усиление безопасности](Security-Hardening-ru)
-  - [Оптимизация производительности](Performance-Optimization-ru)
+**📂 Подготовка и настройка MiniOS**
+  - [Предварительная настройка MiniOS](Preconfiguring-MiniOS-ru)
+  - [Управление модулями](Managing-Modules-ru)
+  - [Управление ядрами](Managing-Kernels-ru)
+  - [Создание пользовательских образов MiniOS](Creating-Custom-MiniOS-Images-ru)
+  - [Настройка загрузочного меню](Customizing-the-Boot-Menu-ru)
+
+**📂 Обслуживание и восстановление**
+  - [Обновление MiniOS](Updating-MiniOS-ru)
+  - [Резервное копирование MiniOS](Backing-Up-MiniOS-ru)
+  - [Устранение неполадок](Troubleshooting-ru)
+  - [Безопасность](Security-ru)
+  - [Производительность](Performance-ru)
   - [Виртуализация](Virtualization-ru)
+
+**📂 Справочник**
+  - [Архитектура системы](System-Architecture-ru)
+  - Процесс загрузки
+    - [Обнаружение системы](System-Discovery-ru)
+    - [Загрузка модулей](Module-Loading-ru)
+    - [Внутреннее устройство постоянства](Persistence-Internals-ru)
+    - [Сетевой загрузчик](Network-Boot-ru)
+  - [Параметры загрузки](Boot-Parameters-ru)
+  - Конфигурация
+    - [config.conf](config.conf-ru)
+    - [live-config](live-config-ru)
+  - [Содержимое пакета и редакций](Package-and-Edition-Contents-ru)
 
 **🛠️ Разработка**
   - [Сборка MiniOS](Building-MiniOS-ru)
-  - [Создание модулей](Creating-Modules-ru)
-  - [Пересборка ISO](Rebuilding-ISO-ru)
   - [CondinAPT](CondinAPT-ru)
-  - [CondinAPT в MiniOS](CondinAPT-MiniOS-ru)

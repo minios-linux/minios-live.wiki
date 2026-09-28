@@ -1,44 +1,54 @@
-# MiniOS Wiki
+# MiniOS
 
-**Надёжный и удобный портативный Linux**
+**Быстро. Просто. Надёжно.**
 
-Основан на Debian, обеспечивает гибкость для восстановления системы и повседневного использования.
+Легковесный, портативный и модульный дистрибутив Linux на базе Debian.
 
-- **Портативный**: Запуск с USB с сохранением изменений.
-- **Модульный**: Легко настраивается с помощью модулей SquashFS.
-- **На базе Debian**: Стабильная и совместимая основа.
 
-## 📋 О MiniOS
-  - **[Обзор](About-MiniOS-ru)**
-  - **[Архитектура системы](System-Architecture-ru)**
-
-## 🚀 Установка
-  - **[Краткое руководство](Quick-Start-ru)**
+## 📂 Начало работы
+  - **[Быстрый старт](Quick-Start-ru)**
+  - **[О MiniOS](About-MiniOS-ru)**
   - **[Совместимость с оборудованием](Hardware-Compatibility-ru)**
-  - **[Установка MiniOS](Installing-MiniOS-ru)**
+
+## 📂 Установка MiniOS
+  - **[Методы установки](Installation-Methods-ru)**
+  - **[Проверка загрузок](Verifying-Downloads-ru)**
+  - **Инструменты установки**
+  - **[Ручная установка на основе файлов](Manual-File-Based-Installation-ru)**
   - **[Установщик MiniOS](MiniOS-Installer-ru)**
-  - **[Инструменты для создания USB](USB-Creation-Tools-ru)**
 
-## ⚙️ Конфигурация
-  - **[Меню загрузки](Boot-Menus-ru)**
-  - **[Параметры загрузки](Boot-Parameters-ru)**
-  - **[Файл конфигурации](Configuration-File-ru)**
-  - **[Параметры live-config](live-config-ru)**
-  - **[Управление сессией](Session-Management-ru)**
+## 📂 Использование MiniOS
+  - **[Режимы загрузки](Boot-Modes-ru)**
+  - **[Сессии и постоянство](Sessions-and-Persistence-ru)**
+  - **[Приложения MiniOS](MiniOS-Applications-ru)**
+  - **[Сетевые подключения](Networking-ru)**
+  - **[Установка программ](Installing-Software-ru)**
 
-## 🛡️ Администрирование
-  - **[Список пакетов](Packages-ru)**
-  - **[Управление ядром](Kernel-Management-ru)**
-  - **[Усиление безопасности](Security-Hardening-ru)**
-  - **[Оптимизация производительности](Performance-Optimization-ru)**
+## 📂 Подготовка и настройка MiniOS
+  - **[Предварительная настройка MiniOS](Preconfiguring-MiniOS-ru)**
+  - **[Управление модулями](Managing-Modules-ru)**
+  - **[Управление ядрами](Managing-Kernels-ru)**
+  - **[Создание пользовательских образов MiniOS](Creating-Custom-MiniOS-Images-ru)**
+  - **[Настройка загрузочного меню](Customizing-the-Boot-Menu-ru)**
+
+## 📂 Обслуживание и восстановление
+  - **[Обновление MiniOS](Updating-MiniOS-ru)**
+  - **[Резервное копирование MiniOS](Backing-Up-MiniOS-ru)**
+  - **[Устранение неполадок](Troubleshooting-ru)**
+  - **[Безопасность](Security-ru)**
+  - **[Производительность](Performance-ru)**
   - **[Виртуализация](Virtualization-ru)**
+
+## 📂 Справочник
+  - **[Архитектура системы](System-Architecture-ru)**
+  - **Процесс загрузки**
+  - **[Параметры загрузки](Boot-Parameters-ru)**
+  - **Конфигурация**
+  - **[Содержимое пакета и редакций](Package-and-Edition-Contents-ru)**
 
 ## 🛠️ Разработка
   - **[Сборка MiniOS](Building-MiniOS-ru)**
-  - **[Создание модулей](Creating-Modules-ru)**
-  - **[Пересборка ISO](Rebuilding-ISO-ru)**
   - **[CondinAPT](CondinAPT-ru)**
-  - **[CondinAPT в MiniOS](CondinAPT-MiniOS-ru)**
 
 ## 🌐 Additional Resources
   - **Official Website**: [minios.dev](https://minios.dev)

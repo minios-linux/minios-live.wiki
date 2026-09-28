@@ -1,44 +1,54 @@
-# MiniOS Wiki
+# MiniOS
 
-**Linux portabel yang andal dan mudah digunakan**
+**Cepat. Sederhana. Andal.**
 
-Dibangun di atas Debian, menawarkan fleksibilitas untuk pemulihan sistem dan penggunaan sehari-hari.
+Distribusi Linux berbasis Debian yang ringan, portabel, dan modular.
 
-- **Portabel**: Jalankan dari USB dengan perubahan yang persisten.
-- **Modular**: Mudah dikustomisasi dengan modul SquashFS.
-- **Berbasis Debian**: Fondasi yang stabil dan kompatibel.
 
-## 📋 Tentang MiniOS
-  - **[Ikhtisar](About-MiniOS-id)**
-  - **[Arsitektur Sistem](System-Architecture-id)**
+## 📂 Memulai
+  - **[Mulai cepat](Quick-Start-id)**
+  - **[Tentang MiniOS](About-MiniOS-id)**
+  - **[Kompatibilitas perangkat keras](Hardware-Compatibility-id)**
 
-## 🚀 Instalasi
-  - **[Panduan Mulai Cepat](Quick-Start-id)**
-  - **[Kompatibilitas Perangkat Keras](Hardware-Compatibility-id)**
-  - **[Menginstal MiniOS](Installing-MiniOS-id)**
-  - **[Installer MiniOS](MiniOS-Installer-id)**
-  - **[Alat Pembuatan USB](USB-Creation-Tools-id)**
+## 📂 Menginstal MiniOS
+  - **[Metode instalasi](Installation-Methods-id)**
+  - **[Memverifikasi unduhan](Verifying-Downloads-id)**
+  - **Alat instalasi**
+  - **[Instalasi manual berbasis file](Manual-File-Based-Installation-id)**
+  - **[Penginstal MiniOS](MiniOS-Installer-id)**
 
-## ⚙️ Konfigurasi
-  - **[Menu Boot](Boot-Menus-id)**
-  - **[Parameter Boot](Boot-Parameters-id)**
-  - **[Berkas Konfigurasi](Configuration-File-id)**
-  - **[Parameter live-config](live-config-id)**
-  - **[Manajemen Sesi](Session-Management-id)**
+## 📂 Menggunakan MiniOS
+  - **[Mode boot](Boot-Modes-id)**
+  - **[Sesi dan persistensi](Sessions-and-Persistence-id)**
+  - **[Aplikasi MiniOS](MiniOS-Applications-id)**
+  - **[Jaringan](Networking-id)**
+  - **[Menginstal perangkat lunak](Installing-Software-id)**
 
-## 🛡️ Administrasi
-  - **[Daftar Paket](Packages-id)**
-  - **[Manajemen Kernel](Kernel-Management-id)**
-  - **[Penguatan Keamanan](Security-Hardening-id)**
-  - **[Optimasi Performa](Performance-Optimization-id)**
+## 📂 Menyiapkan dan menyesuaikan MiniOS
+  - **[Pra-konfigurasi MiniOS](Preconfiguring-MiniOS-id)**
+  - **[Mengelola modul](Managing-Modules-id)**
+  - **[Mengelola kernel](Managing-Kernels-id)**
+  - **[Membuat citra MiniOS kustom](Creating-Custom-MiniOS-Images-id)**
+  - **[Menyesuaikan menu boot](Customizing-the-Boot-Menu-id)**
+
+## 📂 Pemeliharaan dan pemulihan
+  - **[Memperbarui MiniOS](Updating-MiniOS-id)**
+  - **[Mencadangkan MiniOS](Backing-Up-MiniOS-id)**
+  - **[Pemecahan masalah](Troubleshooting-id)**
+  - **[Keamanan](Security-id)**
+  - **[Performa](Performance-id)**
   - **[Virtualisasi](Virtualization-id)**
+
+## 📂 Referensi
+  - **[Arsitektur sistem](System-Architecture-id)**
+  - **Proses boot**
+  - **[Parameter boot](Boot-Parameters-id)**
+  - **Konfigurasi**
+  - **[Isi paket dan edisi](Package-and-Edition-Contents-id)**
 
 ## 🛠️ Pengembangan
   - **[Membangun MiniOS](Building-MiniOS-id)**
-  - **[Membuat Modul](Creating-Modules-id)**
-  - **[Membangun Ulang ISO](Rebuilding-ISO-id)**
   - **[CondinAPT](CondinAPT-id)**
-  - **[CondinAPT di MiniOS](CondinAPT-MiniOS-id)**
 
 ## 🌐 Additional Resources
   - **Official Website**: [minios.dev](https://minios.dev)

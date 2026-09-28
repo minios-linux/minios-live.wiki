@@ -1,44 +1,54 @@
-# MiniOS Wiki
+# MiniOS
 
-**Zuverlässiges und benutzerfreundliches portables Linux**
+**Schnell. Einfach. Zuverlässig.**
 
-Basiert auf Debian und bietet Flexibilität für Systemwiederherstellung und den täglichen Einsatz.
+Leichtgewichtige, portable und modulare Linux-Distribution auf Debian-Basis.
 
-- **Portabel**: Vom USB-Stick mit persistenten Änderungen ausführen.
-- **Modular**: Einfach anpassbar mit SquashFS-Modulen.
-- **Debian-basiert**: Stabile und kompatible Grundlage.
 
-## 📋 Über MiniOS
-  - **[Übersicht](About-MiniOS-de)**
-  - **[Systemarchitektur](System-Architecture-de)**
-
-## 🚀 Installation
-  - **[Schnellstartanleitung](Quick-Start-de)**
+## 📂 Erste Schritte
+  - **[Schnellstart](Quick-Start-de)**
+  - **[Über MiniOS](About-MiniOS-de)**
   - **[Hardware-Kompatibilität](Hardware-Compatibility-de)**
-  - **[MiniOS Installation](Installing-MiniOS-de)**
-  - **[MiniOS Installer](MiniOS-Installer-de)**
-  - **[USB-Erstellungstools](USB-Creation-Tools-de)**
 
-## ⚙️ Konfiguration
-  - **[Boot-Menüs](Boot-Menus-de)**
-  - **[Boot-Parameter](Boot-Parameters-de)**
-  - **[Konfigurationsdatei](Configuration-File-de)**
-  - **[live-config-Parameter](live-config-de)**
-  - **[Sitzungsverwaltung](Session-Management-de)**
+## 📂 MiniOS installieren
+  - **[Installationsmethoden](Installation-Methods-de)**
+  - **[Downloads verifizieren](Verifying-Downloads-de)**
+  - **Installationswerkzeuge**
+  - **[Manuelle dateibasierte Installation](Manual-File-Based-Installation-de)**
+  - **[MiniOS-Installationsprogramm](MiniOS-Installer-de)**
 
-## 🛡️ Administration
-  - **[Paketliste](Packages-de)**
-  - **[Kernel-Verwaltung](Kernel-Management-de)**
-  - **[Sicherheits-Härtung](Security-Hardening-de)**
-  - **[Leistungsoptimierung](Performance-Optimization-de)**
+## 📂 MiniOS verwenden
+  - **[Startmodi](Boot-Modes-de)**
+  - **[Sitzungen und Persistenz](Sessions-and-Persistence-de)**
+  - **[MiniOS-Anwendungen](MiniOS-Applications-de)**
+  - **[Netzwerk](Networking-de)**
+  - **[Software installieren](Installing-Software-de)**
+
+## 📂 MiniOS vorbereiten und anpassen
+  - **[MiniOS vorkonfigurieren](Preconfiguring-MiniOS-de)**
+  - **[Module verwalten](Managing-Modules-de)**
+  - **[Kernel verwalten](Managing-Kernels-de)**
+  - **[Eigene MiniOS-Images erstellen](Creating-Custom-MiniOS-Images-de)**
+  - **[Startmenü anpassen](Customizing-the-Boot-Menu-de)**
+
+## 📂 Wartung und Wiederherstellung
+  - **[MiniOS aktualisieren](Updating-MiniOS-de)**
+  - **[MiniOS sichern](Backing-Up-MiniOS-de)**
+  - **[Fehlerbehebung](Troubleshooting-de)**
+  - **[Sicherheit](Security-de)**
+  - **[Leistung](Performance-de)**
   - **[Virtualisierung](Virtualization-de)**
+
+## 📂 Referenz
+  - **[Systemarchitektur](System-Architecture-de)**
+  - **Startvorgang**
+  - **[Startparameter](Boot-Parameters-de)**
+  - **Konfiguration**
+  - **[Paket- und Editionsinhalte](Package-and-Edition-Contents-de)**
 
 ## 🛠️ Entwicklung
   - **[MiniOS erstellen](Building-MiniOS-de)**
-  - **[Module erstellen](Creating-Modules-de)**
-  - **[ISO neu erstellen](Rebuilding-ISO-de)**
   - **[CondinAPT](CondinAPT-de)**
-  - **[CondinAPT in MiniOS](CondinAPT-MiniOS-de)**
 
 ## 🌐 Additional Resources
   - **Official Website**: [minios.dev](https://minios.dev)

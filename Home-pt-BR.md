@@ -1,44 +1,54 @@
-# MiniOS Wiki
+# MiniOS
 
-**Linux portátil confiável e fácil de usar**
+**Rápido. Simples. Confiável.**
 
-Baseado no Debian, oferece flexibilidade para recuperação do sistema e uso diário.
+Distribuição Linux leve, portátil e modular baseada no Debian.
 
-- **Portátil**: Execute a partir do USB com alterações persistentes.
-- **Modular**: Fácil de personalizar com módulos SquashFS.
-- **Baseado no Debian**: Fundação estável e compatível.
 
-## 📋 Sobre o MiniOS
-  - **[Visão Geral](About-MiniOS-pt-BR)**
-  - **[Arquitetura do Sistema](System-Architecture-pt-BR)**
+## 📂 Primeiros passos
+  - **[Início rápido](Quick-Start-pt-BR)**
+  - **[Sobre o MiniOS](About-MiniOS-pt-BR)**
+  - **[Compatibilidade de hardware](Hardware-Compatibility-pt-BR)**
 
-## 🚀 Instalação
-  - **[Guia de Início Rápido](Quick-Start-pt-BR)**
-  - **[Compatibilidade de Hardware](Hardware-Compatibility-pt-BR)**
-  - **[Instalando o MiniOS](Installing-MiniOS-pt-BR)**
+## 📂 Instalando o MiniOS
+  - **[Métodos de instalação](Installation-Methods-pt-BR)**
+  - **[Verificando downloads](Verifying-Downloads-pt-BR)**
+  - **Ferramentas de instalação**
+  - **[Instalação manual baseada em arquivos](Manual-File-Based-Installation-pt-BR)**
   - **[Instalador do MiniOS](MiniOS-Installer-pt-BR)**
-  - **[Ferramentas de Criação de USB](USB-Creation-Tools-pt-BR)**
 
-## ⚙️ Configuração
-  - **[Menus de Boot](Boot-Menus-pt-BR)**
-  - **[Parâmetros de Boot](Boot-Parameters-pt-BR)**
-  - **[Arquivo de Configuração](Configuration-File-pt-BR)**
-  - **[Parâmetros live-config](live-config-pt-BR)**
-  - **[Gerenciamento de Sessão](Session-Management-pt-BR)**
+## 📂 Usar MiniOS
+  - **[Modos de boot](Boot-Modes-pt-BR)**
+  - **[Sessões e persistência](Sessions-and-Persistence-pt-BR)**
+  - **[Aplicativos MiniOS](MiniOS-Applications-pt-BR)**
+  - **[Rede](Networking-pt-BR)**
+  - **[Instalando softwares](Installing-Software-pt-BR)**
 
-## 🛡️ Administração
-  - **[Lista de Pacotes](Packages-pt-BR)**
-  - **[Gerenciamento de Kernel](Kernel-Management-pt-BR)**
-  - **[Reforço de Segurança](Security-Hardening-pt-BR)**
-  - **[Otimização de Desempenho](Performance-Optimization-pt-BR)**
+## 📂 Preparando e personalizando o MiniOS
+  - **[Pré-configurando o MiniOS](Preconfiguring-MiniOS-pt-BR)**
+  - **[Gerenciando módulos](Managing-Modules-pt-BR)**
+  - **[Gerenciando kernels](Managing-Kernels-pt-BR)**
+  - **[Criando imagens personalizadas do MiniOS](Creating-Custom-MiniOS-Images-pt-BR)**
+  - **[Personalizando o menu de boot](Customizing-the-Boot-Menu-pt-BR)**
+
+## 📂 Manutenção e recuperação
+  - **[Atualizando o MiniOS](Updating-MiniOS-pt-BR)**
+  - **[Fazendo backup do MiniOS](Backing-Up-MiniOS-pt-BR)**
+  - **[Solução de problemas](Troubleshooting-pt-BR)**
+  - **[Segurança](Security-pt-BR)**
+  - **[Desempenho](Performance-pt-BR)**
   - **[Virtualização](Virtualization-pt-BR)**
 
+## 📂 Referência
+  - **[Arquitetura do sistema](System-Architecture-pt-BR)**
+  - **Processo de boot**
+  - **[Parâmetros de boot](Boot-Parameters-pt-BR)**
+  - **Configuração**
+  - **[Conteúdo dos pacotes e edições](Package-and-Edition-Contents-pt-BR)**
+
 ## 🛠️ Desenvolvimento
-  - **[Compilando o MiniOS](Building-MiniOS-pt-BR)**
-  - **[Criando Módulos](Creating-Modules-pt-BR)**
-  - **[Reconstruindo ISO](Rebuilding-ISO-pt-BR)**
+  - **[Compilando MiniOS](Building-MiniOS-pt-BR)**
   - **[CondinAPT](CondinAPT-pt-BR)**
-  - **[CondinAPT no MiniOS](CondinAPT-MiniOS-pt-BR)**
 
 ## 🌐 Additional Resources
   - **Official Website**: [minios.dev](https://minios.dev)
