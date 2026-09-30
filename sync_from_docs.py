@@ -4,16 +4,16 @@
 GitHub Wiki works best with a flat page namespace. Source docs keep their
 nested VitePress layout, while translated docs live under translations/<lang>.
 This script mirrors both into flat wiki pages:
-  docs/about/About-MiniOS.md              -> About-MiniOS.md
-  docs/translations/de/about/About-...md  -> About-MiniOS-de.md
+  docs/getting-started/About-MiniOS.md             -> About-MiniOS.md
+  docs/translations/de/getting-started/About-...md -> About-MiniOS-de.md
   docs/translations/pt-BR/...             -> Page-pt-BR.md
 """
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
-import shutil
 from pathlib import Path
 
 
@@ -22,19 +22,15 @@ DOCS_DIR = (WIKI_DIR / "../docs").resolve()
 TRANSLATIONS_DIR = DOCS_DIR / "translations"
 I18N_DIR = DOCS_DIR / ".vitepress" / "i18n"
 
-SOURCE_GLOBS = [
-    "about/**/*.md",
-    "administration/**/*.md",
-    "configuration/**/*.md",
-    "development/**/*.md",
-    "installation/**/*.md",
-]
+OUTPUTS: dict[Path, str] = {}
 
 ICONS = {
-    "About MiniOS": "📋",
-    "Installation": "🚀",
-    "Configuration": "⚙️",
-    "Administration": "🛡️",
+    "Getting started": "📋",
+    "Installing MiniOS": "🚀",
+    "Using MiniOS": "🖥️",
+    "Preparing and customizing MiniOS": "⚙️",
+    "Maintenance and recovery": "🛡️",
+    "Reference": "📖",
     "Development": "🛠️",
 }
 
@@ -42,6 +38,19 @@ ICONS = {
 def read_json(path: Path):
     with path.open(encoding="utf-8") as f:
         return json.load(f)
+
+
+def queue_output(path: Path, text: str) -> None:
+    if path in OUTPUTS:
+        raise ValueError(f"Wiki page name collision: {path.name}")
+    OUTPUTS[path] = text.rstrip() + "\n"
+
+
+def navigation_links(items: list[dict]):
+    for item in items:
+        if "link" in item and item["link"].startswith("/"):
+            yield item["link"]
+        yield from navigation_links(item.get("items", []))
 
 
 def locale_codes() -> list[str]:
@@ -103,12 +112,26 @@ def github_heading_slug(title: str, used: dict[str, int]) -> str:
 
 def heading_slugs(text: str) -> list[tuple[int, str]]:
     used: dict[str, int] = {}
-    slugs = []
-    for line in text.splitlines():
+    return [(level, github_heading_slug(title, used))
+            for _, level, title in markdown_headings(text)]
+
+
+def markdown_headings(text: str):
+    fence = None
+    for index, line in enumerate(text.splitlines()):
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})", line)
+        if marker:
+            token = marker.group(1)
+            if fence is None:
+                fence = token
+            elif token[0] == fence[0] and len(token) >= len(fence):
+                fence = None
+            continue
+        if fence is not None:
+            continue
         match = re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", line)
         if match:
-            slugs.append((len(match.group(1)), github_heading_slug(match.group(2), used)))
-    return slugs
+            yield index, len(match.group(1)), match.group(2)
 
 
 def add_source_heading_anchors(text: str, source_text: str) -> str:
@@ -117,11 +140,11 @@ def add_source_heading_anchors(text: str, source_text: str) -> str:
         return text
     index = 0
     out = []
-    for line in text.splitlines():
-        match = re.match(r"^(#{1,6})\s+(.+?)\s*#*\s*$", line)
-        if match and index < len(source_slugs):
+    headings = {line: level for line, level, _ in markdown_headings(text)}
+    for line_number, line in enumerate(text.splitlines()):
+        if line_number in headings and index < len(source_slugs):
             level, slug = source_slugs[index]
-            if level == len(match.group(1)) and f'id="{slug}"' not in line:
+            if level == headings[line_number] and f'id="{slug}"' not in line:
                 out.append(f'<a id="{slug}"></a>')
             index += 1
         out.append(line)
@@ -163,13 +186,23 @@ def sync_markdown_file(src: Path, locale: str = "en", source_src: Path | None = 
     if locale != "en" and source_text:
         text = add_source_heading_anchors(text, source_text)
     text = convert_links(text, locale)
-    output_path_for_source(src, locale).write_text(text.rstrip() + "\n", encoding="utf-8")
+    queue_output(output_path_for_source(src, locale), text)
 
 
 def collect_source_files(root: Path) -> list[Path]:
-    files = []
-    for pattern in SOURCE_GLOBS:
-        files.extend(root.glob(pattern))
+    # Navigation is the source of truth for published sections. Do not silently
+    # stop syncing when docs reorganizes its directories again.
+    sidebar = read_json(DOCS_DIR / ".vitepress" / "sidebar.json")
+    sections = set()
+    for link in navigation_links(sidebar):
+        relative = link.split("#", 1)[0].split("?", 1)[0].strip("/")
+        if not relative:
+            continue
+        page = root / (relative if relative.endswith(".md") else relative + ".md")
+        if not page.is_file():
+            raise ValueError(f"Navigation page is missing: {page}")
+        sections.add(relative.split("/", 1)[0])
+    files = [page for section in sections for page in (root / section).rglob("*.md")]
     return sorted({p for p in files if p.is_file()}, key=lambda p: str(p))
 
 
@@ -192,14 +225,15 @@ def index_features(text: str) -> list[dict[str, str]]:
     return out
 
 
-def nav_items(items: list[dict], locale: str) -> list[str]:
+def nav_items(items: list[dict], locale: str, indent: str = "  ") -> list[str]:
     lines = []
     for item in items:
         text = msg(locale, item["key"], item["text"])
         if "link" in item:
-            lines.append(f'  - **[{text}]({wiki_slug(page_slug_from_link(item["link"]), locale)})**')
+            lines.append(f'{indent}- **[{text}]({wiki_slug(page_slug_from_link(item["link"]), locale)})**')
         else:
-            lines.append(f"  - **{text}**")
+            lines.append(f"{indent}- **{text}**")
+        lines.extend(nav_items(item.get("items", []), locale, indent + "  "))
     return lines
 
 
@@ -231,7 +265,7 @@ def write_home(sidebar: list[dict], locale: str = "en") -> None:
             "",
         ]
     )
-    output_path_for_source(src, locale).write_text("\n".join(lines), encoding="utf-8")
+    queue_output(output_path_for_source(src, locale), "\n".join(lines))
 
 
 def sidebar_links_for_items(items: list[dict], locale: str, indent: str = "  ") -> list[str]:
@@ -263,15 +297,17 @@ def write_sidebar(sidebar: list[dict], locales: list[str]) -> None:
             lines.append(f"**{ICONS.get(section_title, '📂')} {msg(locale, section['key'], section_title)}**")
             lines.extend(sidebar_links_for_items(section.get("items", []), locale))
             lines.append("")
-    (WIKI_DIR / "_Sidebar.md").write_text("\n".join(lines).rstrip() + "\n", encoding="utf-8")
+    queue_output(WIKI_DIR / "_Sidebar.md", "\n".join(lines))
 
 
-def main() -> None:
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check", action="store_true",
+                        help="Report stale or missing pages without writing them")
+    args = parser.parse_args()
+    OUTPUTS.clear()
     sidebar = read_json(DOCS_DIR / ".vitepress" / "sidebar.json")
     locales = locale_codes()
-
-    # Remove the obsolete nested translation tree generated by older workflows.
-    shutil.rmtree(WIKI_DIR / "translations", ignore_errors=True)
 
     for src in collect_source_files(DOCS_DIR):
         sync_markdown_file(src, "en")
@@ -286,8 +322,20 @@ def main() -> None:
 
     write_sidebar(sidebar, locales)
 
-    print(f'Synchronized English plus {len(locales)} localized wiki sets: {", ".join(locales) or "none"}')
+    # Render and validate the entire set before writing any pages.
+    changed = [path for path, text in OUTPUTS.items()
+               if not path.exists() or path.read_text(encoding="utf-8") != text]
+    if args.check:
+        for path in changed:
+            print(f"Out of date: {path.name}")
+        print(f"Checked {len(OUTPUTS)} wiki pages; {len(changed)} need synchronization")
+        return int(bool(changed))
+    for path in changed:
+        path.write_text(OUTPUTS[path], encoding="utf-8")
+
+    print(f'Synchronized {len(OUTPUTS)} pages ({len(changed)} changed), English plus {len(locales)} localized wiki sets: {", ".join(locales) or "none"}')
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -1,251 +1,104 @@
-<a id="getting-started-with-minios"></a>
-# Primeiros Passos com o MiniOS 🌟
+<a id="quick-start"></a>
+# Início rápido
 
-Bem-vindo ao MiniOS, onde a flexibilidade e portabilidade do Linux se unem à praticidade e facilidade de uso. Se você é novo no MiniOS, este guia completo vai te ajudar a começar e aproveitar ao máximo seu sistema operacional.
+Este guia leva você de uma imagem MiniOS baixada até um sistema em funcionamento. Ele cobre apenas as decisões necessárias para o primeiro uso; os guias vinculados explicam cada tópico em detalhes.
 
-<a id="step-1-choose-the-right-minios-edition"></a>
-## Passo 1: Escolha a Edição Certa do MiniOS 📦
+<a id="1-download-minios"></a>
+## 1. Baixe o MiniOS
 
-O MiniOS oferece três edições principais, cada uma voltada para um tipo de uso específico:
+Escolha a edição que melhor se adapta ao que você deseja fazer:
 
-- **🚀 Standard** - O confiável para tarefas diárias de computação
-- **🧰 Toolbox** - Kit de ferramentas para usuários avançados, com utilitários de sistema
-- **⚡ Ultra** - Tudo em um, com conjunto completo de recursos
+| Edição | Mais indicada para |
+|---|---|
+| **Standard** | **Recomendada para a maioria dos usuários e para a primeira experiência com MiniOS.** Um sistema minimalista com funcionalidades básicas e um desktop Xfce compacto e eficiente para uso diário. |
+| **Toolbox** | Uma edição para administração de sistemas e diagnósticos, voltada para profissionais de TI e recuperação de sistemas. Inclui a Standard mais as ferramentas correspondentes de administração, recuperação, rede, teste de hardware, backup e acesso remoto. |
+| **Ultra** | Um desktop completo com uma ampla variedade de aplicativos e ferramentas profissionais para criatividade e desenvolvimento. Inclui a Toolbox mais softwares de escritório, gráficos, vídeo, áudio, 3D, desenvolvimento e containers. |
+| **Flux** | Uma edição Fluxbox ultraleve para uso mínimo de recursos e hardware antigo. Possui um conjunto reduzido de aplicativos e menos conveniências de desktop do que a Standard. **Não recomendada para iniciantes.** |
 
-Para descrições detalhadas das funcionalidades e softwares incluídos em cada edição, veja [Sobre o MiniOS](About-MiniOS-pt-BR).
+A disponibilidade exata de pacotes e ambientes gráficos depende da versão. Veja [Sobre MiniOS](About-MiniOS-pt-BR) para o modelo de edições e [Pacotes e edições](Package-and-Edition-Contents-pt-BR) para a seleção de pacotes mantida.
 
-**Opções de Download:**
-- **Site Oficial**: [minios.dev](https://minios.dev) - Visão geral das edições e downloads diretos
-- **GitHub Releases**: [Últimos lançamentos](https://github.com/minios-linux/minios-live/releases) - Todas as versões e notas de lançamento
+Baixe o ISO no [site do MiniOS](https://minios.dev), na página oficial de [Releases do GitHub](https://github.com/minios-linux/minios-live/releases) ou no [SourceForge](https://sourceforge.net/projects/minios-linux/).
 
-Para uma lista detalhada dos pacotes incluídos em cada edição, veja a [Lista de Pacotes](Packages-pt-BR).
+<a id="2-verify-the-download"></a>
+## 2. Verifique o download
 
-<a id="step-2-create-a-bootable-usb-drive"></a>
-## Passo 2: Crie um Pendrive Bootável 🔌
+Verifique o ISO antes de instalar. As versões do MiniOS fornecem um arquivo `.iso.sha256` correspondente; veja [Verificando downloads](Verifying-Downloads-pt-BR) para comandos no Linux, macOS e Windows.
 
-**Métodos de instalação recomendados:**
+<a id="3-install-minios"></a>
+## 3. Instale MiniOS
 
-<a id="windows"></a>
-### 🖥️ **Windows**
+Para MiniOS, gravar o sistema em mídia removível já é um método de instalação: o dispositivo resultante é um sistema MiniOS inicializável.
 
-- **[Rufus](Rufus-pt-BR)** ⭐ - Simples e confiável
-- **[Balena Etcher](Balena-Etcher-pt-BR)** ⭐ - Interface gráfica multiplataforma
-- **[Ventoy](Ventoy-pt-BR)** ⭐ - Suporte a multi-boot
+Escolha o método de acordo com o resultado desejado para o dispositivo:
 
-<a id="linux"></a>
-### 🐧 **Linux**
+| O que você deseja | Método | Resultado |
+|---|---|---|
+| Um pendrive normal que também inicializa o MiniOS | [Rufus](Rufus-pt-BR) no modo ISO padrão ou [Instalação baseada em arquivos](Manual-File-Based-Installation-pt-BR) | Arquivos MiniOS e o bootloader ficam em um sistema de arquivos normal, permitindo o uso do pendrive para arquivos comuns |
+| MiniOS junto com outras imagens ISO | [Ventoy](Ventoy-pt-BR) | Ventoy mantém sua partição de dados normal, suporta multiboot e MiniOS permite sessões persistentes nesse layout |
+| Uma instalação portátil gerenciada de MiniOS | [Instalador do MiniOS](MiniOS-Installer-pt-BR) no modo **Live** | Cria uma instalação modular de MiniOS e pode configurar armazenamento persistente |
+| Uma cópia exata, bloco a bloco, do ISO | [Rufus](Rufus-pt-BR) no modo DD, [Balena Etcher](Balena-Etcher-pt-BR), [Utilitário de disco](Drive-Utility-pt-BR) ou [`dd`](dd-pt-BR) | Reproduz o layout de blocos do ISO; simples e previsível, mas o dispositivo deixa de funcionar como um pendrive comum |
 
-- **[dd command](dd-pt-BR)** ⭐ - Ferramenta rápida via linha de comando
-- **[Balena Etcher](Balena-Etcher-pt-BR)** ⭐ - Interface gráfica amigável
+Para um pendrive portátil que você também deseja usar para armazenamento de arquivos, prefira Rufus no modo ISO, uma instalação baseada em arquivos, Ventoy ou uma instalação Live adequada feita pelo Instalador do MiniOS. A gravação de imagem bruta é útil quando uma cópia exata da imagem publicada é mais importante do que reutilizar o dispositivo como armazenamento geral.
 
-<a id="macos"></a>
-### 🍎 **macOS**
+::: danger Verifique o dispositivo de destino
+A maioria dos métodos de instalação sobrescreve parte ou todos os dados do dispositivo selecionado.
+Faça backup de tudo que for importante e verifique o modelo e a capacidade do dispositivo antes de começar.
+:::
 
-- **[Balena Etcher](Balena-Etcher-pt-BR)** ⭐ - Interface gráfica fácil de usar
-- **[dd command](dd-pt-BR)** ⭐ - Ferramenta de terminal integrada
+Veja [Instalando MiniOS](Installation-Methods-pt-BR) para as diferenças entre gravação de imagem bruta, Ventoy, layouts baseados em arquivos e Instalador do MiniOS.
 
-<a id="from-minios"></a>
-### 🏠 **A partir do MiniOS**
+<a id="4-start-minios-for-the-first-time"></a>
+## 4. Inicie o MiniOS pela primeira vez
 
-- **[MiniOS Installer](MiniOS-Installer-pt-BR)** - Ferramenta gráfica integrada
+1. Reinicie o computador com o dispositivo MiniOS conectado.
+2. Abra o menu de boot do firmware do computador e selecione esse dispositivo.
+3. Mantenha a opção padrão **Start MiniOS** selecionada e inicie o sistema.
+4. Verifique se gráficos, teclado, rede e os dispositivos de armazenamento necessários estão funcionando corretamente.
 
-**Métodos adicionais:** [UNetbootin](UNetbootin-pt-BR), [Drive Utility](Drive-Utility-pt-BR), [Método Original](Original-Method-pt-BR)
+**Start MiniOS** é o modo de inicialização padrão. Ele utiliza seleção automática de persistência: MiniOS tenta retomar uma sessão padrão compatível e, caso não exista uma sessão utilizável, pode criar uma compatível se houver armazenamento gravável disponível. Se a persistência não puder ser ativada, MiniOS continua com uma camada temporária gravável e informa que as alterações não serão salvas.
 
-<a id="drive-size-requirements"></a>
-### Requisitos de Espaço do Pendrive
+Isso significa que o primeiro boot normal não exige criar uma sessão antecipadamente. Escolha **Iniciar sem salvar** apenas quando quiser deliberadamente uma inicialização temporária limpa, sem abrir ou criar uma sessão persistente.
 
-- **Standard (787 MB)**: mínimo 2 GB
-- **Toolbox (1,2 GB)**: mínimo 4 GB
-- **Ultra (1,7 GB)**: mínimo 4 GB
-- **Tamanho recomendado**: 8 GB ou mais para uso confortável com persistência de alterações
+Veja [Modos de boot](Boot-Modes-pt-BR) para outras opções de inicialização. Se o dispositivo não inicializar ou algum hardware importante não funcionar, consulte [Compatibilidade de hardware](Hardware-Compatibility-pt-BR) e [Solução de problemas](Troubleshooting-pt-BR).
 
-**Notas importantes:**
-- Cada link acima traz instruções detalhadas passo a passo
-- Métodos recomendados (⭐) foram testados quanto à confiabilidade e facilidade de uso
-- Escolha o método que melhor se adapta ao seu sistema operacional e nível de experiência
+<a id="5-choose-another-session-behavior-when-needed"></a>
+## 5. Escolha outro comportamento de sessão quando necessário
 
-<a id="step-3-boot-and-explore"></a>
-## Passo 3: Inicialize e Explore 🖥️
+Para uso portátil normal, continue usando a entrada padrão **Iniciar MiniOS**. Escolha um modo diferente apenas quando precisar de um resultado diferente:
 
-Após inicializar pelo USB, explore o ambiente de desktop do MiniOS:
+| Opção de inicialização | Use quando | Resultado |
+|---|---|---|
+| **Iniciar MiniOS** (padrão) | Uso portátil normal | Retoma automaticamente uma sessão padrão compatível ou cria uma nova quando suportado |
+| **Iniciar uma nova sessão** | Você deseja um espaço de trabalho adicional separado | Cria uma sessão persistente adicional numerada e mantém as sessões existentes inalteradas |
+| **Escolher uma sessão salva** | Você deseja selecionar um dos vários espaços de trabalho existentes | Permite escolher uma sessão existente de forma interativa |
+| **Iniciar sem salvar** | Você deseja uma inicialização temporária limpa sem persistência | Usa uma camada gravável temporária na RAM |
+| **Executar a partir da RAM** | Você deseja copiar MiniOS para a RAM nesta inicialização | Executa a partir de uma cópia na RAM; trate as alterações como temporárias |
 
-**Principais recursos para conhecer**:
-- Menu de aplicativos (painel inferior esquerdo)
-- Configurações e preferências do sistema
-- Gerenciador de arquivos (Thunar)
-- Aplicativos pré-instalados (navegador, suíte office, utilitários)
-- Opções de personalização da área de trabalho
+A persistência automática ainda requer armazenamento gravável adequado. Uma gravação ISO bruta, por si só, não prepara armazenamento persistente. Instalações baseadas em arquivos, layouts Ventoy e instalações Live feitas pelo [Instalador do MiniOS](MiniOS-Installer-pt-BR) podem fornecer layouts graváveis para uso persistente do MiniOS. Sessões existentes podem ser inspecionadas e gerenciadas em [Gerenciamento de sessões](Sessions-and-Persistence-pt-BR).
 
-O ambiente de desktop padrão é o XFCE, oferecendo equilíbrio entre recursos e desempenho.
+Antes de confiar na persistência, reinicie uma vez e confirme que MiniOS relata a sessão esperada como ativa e que uma alteração de teste persiste após a reinicialização.
 
-<a id="step-4-system-configuration"></a>
-## Passo 4: Configuração do Sistema 🌐
+<a id="6-preconfigure-minios"></a>
+## 6. Pré-configure o MiniOS
 
-**Configure o idioma do sistema, teclado, fuso horário e outras preferências:**
+A maioria das ferramentas de configuração específicas do MiniOS prepara as definições para um próximo boot ou nova sessão, em vez de alterar imediatamente o desktop em execução.
 
-<a id="using-minios-configurator-recommended"></a>
-### 🔧 **Usando o MiniOS Configurator** (Recomendado)
+Use o **Configurador do MiniOS** para essa pré-configuração: idioma, fuso horário, teclado, nome do host, serviços, padrões de conta, política de segurança e outras configurações de inicialização do MiniOS. Abra pelo menu de aplicativos ou execute:
 
-**Acesso:** Menu de Aplicativos → Sistema → Configurar MiniOS
-
-**Principais configurações disponíveis:**
-- **🌍 Idioma & Localidade**: Defina o idioma do sistema (ex: `en_US.UTF-8`, `ru_RU.UTF-8`, `pt_BR.UTF-8`)
-- **⏰ Fuso Horário**: Configure o fuso horário (ex: `Europe/Berlin`, `America/New_York`, `Asia/Tokyo`)
-- **⌨️ Teclado**: Defina layouts e opções de alternância (ex: `us,ru` com atalho `Alt+Shift`)
-- **👤 Usuário**: Altere nome de usuário, nome completo e grupos
-- **🔐 Senhas**: Defina senhas seguras para usuário e root
-- **🖥️ Sistema**: Configure hostname, ative/desative serviços
-- **🔧 Avançado**: Opções de boot e comportamento do sistema
-
-**Como usar:**
-1. Abra o MiniOS Configurator no menu do sistema
-2. Navegue pelas abas para configurar diferentes aspectos
-3. Faça as alterações e salve
-4. **Reinicie para aplicar** – as configurações entram em vigor após o reboot e permanecem salvas
-
-**Nota técnica:** O MiniOS Configurator altera o `/etc/live/config.conf`, que é o principal arquivo de configuração do MiniOS e controla o comportamento do sistema na inicialização. Para mais detalhes sobre os parâmetros, veja o guia [Arquivo de Configuração](Configuration-File-pt-BR).
-
-<a id="alternative-command-line-configuration"></a>
-### 💻 **Alternativa: Configuração via Linha de Comando**
-
-**Alterações imediatas (aplicadas na hora):**
 ```bash
-<a id="set-system-locale-for-current-session"></a>
-# Set system locale for current session
-sudo localectl set-locale LANG=en_US.UTF-8
-
-<a id="set-keyboard-layout-with-switching"></a>
-# Set keyboard layout with switching
-sudo localectl set-x11-keymap us,ru pc105 ,dvorak grp:alt_shift_toggle
-
-<a id="set-timezone"></a>
-# Set timezone
-sudo timedatectl set-timezone Europe/Berlin
-
-<a id="change-user-password"></a>
-# Change user password
-passwd live
+minios-configurator
 ```
 
-**Para alterações persistentes após reinicialização:** Use o MiniOS Configurator ou edite diretamente o `/etc/live/config.conf`.
+Use as ferramentas padrão do desktop e do Linux para configurações de tempo de execução, como conexões de rede, áudio, configuração de vídeo e preferências de aplicativos.
+Algumas configurações do Configurador do MiniOS são aplicadas no próximo boot, enquanto configurações de conta e segurança podem ser usadas apenas ao criar uma nova sessão. Veja [Configurador do MiniOS](Preconfiguring-MiniOS-pt-BR) para o comportamento exato.
 
-<a id="additional-configuration-options"></a>
-### 📋 **Opções Adicionais de Configuração**
+<a id="next-steps"></a>
+## Próximos passos
 
-- **Edição direta de arquivos**: Edite o `/etc/live/config.conf` manualmente (avançado)
-- **Configuração no boot**: Use [Parâmetros de Boot](Boot-Parameters-pt-BR) para ajustar o sistema antes de iniciar
-- **Guia do arquivo de configuração**: Veja [Arquivo de Configuração](Configuration-File-pt-BR) para referência detalhada do config.conf
-- **Pré-instalação**: Configure antes de instalar com o [MiniOS Installer](MiniOS-Installer-pt-BR)
+Assim que o MiniOS estiver inicializando e mantendo o estado que você precisa:
 
-**Importante:** Alterações no `/etc/live/config.conf` (via MiniOS Configurator ou edição manual) exigem reinicialização para surtirem efeito. Ferramentas de linha de comando como `localectl` e `timedatectl` aplicam mudanças imediatamente, mas podem não persistir após o reboot sem configuração adequada.
-
-<a id="step-5-software-installation"></a>
-## Passo 5: Instalação de Software 🔄
-
-O MiniOS oferece várias formas de instalar softwares:
-
-<a id="apt-package-manager"></a>
-### 📦 **Gerenciador de Pacotes APT**
-
-Gerenciamento básico de pacotes Debian – use `man apt` para referência detalhada dos comandos.
-
-<a id="module-system"></a>
-### 🔄 **Sistema de Módulos**
-
-Módulos SquashFS avançados para softwares persistentes – veja o guia [Criando Módulos](Creating-Modules-pt-BR).
-
-**Diferença principal:** Instalações via APT exigem persistência para sobreviver ao reboot, enquanto módulos são persistentes automaticamente.
-
-<a id="step-6-data-persistence"></a>
-## Passo 6: Persistência de Dados 💾
-
-**Boa notícia:** O MiniOS configura automaticamente a persistência de dados durante a instalação! Seus arquivos, configurações e softwares instalados são salvos automaticamente.
-
-<a id="how-it-works"></a>
-### Como Funciona
-
-- **Configuração Automática**: Todos os métodos de instalação criam persistência automaticamente
-- **Detecção Inteligente**: O sistema escolhe o modo de persistência ideal para o sistema de arquivos do seu drive
-- **Portátil**: Seus dados acompanham você no pendrive
-
-<a id="advanced-configuration"></a>
-### Configuração Avançada
-
-Para configuração personalizada de persistência, consulte o guia detalhado [Arquivo de Configuração](Configuration-File-pt-BR) e a referência de [Parâmetros de Boot](Boot-Parameters-pt-BR).
-
-<a id="step-7-security-setup"></a>
-## Passo 7: Configuração de Segurança 🔐
-
-<a id="default-accounts"></a>
-### 👤 **Contas Padrão**
-
-- **Usuário**: `live` / `evil`
-- **Root**: `root` / `toor`
-
-<a id="important-security-steps"></a>
-### 🔒 **Passos Importantes de Segurança**
-
-1. **Altere as senhas imediatamente** – As credenciais padrão são públicas
-2. **Use senhas fortes e únicas** para todas as contas
-
-<a id="password-configuration-methods"></a>
-### Métodos de Configuração de Senha
-
-- **🔧 Recomendado**: Use o **MiniOS Configurator** (Menu de Aplicativos → Sistema → Configurar MiniOS → Aba Usuário)
-- **💻 Linha de Comando**: `passwd live` e `sudo passwd root`
-- **📋 Avançado**: Veja o guia [Endurecimento de Segurança](Security-Hardening-pt-BR) para configurações detalhadas
-
-⚠️ **Nunca use credenciais padrão em sistemas conectados à rede!**
-
-<a id="step-8-customization-advanced-topics"></a>
-## Passo 8: Personalização & Tópicos Avançados 🛠️
-
-<a id="basic-customization"></a>
-### 🎨 **Personalização Básica**
-
-- Temas e papéis de parede via Configurações
-- Layout do painel e preferências de aplicativos
-- Atalhos de teclado e configurações do sistema
-
-<a id="advanced-configuration-1"></a>
-### 🚀 **Configuração Avançada**
-
-- **Parâmetros de Boot**: [Referência completa](Boot-Parameters-pt-BR) para ajustes do sistema
-- **Desempenho**: [Guia de otimização](Performance-Optimization-pt-BR) para mais velocidade
-- **Hardware**: [Guia de compatibilidade](Hardware-Compatibility-pt-BR) para suporte a dispositivos
-
-<a id="power-user-features"></a>
-### 🔧 **Recursos para Usuários Avançados**
-
-- **Builds Personalizados**: [Compilando o MiniOS](Building-MiniOS-pt-BR) a partir do código-fonte
-- **Criação de Módulos**: Desenvolvimento de [módulos avançados](Creating-Modules-pt-BR)
-- **Reconstrução de ISO**: [Reempacote o sistema live](Rebuilding-ISO-pt-BR) em uma ISO bootável
-- **Atualização de Kernel**: Guia de [gerenciamento do kernel](Kernel-Management-pt-BR)
-
-<a id="getting-help-community-resources"></a>
-## Ajuda & Recursos da Comunidade 💬
-
-<a id="documentation"></a>
-### 📚 **Documentação**
-
-- **Site Oficial**: [minios.dev](https://minios.dev) - Últimas novidades e downloads
-- **Todos os Guias**: Disponíveis nesta coleção de documentação
-
-<a id="support-issues"></a>
-### 🐛 **Suporte & Problemas**
-
-- **Relato de Bugs**: [GitHub Issues](https://github.com/minios-linux/minios-live/issues)
-- **Código-Fonte**: [Repositório no GitHub](https://github.com/minios-linux/minios-live)
-
-<a id="learning-more"></a>
-### 📖 **Saiba Mais**
-
-- **Documentação Debian**: [www.debian.org/doc](https://www.debian.org/doc/) – O MiniOS é baseado no Debian
-- **Noções Básicas de Linux**: Tutoriais gerais de Linux também se aplicam ao MiniOS
-
-<a id="welcome-to-minios"></a>
-## Bem-vindo ao MiniOS! 🎉
-
-Agora você tem tudo o que precisa para começar com o MiniOS. O sistema combina o poder do Linux com a praticidade portátil – perfeito para recuperação de sistemas, computação portátil ou uso diário.
-
-**Próximos passos:** Escolha sua edição, crie seu pendrive e comece a explorar! 🚀
+- [Aplicativos e ferramentas MiniOS](MiniOS-Applications-pt-BR) — veja as utilidades específicas do MiniOS disponíveis no sistema.
+- [Configuração de rede](Networking-pt-BR) — use o NetworkManager normalmente ou prepare a pré-configuração cabeada MiniOS.
+- [Loja de aplicativos MiniOS](Installing-Software-pt-BR) — instale aplicativos a partir do catálogo MiniOS.
+- [Gerenciador de módulos](Managing-Modules-pt-BR) — inspecione e gerencie módulos MiniOS.
+- [Backup e recuperação](Backing-Up-MiniOS-pt-BR) — proteja um sistema que você pretende continuar usando.

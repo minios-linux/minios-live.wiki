@@ -1,122 +1,82 @@
-<a id="minios-virtualization-guide"></a>
-# Panduan Virtualisasi MiniOS
+<a id="virtualization"></a>
+# Virtualisasi
 
-Panduan ini membahas cara menjalankan MiniOS di mesin virtual, mengoptimalkan performa, dan menggunakan MiniOS sebagai host virtualisasi. MiniOS berbasis Debian 13 "Trixie" dan sudah dilengkapi dengan driver virtualisasi serta guest tools bawaan untuk performa optimal.
+MiniOS dapat dijalankan sebagai guest di VirtualBox, VMware, QEMU/KVM, dan Hyper-V.
+Toolbox dan Ultra juga menyertakan perangkat lunak untuk menjalankan mesin virtual QEMU/KVM langsung dari MiniOS itu sendiri.
 
-<a id="minios-specific-virtualization-features"></a>
-## Fitur Virtualisasi Khusus MiniOS
+Halaman ini mendokumentasikan perilaku virtualisasi khusus MiniOS. Untuk pembuatan VM biasa dan pengaturan hypervisor, gunakan dokumentasi dari hypervisor yang bersangkutan.
 
-MiniOS sudah mendukung deteksi virtualisasi dan penyesuaian resolusi otomatis secara bawaan. Sistem ini menyertakan skrip `minios-virtreschange`, yang secara otomatis mendeteksi lingkungan virtual (VirtualBox, VMware, KVM, QEMU, Xen, Hyper-V) dan menyesuaikan resolusi layar sesuai kebutuhan.
+<a id="running-minios-as-a-guest"></a>
+## Menjalankan MiniOS sebagai guest
 
-**Manajemen Resolusi Otomatis:**
-- **Parameter kernel:** `virtres=LEBARxTINGGI` (contoh: `virtres=1920x1080`)
-- **Nonaktifkan penyesuaian otomatis:** parameter kernel `novirtres`
-- **Resolusi default:** 1280x800 (jika parameter virtres tidak ditentukan)
-- **Deteksi:** Secara otomatis mendeteksi lingkungan VM dan menyesuaikan resolusi
+<a id="recommended-vm-layout"></a>
+### Tata letak VM yang direkomendasikan
 
-<a id="running-minios-as-a-guest-system"></a>
-## Menjalankan MiniOS sebagai Sistem Tamu
+Untuk kompatibilitas paling luas, pasang media boot MiniOS dan disk virtual apa pun yang akan berisi instalasi live MiniOS melalui **IDE atau SATA controller**. Rekomendasi ini berlaku untuk VirtualBox, VMware, QEMU/KVM, dan Hyper-V selama controller tersebut tersedia.
 
-<a id="general-vm-configuration"></a>
-### Konfigurasi VM Umum
+Controller penyimpanan virtual lain bisa digunakan, namun MiniOS harus dapat mengakses sumber live-nya selama tahap initramfs, sebelum seluruh pohon modul kernel dari `01-kernel-*.sb` tersedia.
 
-**Pengaturan yang direkomendasikan (semua platform):**
-- **Memori:** Minimal 2 GB, direkomendasikan 4 GB (Edisi Standard: minimal 1 GB)
-- **Prosesor:** Minimal 2 core
-- **Penyimpanan:** Minimal 4 GB (8 GB direkomendasikan untuk mode persistent)
-- **Tipe OS:** Linux 64-bit / Other Linux 64-bit
+<a id="early-boot-storage-support"></a>
+### Dukungan penyimpanan saat boot awal
 
-**Pemilihan Kontroler Disk:**
-- **VMware:** Gunakan kontroler SCSI untuk performa lebih baik
-- **VirtualBox:** Gunakan kontroler SATA dengan AHCI
-- **QEMU/KVM:** Gunakan perangkat blok VirtIO
-- **Hyper-V:** Gunakan kontroler SCSI
+MiniOS secara sengaja hanya membawa sejumlah driver penyimpanan tertentu di dalam initramfs. Builder Dracut dan LiveKit saat ini menggunakan kebijakan yang sama:
 
-**Pemilihan Adapter Jaringan:**
-- **VMware:** Gunakan VMXNET3 untuk performa lebih baik
-- **VirtualBox:** Gunakan Intel PRO/1000 MT Desktop
-- **QEMU/KVM:** Gunakan antarmuka jaringan VirtIO
-- **Hyper-V:** Gunakan synthetic network adapter
+| Antarmuka penyimpanan | Flux | Standard / Toolbox / Ultra |
+|---|---|---|
+| IDE / PATA / SATA | Ya | Ya |
+| NVMe | Ya | Ya |
+| USB mass storage / UAS | Ya | Ya |
+| Hyper-V storage (`hv_storvsc`) | Ya | Ya |
+| VirtIO block / SCSI | Tidak | Ya |
+| VMware PVSCSI | Tidak | Ya |
+| Xen block frontend | Tidak | Tidak |
 
-<a id="installing-guest-tools"></a>
-### Instalasi Guest Tools
+Driver SAS/RAID umum seperti `mpt3sas`, `mptspi`, `mptsas`, `megaraid_sas`, dan `aacraid` tersedia di seluruh pohon modul kernel, tetapi tidak termasuk dalam initramfs MiniOS.
 
-**VMware (VMware Workstation/Player):**
-Pada MiniOS Toolbox dan Ultra edition, `open-vm-tools` sudah terpasang. Untuk edisi Standard:
-```bash
-sudo apt update
-sudo apt install open-vm-tools open-vm-tools-desktop
-```
+Perbedaan ini hanya penting sebelum sumber live MiniOS ditemukan dan sistem penuh dijalankan. Perangkat keras yang berfungsi normal setelah boot belum tentu cocok untuk menyimpan sumber live itu sendiri.
 
-**VirtualBox:**
-```bash
-<a id="insert-guest-additions-cd-and-install"></a>
-# Insert Guest Additions CD and install
-sudo mount /dev/cdrom /mnt
-sudo /mnt/VBoxLinuxAdditions.run
-sudo reboot
-```
+Karena alasan ini, **IDE atau SATA tetap menjadi pilihan penyimpanan VM yang direkomendasikan**, bahkan untuk edisi yang initramfs-nya juga berisi dukungan VirtIO atau VMware PVSCSI.
 
-**QEMU/KVM:**
-Pada MiniOS Toolbox dan Ultra edition, `qemu-guest-agent` sudah terpasang. Untuk edisi Standard:
-```bash
-sudo apt install qemu-guest-agent
-sudo systemctl enable qemu-guest-agent
-```
+<a id="guest-integration"></a>
+### Integrasi guest
 
-**Hyper-V:**
-Komponen integrasi sudah terpasang di MiniOS. Untuk fitur lanjutan:
-```bash
-sudo apt install linux-cloud-tools-generic linux-tools-generic
-```
+Kernel sudah menyediakan driver perangkat keras virtual dasar yang digunakan oleh hypervisor utama. Toolbox dan Ultra menambahkan paket guest-service untuk integrasi yang lebih erat:
+
+| Platform | Integrasi guest yang disertakan di Toolbox / Ultra |
+|---|---|
+| VMware | `open-vm-tools`, `open-vm-tools-desktop` |
+| QEMU/KVM | `qemu-guest-agent` |
+| VirtualBox | `virtualbox-guest-utils`, `virtualbox-guest-x11` pada basis yang didukung |
+| Hyper-V | `hyperv-daemons` |
+
+Kernel Debian saat ini yang digunakan oleh amd64 MiniOS juga sudah berisi driver guest VirtualBox, driver grafis/jaringan VMware, VirtIO, dan Hyper-V. Paket layanan guest menambahkan fitur integrasi; mereka bukanlah yang membuat VM dasar dapat boot.
+
+<a id="xfce-resolution-handling"></a>
+### Penanganan resolusi Xfce
+
+MiniOS menyediakan `/usr/bin/minios-virtual-resolution` hingga `minios-tools` dan menjalankannya dari sesi autostart Xfce. Utilitas ini mendeteksi mesin virtual umum dan hanya menggunakan XRandR jika guest tools aktif belum mengelola tampilan.
+
+Tanpa override, resolusi yang diminta adalah `1280x800`. Gunakan `virtres=WIDTHxHEIGHT` untuk meminta resolusi lain atau `novirtres` untuk menonaktifkan penyesuaian MiniOS ini.
+Setelah penyesuaian berhasil, utilitas akan membuat `~/.config/minios/virtual-resolution-configured`. Dalam sesi persisten, penyesuaian otomatis tidak akan diterapkan lagi hingga marker tersebut dihapus.
 
 <a id="using-minios-as-a-virtualization-host"></a>
-## Menggunakan MiniOS sebagai Host Virtualisasi
+## Menggunakan MiniOS sebagai host virtualisasi
 
-MiniOS sudah mendukung menjalankan container dan mesin virtual secara bawaan di edisi Toolbox dan Ultra. Edisi Ultra menyediakan dukungan penuh untuk Docker dan KVM/QEMU, sedangkan Toolbox hanya menyertakan tools virtualisasi.
+Toolbox dan Ultra menyertakan stack QEMU/KVM untuk menjalankan mesin virtual lokal:
 
-<a id="docker-support"></a>
-### Dukungan Docker
+- `qemu-system-x86`;
+- `qemu-utils`;
+- `libvirt-daemon-system`;
+- `virt-manager`.
 
-**Edisi Ultra:** Docker sudah terpasang, termasuk lazydocker - antarmuka UI untuk mengelola Docker
+Ultra juga menyertakan stack Docker dan `lazydocker` untuk workload container.
 
-**Edisi lain:** Docker dapat diinstal secara manual:
-```bash
-<a id="install-from-debian-repositories"></a>
-# Install from Debian repositories
-sudo apt update
-sudo apt install docker.io docker-compose
+Dokumentasi ini tidak membahas instalasi produk virtualisasi yang tidak termasuk dalam sebuah edisi.
 
-<a id="or-install-the-official-version"></a>
-# Or install the official version
-curl -fsSL https://get.docker.com -o get-docker.sh
-sudo sh get-docker.sh
-```
+<a id="see-also"></a>
+## Lihat juga
 
-<a id="kvmqemu-support"></a>
-### Dukungan KVM/QEMU
-
-**Edisi Toolbox dan Ultra:** Tools KVM sudah terpasang, termasuk virt-manager - antarmuka GUI untuk mengelola mesin virtual
-
-**Edisi lain:** Tools virtualisasi dapat diinstal secara manual:
-```bash
-<a id="install-kvm-tools"></a>
-# Install KVM tools
-sudo apt update
-sudo apt install qemu-kvm libvirt-daemon-system virt-manager
-```
-
-<a id="virtualbox-support"></a>
-### Dukungan VirtualBox
-
-VirtualBox tidak tersedia di repository resmi Debian 13, namun dapat diinstal melalui paket resmi Oracle:
-
-```bash
-<a id="download-deb-package-from-httpswwwvirtualboxorgwikilinuxdownloads"></a>
-# Download deb-package from https://www.virtualbox.org/wiki/Linux_Downloads
-<a id="and-install"></a>
-# and install
-sudo apt install ./virtualbox-*.deb
-```
-
-Pengguna akan otomatis ditambahkan ke grup `vboxusers` untuk mengakses fitur VirtualBox.
+- [Kompatibilitas perangkat keras](Hardware-Compatibility-id)
+- [Penemuan sistem initrd](System-Discovery-id)
+- [Parameter boot](Boot-Parameters-id)
+- [Paket dan edisi](Package-and-Edition-Contents-id)

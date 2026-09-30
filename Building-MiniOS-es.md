@@ -129,23 +129,18 @@ La canalización se ejecuta en este orden:
 Se aceptan tanto los nombres con guion como las formas con guion bajo mostradas arriba.
 
 ```bash
-<a id="complete-pipeline"></a>
 # Complete pipeline
 sudo ./minios-live -
 
-<a id="one-stage-only"></a>
 # One stage only
 sudo ./minios-live build-iso
 
-<a id="inclusive-range"></a>
 # Inclusive range
 sudo ./minios-live build-chroot - build-live
 
-<a id="first-stage-through-build-live"></a>
 # First stage through build-live
 sudo ./minios-live - build-live
 
-<a id="build-modules-through-remove-sources"></a>
 # build-modules through remove-sources
 sudo ./minios-live build-modules -
 ```

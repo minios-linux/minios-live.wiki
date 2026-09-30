@@ -1,20 +1,20 @@
-<a id="using-rufus-windows"></a>
-# Utilisation de Rufus (Windows)
+<a id="rufus"></a>
+# Rufus
 
-Rufus est un utilitaire populaire pour Windows qui permet de formater et de créer des clés USB bootables.
+Rufus est un utilitaire populaire pour Windows qui permet de formater et de créer des clés USB amorçables.
 
 <a id="important"></a>
 ## Important
 
-⚠️ **Avertissement :** Une mauvaise sélection du périphérique entraînera une perte de données ! Vérifiez toujours le lecteur sélectionné et sauvegardez vos données importantes.
+**Avertissement :** Une mauvaise sélection du périphérique entraînera une perte de données ! Vérifiez toujours attentivement le lecteur sélectionné et sauvegardez vos données importantes.
 
 <a id="drive-requirements"></a>
-## Exigences pour le lecteur
+## Exigences relatives au lecteur
 
 <a id="drive-size"></a>
 ### Taille du lecteur
 
-Consultez le [Guide de compatibilité matérielle](Hardware-Compatibility-fr#system-requirements) pour les exigences système détaillées et les tailles de lecteur.
+Consultez le [Guide de compatibilité matérielle](Hardware-Compatibility-fr) pour les exigences système détaillées et les tailles de lecteurs recommandées.
 
 <a id="installing-rufus"></a>
 ## Installation de Rufus
@@ -25,54 +25,30 @@ Consultez le [Guide de compatibilité matérielle](Hardware-Compatibility-fr#sys
 <a id="creating-bootable-usb-drive"></a>
 ## Création d’une clé USB bootable
 
-Rufus propose deux méthodes pour écrire MiniOS sur une clé USB :
+Rufus permet de créer un support MiniOS de deux manières différentes. Son mode ISO standard est le meilleur choix si vous souhaitez que la clé USB reste un système de fichiers classique, accessible en écriture, tout en servant de périphérique de démarrage.
 
-<a id="method-1-dd-mode-recommended"></a>
-### Méthode 1 : Mode DD (Recommandé)
+<a id="method-1-iso-mode"></a>
+### Méthode 1 : mode ISO
 
-1. **Lancez Rufus** en tant qu’administrateur
-2. **Sélectionnez la clé USB** dans le champ « Périphérique »
-3. **Sélectionnez le fichier ISO de MiniOS** :
-   - Cliquez sur le bouton « SÉLECTIONNER »
-   - Recherchez et sélectionnez le fichier ISO MiniOS téléchargé
-4. **Choisissez le mode d’écriture** :
-   - Dans la boîte de dialogue « Image ISO hybride détectée », sélectionnez **« Écrire en mode image DD »**
-5. **Démarrez le processus** : cliquez sur le bouton « DÉMARRER »
-6. **Confirmez l’action** – toutes les données sur le lecteur seront supprimées
-7. **Attendez la fin** du processus d’écriture
+1. **Lancez Rufus** en tant qu’administrateur.
+2. **Sélectionnez la clé USB** dans le champ **Périphérique**.
+3. **Sélectionnez le fichier ISO MiniOS** avec **SÉLECTIONNER**.
+4. Lorsque Rufus demande comment écrire l’image hybride, conservez le **mode Image ISO**.
+5. Choisissez un système de fichiers approprié. FAT32 offre la meilleure compatibilité avec les firmwares ; NTFS peut limiter le démarrage UEFI direct sur certains systèmes.
+6. Cliquez sur **DÉMARRER** et confirmez le formatage du périphérique sélectionné.
 
-<a id="method-2-iso-mode-alternative"></a>
-### Méthode 2 : Mode ISO (Alternative)
+Le mode ISO extrait les fichiers MiniOS sur un système de fichiers classique. Après l’installation, l’espace libre restant peut toujours être utilisé pour des fichiers ordinaires. C’est généralement la disposition Rufus la plus pratique pour une clé MiniOS portable.
 
-1. **Lancez Rufus** en tant qu’administrateur
-2. **Sélectionnez la clé USB** dans le champ « Périphérique »
-3. **Sélectionnez le fichier ISO de MiniOS** :
-   - Cliquez sur le bouton « SÉLECTIONNER »
-   - Recherchez et sélectionnez le fichier ISO MiniOS téléchargé
-4. **Choisissez le mode d’écriture** :
-   - Dans la boîte de dialogue « Image ISO hybride détectée », sélectionnez **« Écrire en mode image ISO »**
-5. **Configurez les paramètres** :
-   - **Système de fichiers** : FAT32 (recommandé) ou NTFS
-   - ⚠️ **Si vous choisissez NTFS** : le démarrage en mode EFI peut ne pas être disponible
-6. **Démarrez le processus** : cliquez sur le bouton « DÉMARRER »
-7. **Confirmez le formatage** – toutes les données sur le lecteur seront supprimées
+<a id="method-2-dd-mode"></a>
+### Méthode 2 : mode DD
 
-<a id="automatic-change-persistence"></a>
-## Persistance automatique des modifications
+Choisissez le **mode Image DD** uniquement si vous souhaitez précisément une copie bloc à bloc exacte de l’ISO publié. Rufus reproduit alors la structure de l’ISO sur l’ensemble du périphérique, de la même manière que `dd`, Etcher ou le mode d’écriture d’Utilitaire de disque.
 
-MiniOS détectera automatiquement la méthode d’écriture et configurera la persistance des modifications :
+Le mode DD est simple et prévisible, mais le périphérique ne dispose plus du système de fichiers unique et modifiable habituel attendu d’une clé USB à usage général.
 
-- **Mode DD** : Si de l’espace libre est disponible, une partition ext4 sera créée pour des performances maximales
-- **Mode ISO** : Utilise un fichier dynamique pour enregistrer les modifications
+<a id="result-and-persistence"></a>
+## Résultat et persistance
 
-<a id="parameter-configuration-for-advanced-users"></a>
-### Configuration des paramètres (pour utilisateurs avancés)
+Le mode ISO crée des supports MiniOS basés sur des fichiers sur un système de fichiers modifiable classique. Le mode DD crée des supports d’image brute. Aucun des deux modes n’est un déploiement de Programme d’installation MiniOS, et aucun ne crée automatiquement de session persistante.
 
-Lorsque vous avez besoin d’une configuration précise de la persistance, vous pouvez utiliser des paramètres de démarrage :
-
-- `perchmode=native` – Sauvegarde directe sur la partition (pour le mode DD)
-- `perchmode=dynfilefs` – Fichier extensible dynamiquement
-- `perchmode=raw` – Fichier de taille fixe
-- `perchsize=8000` – Taille de l’espace de stockage des données en Mo
-
-Détails dans [paramètres de démarrage](Boot-Parameters-fr).
+La persistance MiniOS peut utiliser un espace de stockage modifiable adapté sur une installation Rufus basée sur des fichiers lorsque le mode de démarrage persistant est sélectionné. Voir [Modes de démarrage](Boot-Modes-fr) et [Gestion des sessions](Sessions-and-Persistence-fr).

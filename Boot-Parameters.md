@@ -1,78 +1,100 @@
 # Boot parameters
 
-## How to Use Boot Parameters
-Boot parameters, also known as kernel parameters, are commands that you can enter to customize the boot process of MiniOS. They can be used to disable hardware detection, start MiniOS from a specific device, and more.
 
-### For Syslinux:
+## How to use boot parameters
+Boot parameters customize how MiniOS starts. Separate parameters with spaces on the kernel command line.
+
+### Syslinux
 - Press <kbd>Esc</kbd> during the MiniOS boot sequence to access the boot menu.
 - Press <kbd>Tab</kbd> to edit the boot options.
-- Enter your desired parameters and press Enter to boot.
+- Enter the parameters and press <kbd>Enter</kbd> to boot.
 
-### For Grub:
-- Press <kbd>E</kbd> when you see the grub menu.
+### GRUB
+- Press <kbd>E</kbd> at the GRUB menu.
 - Edit the boot parameters at the end of the command line.
 - Press <kbd>F10</kbd> to boot with the new settings.
 
-## Boot Parameters Table
-The table below lists the boot parameters available in MiniOS, their functions, and examples of how to use them.
+## Boot parameters
+The application column distinguishes parameters normally accepted on every boot from account settings intended for initial setup. With persistence, live-config components normally run only once; see [live-config](live-config).
 
-**Legend:**
-- 🔒 **One-time only** - Applied only on first boot, cannot be changed on subsequent boots
-- 🔄 **Reconfigurable** - Can be changed on every boot and reapplied
+This table is a quick reference. Source precedence and accepted `from=` forms are defined in [Initrd system discovery](System-Discovery), module filtering in [Initrd module loading](Module-Loading), persistence selection in [Initrd persistence](Persistence-Internals), and supported combinations in [Boot modes](Boot-Modes).
 
-
-| Parameter | Reconfigurable | Description | Example Usage |
+| Parameter | Application | Description | Example |
 |---|---|---|---|
-| `from` | 🔄 | Loads MiniOS data from a specified directory, device, or ISO file. | `from=/minios/`<br>`from=/Downloads/minios.iso`<br>`from=http://domain.com/minios.iso`<br>`from=/dev/sr0/minios`<br>`from=/dev/disk/by-label/MyFlash/minios`<br>`from=askdisk`<br>`from=askdisk/customdir` |
-| `load` | 🔄 | Enables loading of specified `.sb` modules using a regular expression. Works in conjunction with the `toram=trim` command, allowing only selected modules to be loaded into RAM.| `load=00-core`<br>`load=core,kernel,firmware`<br>`load=00,01,02`<br>`load=00-03` |
-| `noload` | 🔄 | Disables loading of specified `.sb` modules using a regular expression. Works together with `toram=trim` command allowing to exclude selected modules from loading into RAM. | `noload=05-xfce-apps`<br>`noload=xfce-apps,firefox`<br>`noload=05,06`<br>`noload=04-06` |
-| `bext` | 🔄 | Sets the file extension for bundles (modules). Defaults to `sb`. | `bext=mymod` |
-| `timing` | 🔄 | Enables timing output during startup for debugging performance. | `timing` |
-| `union` | 🔄 | Forces the use of a specific union filesystem. | `union=aufs`<br>`union=overlayfs` |
-| `ip` | 🔄 | Sets a static IP address for network interfaces, used for PXE boot. Format: `<client-ip>:<server-ip>:<gateway-ip>:<netmask>`. | `ip=192.168.1.10:192.168.1.1:192.168.1.1:255.255.255.0` |
-| `cache` | 🔄 | Sets the cache size in MB for data loaded via HTTP. | `cache=512` |
-| `rd.break` | 🔄 | Halts the boot process at the end of the initramfs stage and provides a debug shell. | `rd.break` |
-| `perchdir` | 🔄 | Selects a profile or performs an action with a profile. Accepts the profile number or the keywords `resume` (resume previous session), `new` (start a new session), or `ask` (select session at startup). If omitted, MiniOS starts in "clean" mode. | `perchdir=1`<br>`perchdir=resume`<br>`perchdir=new`<br>`perchdir=ask`<br>`perchdir=/dev/sda1/changes`<br>`perchdir=/dev/disk/by-label/MyFlash/changes`<br>`perchdir=askdisk`<br>`perchdir=askdisk/customdir` |
-| `perchsize` | 🔄 | Sets the size of the DynFileFS virtual file system (in MB), used for storing data on non-Linux file systems (e.g., FAT32, NTFS). Defaults to 16GB. Use this option if your target disk is smaller. | `perchsize=4000`<br>`perchsize=32000` |
-| `perchmode` | 🔄 | Save mode for persistent changes.<br>`native` (default) - storing data as is on POSIX-compatible file systems;<br>`dynfilefs` - storing data in dynamically expandable image files;<br>`raw` - storing data in a fixed-size image file.| `perchmode=native`<br>`perchmode=dynfilefs`<br>`perchmode=raw` |
-| `perch` | 🔄 | Enables persistence and resumes the last used session. Equivalent to `perchdir=resume`. | `perch` |
-| `toram` | 🔄 | Copies the system to RAM. Can take `trim` and `full` values. If specified without parameters, it defaults to `full`.<br>`trim` - only necessary data is copied, considering `load` and `noload` filters. If `perch` parameters are specified, changes are also loaded.<br>`full` - the entire minios folder is loaded, excluding changes unless `perch` is specified. | `toram`<br>`toram=trim`<br>`toram=full` |
-| `text` | 🔄 | Disables the X server and starts in text console mode. | `text` |
-| `automount` | 🔄 | Enables automatic mounting of storage devices. | `automount` |
-| `debug` | 🔄 | Enables debugging output during startup. | `debug` |
-| `nozram` | 🔄 | Disables zram swap. | `nozram` |
-| `zramsize` | 🔄 | Sets the zram swap size (in MB). | `zramsize=512`<br>`zramsize=2048` |
-| `zramcomp` | 🔄 | Specifies the zram compression algorithm. Available options for Debian 12: `lzo`, `lzo-rle`, `lz4`, `lz4hc`, `zstd`. Defaults to `lzo-rle`. | `zramcomp=lzo`<br>`zramcomp=lz4` |
-| `default-target` | 🔄 | Sets the default systemd target. | `default-target=multi-user`<br>`default-target=rescue` |
-| `enable-services` | 🔄 | Enables specified systemd services at boot. | `enable-services=ssh,docker`<br>`enable-services=ssh` |
-| `disable-services` | 🔄 | Disables specified systemd services at boot. | `disable-services=apache2`<br>`disable-services=nginx` |
-| `novirtres` | 🔄 | Disables automatic screen resolution changes in virtual machines. The default resolution in virtual machines is 1280x800. (Only applicable in the XFCE environment.) | `novirtres` |
-| `virtres` | 🔄 | Sets the screen resolution in virtual machines (width x height). (Only applicable in the XFCE environment.) | `virtres=1920x1080`<br>`virtres=1024x768` |
-| `components` | 🔄 | Specifies which live-config components to run. | `components=hostname,user-setup,sudo` |
-| `nocomponents` | 🔄 | Specifies which live-config components NOT to run. | `nocomponents=anacron,apport` |
-| `hostname` | 🔄 | Sets the system hostname. | `hostname=minios` |
-| `username` | 🔒 | Sets the username for autologin. | `username=live` |
-| `user-default-groups` | 🔒 | Sets default groups for the user. | `user-default-groups=audio,cdrom,video` |
-| `user-fullname` | 🔒 | Sets the full name of the user. | `user-fullname="MiniOS Live User"` |
-| `root-password` | 🔒 | Sets the root password in plain text. | `root-password=toor` |
-| `root-password-crypted` | 🔒 | Sets the root password in crypted form. | `root-password-crypted=$y$j9T$...` |
-| `user-password` | 🔒 | Sets the user password in plain text. | `user-password=live` |
-| `user-password-crypted` | 🔒 | Sets the user password in crypted form. | `user-password-crypted=$y$j9T$...` |
-| `locales` | 🔄 | Sets the system locale. | `locales=en_US.UTF-8` |
-| `timezone` | 🔄 | Sets the system timezone. | `timezone=Europe/Berlin` |
-| `keyboard-model` | 🔄 | Sets the keyboard model. | `keyboard-model=pc105` |
-| `keyboard-layouts` | 🔄 | Sets the keyboard layouts (comma-separated). | `keyboard-layouts=us,de` |
-| `keyboard-variants` | 🔄 | Sets the keyboard variants (comma-separated). | `keyboard-variants=,dvorak` |
-| `keyboard-options` | 🔄 | Sets keyboard options. | `keyboard-options=grp:alt_shift_toggle` |
-| `noroot` | 🔒 | Disables sudo and policykit privileges. | `noroot` |
-| `noautologin` | 🔄 | Disables both console and graphical autologin. | `noautologin` |
-| `nottyautologin` | 🔄 | Disables console autologin only. | `nottyautologin` |
-| `nox11autologin` | 🔄 | Disables graphical autologin only. | `nox11autologin` |
-| `xorg-driver` | 🔄 | Sets the xorg driver instead of autodetecting. | `xorg-driver=nouveau` |
-| `xorg-resolution` | 🔄 | Sets the xorg resolution instead of autodetecting. | `xorg-resolution=1920x1080` |
-| `module-mode` | 🔄 | Sets the live configuration module mode. When set to "merged", dynamically integrates configuration changes. | `module-mode=merged` |
-| `hooks` | 🔄 | Executes arbitrary files from filesystem, medium, or URLs. | `hooks=filesystem`<br>`hooks=http://example.com/script.sh` |
+| `from` | Every boot | Loads MiniOS data from a directory, supported device path, or ISO. UUID, PARTUUID, and by-id device forms are not parsed. A literal **`http://` only** URL takes precedence over `ip=` and starts [network boot](Network-Boot) through httpfs2. | `from=/minios/`<br>`from=/Downloads/minios.iso`<br>`from=http://domain.com/minios.iso`<br>`from=/dev/sr0/minios`<br>`from=/dev/disk/by-label/MyFlash/minios`<br>`from=askdisk`<br>`from=askdisk:customdir` |
+| `load` | Every boot | Keeps `.sb` candidates whose path matches an unanchored extended regular expression; commas become alternation, and a whole ascending numeric range has special expansion. Also filters `toram=trim`. It can exclude core or kernel modules and make the system unbootable. | `load=00-core`<br>`load=core,kernel,firmware`<br>`load=00,01,02`<br>`load=00-03` |
+| `noload` | Every boot | Excludes candidates whose path matches an unanchored extended regular expression, including from `toram=trim`; it is applied after `load` and can exclude core or kernel modules. | `noload=05-xfce-apps`<br>`noload=xfce-apps,firefox`<br>`noload=05,06`<br>`noload=04-06` |
+| `bext` | Every boot | Sets the bundle extension. Default: `sb`. Kernel coordination still uses literal `.sb` names, so a custom extension cannot coordinate the `01-kernel` module. | `bext=mymod` |
+| `timing` | Every boot | Enables startup timing output. | `timing` |
+| `union` | Every boot | Selects the union filesystem. | `union=aufs`<br>`union=overlayfs` |
+| `ip` | Every boot | Static address for early network fetch. Format: `<client-ip>:<server-ip>:<gateway-ip>:<netmask>[:<port>]` (default PXE HTTP port **7529**). A literal `from=http://...` wins over `ip=` and uses its addressing fields; otherwise any non-empty `ip=` forces PXE data download and skips local media. This is not session NetworkManager configuration. See [Network boot](Network-Boot). | `ip=192.168.1.10:192.168.1.1:192.168.1.1:255.255.255.0` |
+| `cache` | Every boot | httpfs cache size in MiB for HTTP ISO network boot (`from=http://…`). See [Network boot](Network-Boot). | `cache=512` |
+| `rd.break` | Every boot | Opens a debug shell at the end of the initramfs stage. | `rd.break` |
+| `perchdir` | Every boot | Selects a numbered persistence session or an action: `resume`, `new`, or `ask`. A nonexistent numeric selector can fall back to the metadata default; it does not reserve or create that number. A device/path or `askdisk` form selects another persistence location. Use a colon-delimited suffix for a custom path. Without a persistence parameter, MiniOS starts cleanly. | `perchdir=1`<br>`perchdir=resume`<br>`perchdir=new`<br>`perchdir=ask`<br>`perchdir=/dev/sda1/changes`<br>`perchdir=/dev/disk/by-label/MyFlash/changes`<br>`perchdir=askdisk`<br>`perchdir=askdisk:customdir` |
+| `perchsize` | Every boot | Logical container size for `dynfilefs`, `dynblk`, `vmdk`, and `raw`; it does not apply to `native` or `squashfs`. A bare number or `M`/`MB` value is allocated in MiB; `G`/`GB` and `T`/`TB` are converted to 1000 and 1,000,000 MiB. Without an explicit size, initrd-created DynFileFS, DynBlk, and VMDK sessions use up to 16 GiB and reduce that default when less backing space remains after `perchreserve`; DynFileFS additionally accounts for its index overhead and RAM limit. DynBlk queries the installed backend limit using `dynblk limits --format dynblk` (or `--format vmdk` for VMDK); there is no separate 512-GiB ceiling. DynFileFS payload and DynBlk backing data grow on demand, while DynFileFS also reserves indexes for the declared logical capacity. Raw requests are capped at 1,000,000 MiB and by available space after `perchreserve`; Raw is limited to 4000 MiB on FAT32 whether encrypted or not. New raw containers default to 4000 MiB. MiniOS Session Manager still defaults manually created DynFileFS containers to 4000 MiB and DynBlk/VMDK to 16 GiB. See [Initrd persistence](Persistence-Internals) for backend memory and storage behavior. | `perchsize=4000`<br>`perchsize=32GB`<br>`perchsize=512GB` |
+| `perchreserve` | Every boot | Allocation margin and low-space warning threshold in MiB. It is subtracted when sizing new or growing containers, but it is not a runtime quota and does not prevent later writes from filling the device. Default: 256; maximum: 4096. | `perchreserve=512`<br>`perchreserve=1024` |
+| `perchmode` | Every boot | Persistence storage mode.<br>`native` (default): a directory on a writable POSIX filesystem.<br>`dynfilefs`: the FUSE-based expandable format-400 container, including on FAT32, NTFS, or exFAT.<br>`dynblk`: a separate format-1 kernel block device backed by thin `volumeNNN.db` files; the actual `/dev/dynblkN` number is allocated dynamically and several volumes can coexist.<br>`vmdk`: standard split sparse `volume.vmdk` / `volume-sNNN.vmdk` files exposed by the DynBlk driver; no compression. Requires the versioned `vmdk-session-v1` initrd capability.<br>`raw`: a fixed-size ext4 image.<br>`squashfs`: a compressed snapshot unpacked into a RAM-backed upper layer. Initrd setup creates generation-zero metadata only; the running system creates the first snapshot on demand or at shutdown. | `perchmode=native`<br>`perchmode=dynfilefs`<br>`perchmode=dynblk`<br>`perchmode=vmdk`<br>`perchmode=raw`<br>`perchmode=squashfs` |
+| `perchencrypt` | Creation only | Optional encryption layer for a newly created `raw`, `dynfilefs`, `dynblk`, or `vmdk` session. `perchencrypt=luks` requires the versioned `luks-layer-v1` initramfs capability. Existing sessions derive encryption only from `session_encryption[N]`, so this parameter does not reinterpret or convert them. | `perchmode=raw perchencrypt=luks`<br>`perchmode=dynfilefs perchencrypt=luks`<br>`perchmode=dynblk perchencrypt=luks` |
+| `perchcomp` | Creation only | Selects DynBlk backend compression for a newly created DynBlk session: `none`, `lz4`, `lz4hc`, `lzo`, `lzo-rle`, `zstd`, `deflate`, or `842`. The selected kernel codec must be available. When `perchencrypt=luks` wraps DynBlk, MiniOS forces DynBlk compression to `none`. VMDK has no compression: boot ignores a non-`none` codec with a warning. | `perchmode=dynblk perchcomp=lz4`<br>`perchmode=dynblk perchcomp=zstd` |
+| `perch` | Every boot | Enables the legacy persistence resume path. Unlike `perchdir=resume`, it does not automatically create a compatible replacement when no usable default session exists. | `perch` |
+| `toram` | Every boot | Bare `toram` is `full`. With persistence, full's top-level `*` copy omits dotfiles; without persistence it omits `changes` but copies other top-level entries, including dotfiles. Trim copies required `config.conf`, regular-file `authorized_keys`, selected top-level and recursive modules, and the complete `changes/` tree when persistence is requested; it omits `boot/`, `kernels/`, `rootcopy/`, `config.conf.d/`, logs, other nonmodule data, and the separate persistence-module tier. Neither mode checks RAM capacity first. A persistence store copied to RAM is non-durable, and changes are not copied back. Remove media only after confirming that the source, loops, and mappings detached successfully. | `toram`<br>`toram=trim`<br>`toram=full` |
+| `text` | Every boot | Starts in text console mode. | `text` |
+| `automount` | Every boot | Enables automatic mounting of storage devices. | `automount` |
+| `debug` | Every boot | Enables additional startup diagnostics. | `debug` |
+| `nozram` | Every boot | Disables zram swap. | `nozram` |
+| `zramsize` | Every boot | Sets the zram swap size in MiB. If omitted, MiniOS calculates it from total RAM. | `zramsize=512`<br>`zramsize=2048` |
+| `zramcomp` | Every boot | Selects `lzo`, `lzo-rle`, `lz4`, `lz4hc`, or `zstd`; availability depends on the running kernel. If omitted, the kernel default is retained. | `zramcomp=lzo`<br>`zramcomp=lz4` |
+| `default-target` | Every boot | Sets the default systemd target. | `default-target=multi-user`<br>`default-target=rescue` |
+| `enable-services` | Every boot | Enables specified systemd services at boot. | `enable-services=ssh,docker`<br>`enable-services=ssh` |
+| `disable-services` | Every boot | Disables specified systemd services at boot. | `disable-services=apache2`<br>`disable-services=nginx` |
+| `novirtres` | Every boot | Disables automatic screen resolution changes in virtual machines. The XFCE default is 1280x800. | `novirtres` |
+| `virtres` | Every boot | Sets the XFCE screen resolution in virtual machines. | `virtres=1920x1080`<br>`virtres=1024x768` |
+| `components` | Every boot | Runs only the listed live-config components, in component order. | `components=hostname,user-setup,sudo` |
+| `nocomponents` | Every boot | Runs all live-config components except those listed. | `nocomponents=anacron,apport` |
+| `hostname` | Every boot | Sets the system hostname. | `hostname=minios` |
+| `username` | Initial setup | Sets the username created for autologin. | `username=live` |
+| `user-default-groups` | Initial setup | Sets the created user's default groups. | `user-default-groups=audio,cdrom,video` |
+| `user-fullname` | Initial setup | Sets the created user's full name. | `user-fullname="MiniOS Live User"` |
+| `root-password` | Initial setup | Sets the root password in plain text. | `root-password=toor` |
+| `root-password-crypted` | Initial setup | Sets the root password as a crypt hash. | `root-password-crypted=$y$j9T$...` |
+| `user-password` | Initial setup | Sets the user password in plain text. | `user-password=live` |
+| `user-password-crypted` | Initial setup | Sets the user password as a crypt hash. | `user-password-crypted=$y$j9T$...` |
+| `locales` | Every boot | Sets one or more system locales. | `locales=en_US.UTF-8` |
+| `timezone` | Every boot | Sets the system timezone. | `timezone=Europe/Berlin` |
+| `keyboard-model` | Every boot | Sets the keyboard model. | `keyboard-model=pc105` |
+| `keyboard-layouts` | Every boot | Sets comma-separated keyboard layouts. | `keyboard-layouts=us,de` |
+| `keyboard-variants` | Every boot | Sets comma-separated keyboard variants corresponding to the layouts. | `keyboard-variants=,dvorak` |
+| `keyboard-options` | Every boot | Sets keyboard options. | `keyboard-options=grp:alt_shift_toggle` |
+| `noroot` | Initial setup | Prevents live-config from granting sudo and policykit privileges. | `noroot` |
+| `noautologin` | Every boot | Prevents live-config from setting up console and graphical autologin; existing persistent configuration is not removed. | `noautologin` |
+| `nottyautologin` | Every boot | Prevents setup of console autologin only; existing persistent configuration is not removed. | `nottyautologin` |
+| `nox11autologin` | Every boot | Prevents setup of graphical autologin only; existing persistent configuration is not removed. | `nox11autologin` |
+| `xorg-driver` | Every boot | Selects an Xorg driver instead of autodetection. | `xorg-driver=nouveau` |
+| `xorg-resolution` | Every boot | Sets the Xorg resolution instead of autodetection. | `xorg-resolution=1920x1080` |
+| `module-mode` | Every boot | With `merged`, integrates configuration changes into the running live system. | `module-mode=merged` |
+| `link-user-dirs` | Every boot | Links the managed user directories to writable MiniOS media. It is mutually exclusive with `bind-user-dirs` and unavailable with any `toram` mode or while the active persistence session is LUKS-encrypted. Active encryption is determined from the running session, not from the `perchencrypt` creation request. | `link-user-dirs` |
+| `bind-user-dirs` | Every boot | Bind-mounts the managed user directories from writable MiniOS media. It has the same `toram` and active-session encryption restrictions as `link-user-dirs`. | `bind-user-dirs` |
+| `user-dirs-path` | Every boot | Sets the media-relative location used by `link-user-dirs` or `bind-user-dirs`. Default: `/minios/userdata`. | `user-dirs-path=/minios/userdata` |
+| `hooks` | Every boot | Fetches and executes hooks from the filesystem, live medium, or wget-supported URLs. | `hooks=filesystem`<br>`hooks=http://example.com/script.sh` |
+
+## Security considerations
+
+The kernel command line is plaintext and is normally visible in bootloader configuration, `/proc/cmdline`, and diagnostics. Do not put reusable secrets in `root-password=` or `user-password=`. Prefer the corresponding `*-crypted` parameters, while still treating exposed password hashes as sensitive.
+
+Hooks execute as privileged boot code. An `http://` hook has neither transport encryption nor server authentication, so anyone able to alter the network path can replace it. Use only content and delivery mechanisms you trust; do not use an unauthenticated HTTP hook for security-sensitive startup.
 
 Separate commands with spaces. See the `man bootparam` reference pages for additional kernel parameters common to all Linux distributions.
 
 For detailed information about live-config parameters, see [live-config](live-config).
+
+For loading MiniOS over the network (PXE and HTTP ISO), see [Network boot](Network-Boot).
+
+## Persistent-session cache and log parameters
+
+| Parameter | Application | Description | Example |
+|---|---|---|---|
+| `log-storage` or `live-config.log-storage` | Every boot, with durable `perch` | `persistent` (default) or `volatile`. In volatile mode, journald uses up to 32 MiB of RAM and ordinary `/var/log` uses a 32 MiB tmpfs. `minios-boot` and `live-config` boot logs remain on the writable persistence store. A full RAM log filesystem stops accepting writes rather than overflowing onto the USB device. | `log-storage=volatile` |
+| `apt-cache` or `live-config.apt-cache` | Every boot, with durable `perch` | `persistent` (default) or `volatile` for `/var/cache/apt/archives`. The RAM mount is 256 or 512 MiB when enough memory is available and no non-zRAM swap is active; large downloads can exhaust it. `/var/lib/apt/lists` and dpkg state remain persistent. | `apt-cache=volatile` |
+| `browser-cache` or `live-config.browser-cache` | Every boot, with durable `perch` | `persistent` (default) or `volatile` for standard native-browser caches. After the live user exists, selected `~/.cache` subdirectories use a shared 512 MiB tmpfs, and Firefox disk caching is disabled by a managed system policy when no other Firefox policy file is present. Profiles and unrelated application caches remain persistent. | `browser-cache=volatile` |
+
+The three storage-policy parameters are parsed by `minios-boot` before the normal init system, **not** by the early persistence selector. They do not enable `perch` and take effect only after successful durable persistence activation. A compatible initrd advertises `perch-storage-v1` at `/run/initramfs/etc/minios-initramfs-storage`. Configurator and `config.conf` provide the same choices; see [Performance](Performance#reduce-cache-and-log-writes-with-perch) for limits, precedence, and browser installation caveats.

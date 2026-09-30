@@ -1,20 +1,20 @@
-<a id="using-the-dd-command"></a>
-# Utilisation de la commande `dd`
+<a id="dd"></a>
+# dd
 
-`dd` est un utilitaire en ligne de commande polyvalent permettant de copier des données bit à bit entre des fichiers et des périphériques. Il est le plus souvent utilisé pour écrire des images ISO sur des clés USB, créer des sauvegardes ou pour la récupération de données.
+`dd` est un utilitaire en ligne de commande polyvalent permettant de copier les données bit à bit entre des fichiers et des périphériques. Il est le plus souvent utilisé pour écrire des images ISO sur des clés USB, créer des sauvegardes et effectuer de la récupération de données.
 
 <a id="important"></a>
 ## Important
 
-⚠️ **Avertissement :** Une mauvaise sélection du périphérique entraînera une perte de données ! Vérifiez toujours le lecteur sélectionné et sauvegardez vos données importantes.
+**Avertissement :** Une mauvaise sélection du périphérique entraînera une perte de données ! Vérifiez toujours attentivement le lecteur sélectionné et sauvegardez vos données importantes.
 
 <a id="drive-requirements"></a>
-## Exigences pour le lecteur
+## Exigences relatives au lecteur
 
 <a id="drive-size"></a>
 ### Taille du lecteur
 
-Consultez le [Guide de compatibilité matérielle](Hardware-Compatibility-fr#system-requirements) pour les exigences système détaillées et les tailles de lecteurs.
+Consultez le [Guide de compatibilité matérielle](Hardware-Compatibility-fr) pour connaître les exigences système détaillées et les tailles de lecteurs recommandées.
 
 <a id="preparation"></a>
 ## Préparation
@@ -28,7 +28,7 @@ Consultez le [Guide de compatibilité matérielle](Hardware-Compatibility-fr#sys
    - **macOS :** `sudo diskutil unmountDisk /dev/diskX`
 
 <a id="creating-bootable-usb-drive"></a>
-## Création d'une clé USB bootable
+## Création d'une clé USB amorçable
 
 **Linux :**
 ```bash
@@ -41,22 +41,12 @@ sudo dd if=MiniOS.iso of=/dev/diskX bs=4m
 ```
 
 **Remplacez :**
-- `MiniOS.iso` – chemin vers votre fichier ISO
-- `/dev/sdX` – votre clé USB (ex. : `/dev/sdb`)
+- `MiniOS.iso` - chemin vers votre fichier ISO
+- `/dev/sdX` - votre clé USB (par exemple `/dev/sdb`)
 
-<a id="automatic-change-persistence"></a>
-## Persistance automatique des modifications
+<a id="result-and-persistence"></a>
+## Résultat et persistance
 
-Au premier démarrage, MiniOS vérifie le type de système de fichiers du lecteur et sélectionne le mode de persistance optimal. Si de l’espace libre est disponible, le système crée automatiquement une partition ext4 pour des performances maximales.
+`dd` effectue une écriture brute de l’image : il copie la structure ISO sur l’ensemble du périphérique cible. Il ne crée pas de partition ext4 dans l’espace inutilisé, ne crée pas de session de persistance, et n’effectue pas de déploiement du Programme d’installation MiniOS.
 
-<a id="parameter-configuration-for-advanced-users"></a>
-### Configuration des paramètres (pour utilisateurs avancés)
-
-Pour une configuration précise de la persistance, il est possible d’utiliser des paramètres de démarrage :
-
-- `perchmode=native` – Sauvegarde directe sur la partition (par défaut, le plus rapide)
-- `perchmode=dynfilefs` – Fichier extensible dynamiquement
-- `perchmode=raw` – Fichier de taille fixe
-- `perchsize=8000` – Taille de l’espace de stockage pour les données en Mo pour les fichiers image
-
-Détails dans [paramètres de démarrage](Boot-Parameters-fr).
+La persistance n’est activée que lorsqu’une entrée de démarrage ou une ligne de commande du noyau la demande, et elle nécessite toujours un support d’écriture adapté. Consultez [Modes de démarrage](Boot-Modes-fr) et [Persistance Initrd](Persistence-Internals-fr) avant de compter sur la sauvegarde des modifications.

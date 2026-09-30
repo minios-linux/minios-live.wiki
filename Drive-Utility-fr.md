@@ -1,35 +1,35 @@
-<a id="using-drive-utility"></a>
-# Utilisation de Drive Utility
+<a id="drive-utility"></a>
+# Utilitaire de disque
 
-Drive Utility est un outil graphique permettant d’écrire des images ISO MiniOS sur des clés USB.
+L’Utilitaire de disque est un outil graphique permettant d’écrire des images ISO MiniOS sur des clés USB.
 
-**Installation :** Inclus par défaut dans MiniOS, pour les autres distributions consultez https://github.com/minios-linux/driveutility
+**Installation :** Disponible par défaut dans MiniOS, pour les autres distributions consultez https://github.com/minios-linux/driveutility
 
 <a id="important"></a>
 ## Important
 
-⚠️ **Avertissement :** Une mauvaise sélection du périphérique entraînera une perte de données ! Vérifiez toujours le lecteur sélectionné et sauvegardez vos données importantes.
+**Avertissement :** Une mauvaise sélection du périphérique entraînera une perte de données ! Vérifiez toujours le lecteur sélectionné et sauvegardez vos données importantes.
 
 <a id="drive-requirements"></a>
-## Exigences pour le lecteur
+## Exigences relatives au lecteur
 
 <a id="drive-size-for-minios-writing"></a>
 ### Taille du lecteur (pour l’écriture de MiniOS)
 
-Consultez le [Guide de compatibilité matérielle](Hardware-Compatibility-fr#system-requirements) pour connaître les exigences système détaillées et les tailles de lecteur.
+Consultez le [Guide de compatibilité matérielle](Hardware-Compatibility-fr) pour des informations détaillées sur les exigences système et les tailles de lecteurs.
 
 <a id="supported-filesystems"></a>
 ### Systèmes de fichiers pris en charge
 
 - **FAT32** : compatibilité maximale
-- **NTFS** : compatibilité Windows  
+- **NTFS** : compatibilité Windows
 - **EXT4** : recommandé pour Linux
 
 <a id="launching-drive-utility"></a>
-## Lancement de Drive Utility
+## Lancement de l’Utilitaire de disque
 
 **Depuis le menu des applications :**
-1. Ouvrez le menu → Système → « Drive Utility »
+1. Ouvrir le menu → Système → « Utilitaire de disque »
 
 **Depuis le terminal :**
 ```bash
@@ -39,31 +39,21 @@ driveutility
 <a id="creating-bootable-usb-drive"></a>
 ## Création d’une clé USB bootable
 
-1. **Sélectionnez le mode « Écriture »** dans la fenêtre principale du programme
+1. **Sélectionnez le mode "Écrire"** dans la fenêtre principale du programme
 2. **Sélectionnez le fichier ISO MiniOS :**
-   - Cliquez sur le bouton « Parcourir » à côté du champ « Source »
-   - Recherchez et sélectionnez le fichier MiniOS.iso téléchargé
+   - Cliquez sur le bouton "Parcourir" à côté du champ "Source"
+   - Trouvez et sélectionnez le fichier MiniOS.iso téléchargé
 3. **Sélectionnez le lecteur cible :**
    - Choisissez votre clé USB dans la liste des périphériques
    - Vérifiez la sélection par la taille et le modèle
 4. **Démarrez l’écriture :**
-   - Cliquez sur le bouton « Écrire »
+   - Cliquez sur le bouton "Écrire"
    - Confirmez l’opération – toutes les données sur le lecteur seront supprimées
-5. **Patientez jusqu’à la fin** – le processus prendra plusieurs minutes
+5. **Patientez jusqu’à la fin** – le processus prendra quelques minutes
 
-<a id="automatic-change-persistence"></a>
-## Persistance automatique des modifications
+<a id="result-and-persistence"></a>
+## Résultat et persistance
 
-Lors de l’écriture de MiniOS avec Drive Utility, une copie exacte de l’image ISO est créée. MiniOS détectera automatiquement la méthode d’écriture et configurera la persistance des modifications au premier démarrage.
+Le mode écriture effectue une écriture brute de l’image : il copie la structure de l’ISO sur l’ensemble du périphérique cible. Il ne crée pas de partition ext4 dans l’espace inutilisé, ne crée pas de session de persistance, et n’effectue pas de déploiement du Programme d’installation MiniOS. Les choix de système de fichiers ci-dessus s’appliquent uniquement aux opérations de l’Utilitaire de disque qui formatent un système de fichiers, et non à la structure de partitions copiée lors d’une écriture ISO.
 
-<a id="parameter-configuration-for-advanced-users"></a>
-### Configuration des paramètres (pour utilisateurs avancés)
-
-Pour une configuration précise de la persistance, des paramètres de démarrage peuvent être utilisés :
-
-- `perchmode=native` – Sauvegarde directe sur la partition (si espace libre disponible)
-- `perchmode=dynfilefs` – Fichier extensible dynamiquement
-- `perchmode=raw` – Fichier de taille fixe
-- `perchsize=8000` – Taille de l’espace de stockage pour les données en Mo
-
-Détails dans [paramètres de démarrage](Boot-Parameters-fr).
+La persistance n’est activée que lorsqu’une entrée de démarrage ou une ligne de commande du noyau la demande, et elle nécessite toujours un stockage inscriptible adapté. Consultez [Modes de démarrage](Boot-Modes-fr) et [Persistance Initrd](Persistence-Internals-fr) avant de compter sur la sauvegarde des modifications.

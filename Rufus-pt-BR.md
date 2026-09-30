@@ -1,78 +1,54 @@
-<a id="using-rufus-windows"></a>
-# Usando o Rufus (Windows)
+<a id="rufus"></a>
+# Rufus
 
-Rufus é uma ferramenta popular para Windows que auxilia na formatação e criação de pendrives USB inicializáveis.
+Rufus é uma ferramenta popular para Windows que auxilia na formatação e criação de unidades USB bootáveis.
 
 <a id="important"></a>
 ## Importante
 
-⚠️ **Atenção:** Selecionar o dispositivo incorreto resultará em perda de dados! Sempre confira o drive selecionado e faça backup dos dados importantes.
+**Atenção:** Selecionar o dispositivo incorreto resultará em perda de dados! Sempre confira cuidadosamente a unidade selecionada e faça backup dos dados importantes.
 
 <a id="drive-requirements"></a>
-## Requisitos do Drive
+## Requisitos da Unidade
 
 <a id="drive-size"></a>
-### Tamanho do Drive
+### Tamanho da Unidade
 
-Consulte o [Guia de Compatibilidade de Hardware](Hardware-Compatibility-pt-BR#system-requirements) para requisitos detalhados de sistema e tamanhos de drive.
+Consulte o [Guia de Compatibilidade de Hardware](Hardware-Compatibility-pt-BR) para requisitos detalhados de sistema e tamanhos de unidade.
 
 <a id="installing-rufus"></a>
 ## Instalando o Rufus
 
 1. **Baixe o Rufus** no [site oficial](https://rufus.ie/)
-2. **Execute o programa** - O Rufus não precisa de instalação, é um aplicativo portátil
+2. **Execute o programa** - o Rufus não requer instalação, é um aplicativo portátil
 
 <a id="creating-bootable-usb-drive"></a>
-## Criando Pendrive USB Inicializável
+## Criando um Pen Drive USB Inicializável
 
-O Rufus oferece dois métodos para gravar o MiniOS em um pendrive USB:
+Rufus pode criar mídias MiniOS de duas formas diferentes. O modo ISO normal é a melhor escolha quando você deseja que o pen drive USB continue sendo um sistema de arquivos gravável comum, além de funcionar como dispositivo de boot.
 
-<a id="method-1-dd-mode-recommended"></a>
-### Método 1: Modo DD (Recomendado)
+<a id="method-1-iso-mode"></a>
+### Método 1: modo ISO
 
-1. **Abra o Rufus** como administrador
-2. **Selecione o pendrive USB** no campo "Dispositivo"
-3. **Selecione o arquivo ISO do MiniOS**:
-   - Clique no botão "SELECIONAR"
-   - Localize e selecione o arquivo ISO do MiniOS baixado
-4. **Escolha o modo de gravação**:
-   - Na janela "Imagem ISO híbrida detectada", selecione **"Gravar no modo de imagem DD"**
-5. **Inicie o processo**: Clique no botão "INICIAR"
-6. **Confirme a ação** - todos os dados do drive serão apagados
-7. **Aguarde a conclusão** do processo de gravação
+1. **Abra o Rufus** como administrador.
+2. **Selecione o pen drive USB** no campo **Dispositivo**.
+3. **Selecione o arquivo ISO MiniOS** com **SELECIONAR**.
+4. Quando o Rufus perguntar como gravar a imagem híbrida, mantenha o **modo Imagem ISO**.
+5. Escolha um sistema de arquivos adequado. FAT32 oferece a maior compatibilidade com firmwares; NTFS pode limitar o boot direto via UEFI em alguns sistemas.
+6. Clique em **INICIAR** e confirme a formatação do dispositivo selecionado.
 
-<a id="method-2-iso-mode-alternative"></a>
-### Método 2: Modo ISO (Alternativo)
+O modo ISO extrai os arquivos MiniOS para um sistema de arquivos normal. Após a instalação, o espaço livre restante ainda pode ser usado para arquivos comuns. Este geralmente é o layout Rufus mais conveniente para um pen drive MiniOS portátil.
 
-1. **Abra o Rufus** como administrador
-2. **Selecione o pendrive USB** no campo "Dispositivo"
-3. **Selecione o arquivo ISO do MiniOS**:
-   - Clique no botão "SELECIONAR"
-   - Localize e selecione o arquivo ISO do MiniOS baixado
-4. **Escolha o modo de gravação**:
-   - Na janela "Imagem ISO híbrida detectada", selecione **"Gravar no modo de imagem ISO"**
-5. **Configure as opções**:
-   - **Sistema de arquivos**: FAT32 (recomendado) ou NTFS
-   - ⚠️ **Ao escolher NTFS**: a inicialização em modo EFI pode não estar disponível
-6. **Inicie o processo**: Clique no botão "INICIAR"
-7. **Confirme a formatação** - todos os dados do drive serão apagados
+<a id="method-2-dd-mode"></a>
+### Método 2: modo DD
 
-<a id="automatic-change-persistence"></a>
-## Persistência Automática de Alterações
+Escolha o **modo DD Image** apenas quando você realmente precisar de uma cópia exata, bloco a bloco, do ISO publicado. Rufus então reproduz a estrutura do ISO em todo o dispositivo, de forma semelhante ao `dd`, Etcher ou ao modo de gravação do Utilitário de disco.
 
-O MiniOS detecta automaticamente o método de gravação e configura a persistência de alterações:
+O modo DD é simples e previsível, mas o dispositivo deixa de ter o layout padrão de sistema de arquivos único e gravável, esperado de um pendrive de uso geral.
 
-- **Modo DD**: Se houver espaço livre, será criada uma partição ext4 para máximo desempenho
-- **Modo ISO**: Utiliza um arquivo dinâmico para salvar alterações
+<a id="result-and-persistence"></a>
+## Resultado e persistência
 
-<a id="parameter-configuration-for-advanced-users"></a>
-### Configuração de Parâmetros (para Usuários Avançados)
+O modo ISO cria mídia de MiniOS baseada em arquivos em um sistema de arquivos gravável normal. O modo DD cria mídia de imagem bruta. Nenhum dos modos é uma implantação do Instalador do MiniOS, e nenhum cria automaticamente uma sessão persistente.
 
-Quando for necessária uma configuração precisa de persistência, podem ser usados parâmetros de inicialização:
-
-- `perchmode=native` - Salvamento direto na partição (para modo DD)
-- `perchmode=dynfilefs` - Arquivo expansível dinamicamente
-- `perchmode=raw` - Arquivo de tamanho fixo
-- `perchsize=8000` - Tamanho do espaço de armazenamento de dados em MB
-
-Mais detalhes em [parâmetros de inicialização](Boot-Parameters-pt-BR).
+A persistência do MiniOS pode usar um armazenamento gravável adequado em uma instalação baseada em arquivos do Rufus quando um modo de boot persistente é selecionado. Veja [Modos de boot](Boot-Modes-pt-BR) e [Gerenciamento de sessões](Sessions-and-Persistence-pt-BR).

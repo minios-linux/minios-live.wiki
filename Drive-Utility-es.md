@@ -1,14 +1,14 @@
-<a id="using-drive-utility"></a>
-# Uso de Drive Utility
+<a id="drive-utility"></a>
+# Utilidad de disco
 
-Drive Utility es una herramienta gráfica para grabar imágenes ISO de MiniOS en unidades USB.
+Utilidad de disco es una herramienta gráfica para grabar imágenes ISO de MiniOS en unidades USB.
 
-**Instalación:** Disponible en MiniOS por defecto, para otras distribuciones consulta https://github.com/minios-linux/driveutility
+**Instalación:** Disponible en MiniOS por defecto; para otras distribuciones, consulta https://github.com/minios-linux/driveutility
 
 <a id="important"></a>
 ## Importante
 
-⚠️ **Advertencia:** ¡La selección incorrecta del dispositivo resultará en pérdida de datos! Verifica siempre dos veces la unidad seleccionada y haz copia de seguridad de los datos importantes.
+**Advertencia:** ¡Seleccionar un dispositivo incorrecto provocará la pérdida de datos! Revisa siempre la unidad seleccionada y haz una copia de seguridad de la información importante.
 
 <a id="drive-requirements"></a>
 ## Requisitos de la unidad
@@ -16,20 +16,20 @@ Drive Utility es una herramienta gráfica para grabar imágenes ISO de MiniOS en
 <a id="drive-size-for-minios-writing"></a>
 ### Tamaño de la unidad (para grabar MiniOS)
 
-Consulta la [Guía de compatibilidad de hardware](Hardware-Compatibility-es#system-requirements) para ver los requisitos detallados del sistema y tamaños de unidad.
+Consulta la [Guía de compatibilidad de hardware](Hardware-Compatibility-es) para ver los requisitos detallados del sistema y los tamaños de unidad recomendados.
 
 <a id="supported-filesystems"></a>
 ### Sistemas de archivos compatibles
 
 - **FAT32**: máxima compatibilidad
-- **NTFS**: compatibilidad con Windows  
+- **NTFS**: compatibilidad con Windows
 - **EXT4**: recomendado para Linux
 
 <a id="launching-drive-utility"></a>
-## Iniciar Drive Utility
+## Iniciar Utilidad de disco
 
 **Desde el menú de aplicaciones:**
-1. Abre el menú → Sistema → "Drive Utility"
+1. Abre el menú → Sistema → "Utilidad de disco"
 
 **Desde la terminal:**
 ```bash
@@ -37,7 +37,7 @@ driveutility
 ```
 
 <a id="creating-bootable-usb-drive"></a>
-## Crear unidad USB booteable
+## Crear una unidad USB booteable
 
 1. **Selecciona el modo "Write"** en la ventana principal del programa
 2. **Selecciona el archivo ISO de MiniOS:**
@@ -46,24 +46,14 @@ driveutility
 3. **Selecciona la unidad de destino:**
    - Elige tu unidad USB de la lista de dispositivos
    - Verifica la selección por tamaño y modelo
-4. **Inicia la grabación:**
+4. **Inicia la escritura:**
    - Haz clic en el botón "Write"
    - Confirma la operación: todos los datos de la unidad serán eliminados
 5. **Espera a que finalice**: el proceso tomará varios minutos
 
-<a id="automatic-change-persistence"></a>
-## Persistencia automática de cambios
+<a id="result-and-persistence"></a>
+## Resultado y persistencia
 
-Al grabar MiniOS con Drive Utility, se crea una copia exacta de la imagen ISO. MiniOS detectará automáticamente el método de grabación y configurará la persistencia de cambios en el primer arranque.
+El modo de escritura realiza una escritura de imagen sin procesar: copia la estructura del ISO en todo el dispositivo de destino. No crea una partición ext4 en el espacio no utilizado, ni crea una sesión de persistencia, ni ejecuta un despliegue del Instalador de MiniOS. Las opciones de sistema de archivos mencionadas arriba aplican solo a las operaciones de la Utilidad de disco que formatean un sistema de archivos, no al esquema de particiones copiado por una escritura de ISO.
 
-<a id="parameter-configuration-for-advanced-users"></a>
-### Configuración de parámetros (para usuarios avanzados)
-
-Para una configuración precisa de la persistencia, se pueden usar parámetros de arranque:
-
-- `perchmode=native` - Guardado directo en partición (cuando hay espacio libre disponible)
-- `perchmode=dynfilefs` - Archivo expandible dinámicamente
-- `perchmode=raw` - Archivo de tamaño fijo
-- `perchsize=8000` - Espacio de almacenamiento para datos en MB
-
-Más detalles en [parámetros de arranque](Boot-Parameters-es).
+La persistencia solo se activa cuando una entrada de arranque o la línea de comandos del kernel la solicitan, y aún requiere un almacenamiento adecuado con permisos de escritura. Consulta [Modos de arranque](Boot-Modes-es) y [Persistencia Initrd](Persistence-Internals-es) antes de depender de los cambios guardados.

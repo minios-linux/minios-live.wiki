@@ -1,197 +1,96 @@
-# Getting Started with MiniOS 🌟
+# Quick start
 
-Welcome to MiniOS, where Linux flexibility and portability meet convenience and ease of use. If you're new to MiniOS, this comprehensive guide will help you get started and make the most of your operating system.
+This guide takes you from a downloaded MiniOS image to a working system. It covers only the decisions needed for a first start; the linked guides explain each topic in detail.
 
-## Step 1: Choose the Right MiniOS Edition 📦
+## 1. Download MiniOS
 
-MiniOS offers three main editions, each tailored for specific use cases:
+Choose the edition that best matches what you want to do:
 
-- **🚀 Standard** - The reliable workhorse for daily computing tasks
-- **🧰 Toolbox** - Power user's toolkit with advanced system utilities
-- **⚡ Ultra** - All-in-one powerhouse with complete feature set
+| Edition | Best suited for |
+|---|---|
+| **Standard** | **Recommended for most users and for a first MiniOS experience.** A minimal system with basic functionality and a compact, efficient Xfce desktop for everyday computing. |
+| **Toolbox** | A system administration and diagnostics edition for professional IT work and system recovery. It includes Standard plus the corresponding administration, recovery, network, hardware-testing, backup, and remote-access tools. |
+| **Ultra** | A full-featured desktop with a wide range of applications and professional tools for creativity and development. It includes Toolbox plus office, graphics, video, audio, 3D, development, and container software. |
+| **Flux** | An ultra-lightweight Fluxbox edition for minimal resource use and older hardware. It has a reduced application set and fewer desktop conveniences than Standard. **Not recommended for beginners.** |
 
-For detailed descriptions of each edition's features and included software, see [About MiniOS](About-MiniOS).
+Exact package and desktop availability depends on the release. See [About MiniOS](About-MiniOS) for the edition model and [Packages and editions](Package-and-Edition-Contents) for the maintained package selection.
 
-**Download Options:**
-- **Official Website**: [minios.dev](https://minios.dev) - Complete edition overview and direct downloads
-- **GitHub Releases**: [Latest releases](https://github.com/minios-linux/minios-live/releases) - All versions and release notes
+Download the ISO from the [MiniOS website](https://minios.dev), the official [GitHub Releases page](https://github.com/minios-linux/minios-live/releases), or [SourceForge](https://sourceforge.net/projects/minios-linux/).
 
-For a detailed breakdown of packages included in each edition, see the [Package List](Packages).
+## 2. Verify the download
 
-## Step 2: Create a Bootable USB Drive 🔌
+Verify the ISO before installing it. MiniOS releases provide a matching `.iso.sha256` file; see [Verifying downloads](Verifying-Downloads) for Linux, macOS, and Windows commands.
 
-**Recommended Installation Methods:**
+## 3. Install MiniOS
 
-### 🖥️ **Windows**
-- **[Rufus](Rufus)** ⭐ - Simple and reliable
-- **[Balena Etcher](Balena-Etcher)** ⭐ - Cross-platform GUI
-- **[Ventoy](Ventoy)** ⭐ - Multi-boot support
+For MiniOS, writing the system to removable media is already an installation method: the resulting device is a bootable MiniOS system.
 
-### 🐧 **Linux**
-- **[dd command](dd)** ⭐ - Fast command-line tool
-- **[Balena Etcher](Balena-Etcher)** ⭐ - User-friendly GUI
+Choose the method by the result you want from the device:
 
-### 🍎 **macOS**
-- **[Balena Etcher](Balena-Etcher)** ⭐ - Easy-to-use GUI
-- **[dd command](dd)** ⭐ - Built-in terminal tool
+| What you want | Method | Result |
+|---|---|---|
+| A normal USB drive that also boots MiniOS | [Rufus](Rufus) in its normal ISO mode or [File-based installation](Manual-File-Based-Installation) | MiniOS files and bootloader live on a normal filesystem, so the drive can still be used for ordinary files |
+| MiniOS together with other ISO images | [Ventoy](Ventoy) | Ventoy keeps its normal data partition, supports multiboot, and MiniOS supports persistent sessions on this layout |
+| A managed portable MiniOS installation | [MiniOS Installer](MiniOS-Installer) in **Live** mode | Creates a modular MiniOS installation and can configure persistent storage |
+| An exact block-for-block copy of the ISO | [Rufus](Rufus) in DD mode, [Balena Etcher](Balena-Etcher), [Drive Utility](Drive-Utility), or [`dd`](dd) | Reproduces the ISO block layout; simple and predictable, but the device no longer behaves like an ordinary general-purpose flash drive |
 
-### 🏠 **From MiniOS**
-- **[MiniOS Installer](MiniOS-Installer)** - Built-in graphical tool
+For a portable drive that you also want to use for normal file storage, prefer Rufus in ISO mode, a file-based installation, Ventoy, or a suitable Live installation made by MiniOS Installer. Raw image writing is useful when an exact copy of the published image matters more than reusing the device as general storage.
 
-**Additional methods:** [UNetbootin](UNetbootin), [Drive Utility](Drive-Utility), [Original Method](Original-Method)
+::: danger Check the target device
+Most installation methods overwrite some or all data on the selected device.
+Back up anything important and verify the device model and capacity before starting.
+:::
 
-### Drive Size Requirements
-- **Standard (787 MB)**: minimum 2 GB
-- **Toolbox (1.2 GB)**: minimum 4 GB
-- **Ultra (1.7 GB)**: minimum 4 GB
-- **Recommended size**: 8 GB or larger for comfortable operation with change persistence
+See [Installing MiniOS](Installation-Methods) for the differences between raw image writing, Ventoy, file-based layouts, and MiniOS Installer.
 
-**Important Notes:**
-- Each link above provides detailed step-by-step instructions
-- Recommended methods (⭐) are tested for reliability and ease of use
-- Choose the method that best fits your operating system and experience level
+## 4. Start MiniOS for the first time
 
-## Step 3: Boot and Explore 🖥️
+1. Restart the computer with the MiniOS device attached.
+2. Open the computer's firmware boot menu and select that device.
+3. Leave the default **Start MiniOS** entry selected and start the system.
+4. Check that graphics, keyboard, networking, and the storage devices you need work correctly.
 
-After booting from USB, explore the MiniOS desktop environment:
+**Start MiniOS** is the normal default boot mode. It uses automatic persistence selection: MiniOS tries to resume a compatible default session and, when no usable session exists, can create a compatible one if suitable writable storage is available. If persistence cannot be activated, MiniOS continues with a temporary writable layer and reports that changes will not be saved.
 
-**Key features to discover**:
-- Applications menu (bottom-left panel)
-- System settings and preferences
-- File manager (Thunar)
-- Pre-installed applications (browser, office suite, utilities)
-- Desktop customization options
+This means that a normal first boot does not require you to create a session in advance. Choose **Start without saving** only when you deliberately want a clean temporary boot that will not open or create a persistent session.
 
-The default desktop environment is XFCE, providing a balance of features and performance.
+See [Boot modes](Boot-Modes) for the other startup choices. If the device does not boot or important hardware does not work, see [Hardware compatibility](Hardware-Compatibility) and [Troubleshooting](Troubleshooting).
 
-## Step 4: System Configuration 🌐
+## 5. Choose another session behavior when needed
 
-**Configure your system language, keyboard, timezone, and other preferences:**
+For normal portable use, keep using the default **Start MiniOS** entry. Choose a different mode only when you need a different result:
 
-### 🔧 **Using MiniOS Configurator** (Recommended)
+| Boot choice | Use it when | Result |
+|---|---|---|
+| **Start MiniOS** (default) | Normal portable use | Automatically resumes a compatible default session or creates one when supported |
+| **Start a new session** | You want a separate additional workspace | Creates an additional numbered persistent session and keeps existing sessions unchanged |
+| **Choose a saved session** | You want to select one of several existing workspaces | Lets you choose an existing session interactively |
+| **Start without saving** | You want a clean temporary boot without persistence | Uses a temporary writable layer in RAM |
+| **Run from RAM** | You want to copy MiniOS into RAM for this boot | Runs from a RAM copy; treat changes as temporary |
 
-**Access:** Applications Menu → System → Configure MiniOS
+Automatic persistence still requires suitable writable storage. A raw ISO write does not by itself prepare persistent storage. File-based installations, Ventoy layouts, and Live installations made by [MiniOS Installer](MiniOS-Installer) can provide writable layouts for persistent MiniOS use. Existing sessions can be inspected and managed with [Session management](Sessions-and-Persistence).
 
-**Key settings you can configure:**
-- **🌍 Language & Locale**: Set system language (e.g., `en_US.UTF-8`, `ru_RU.UTF-8`, `pt_BR.UTF-8`)
-- **⏰ Timezone**: Configure your time zone (e.g., `Europe/Berlin`, `America/New_York`, `Asia/Tokyo`)
-- **⌨️ Keyboard**: Set layouts and switching options (e.g., `us,ru` with `Alt+Shift` toggle)
-- **👤 User Settings**: Change username, full name, and user groups
-- **🔐 Passwords**: Set secure passwords for user and root accounts
-- **🖥️ System**: Configure hostname, enable/disable services
-- **🔧 Advanced**: Boot options and system behavior
+Before relying on persistence, reboot once and confirm that MiniOS reports the expected session as active and that a test change survives the reboot.
 
-**How to use:**
-1. Open MiniOS Configurator from the system menu
-2. Navigate through tabs to configure different aspects
-3. Make your changes and save
-4. **Reboot to apply changes** - settings take effect after restart and persist across reboots
+## 6. Preconfigure MiniOS
 
-**Technical note:** MiniOS Configurator modifies `/etc/live/config.conf`, which is MiniOS's main configuration file that controls system behavior at boot time. For detailed information on configuration parameters and their behavior, see the [Configuration File](Configuration-File) guide.
+Most MiniOS-specific configuration tools prepare settings for a later boot or a new session rather than changing the running desktop immediately.
 
-### 💻 **Alternative: Command Line Configuration**
+Use **MiniOS Configurator** for this preconfiguration: locale, timezone, keyboard, hostname, services, account defaults, security policy, and other MiniOS startup settings. Open it from the application menu or run:
 
-**Immediate changes (applied right away):**
 ```bash
-# Set system locale for current session
-sudo localectl set-locale LANG=en_US.UTF-8
-
-# Set keyboard layout with switching
-sudo localectl set-x11-keymap us,ru pc105 ,dvorak grp:alt_shift_toggle
-
-# Set timezone
-sudo timedatectl set-timezone Europe/Berlin
-
-# Change user password
-passwd live
+minios-configurator
 ```
 
-**For persistent changes across reboots:** Use MiniOS Configurator or edit `/etc/live/config.conf` directly.
+Use the standard desktop and Linux tools for ordinary runtime settings such as network connections, audio, display configuration, and application preferences.
+Some MiniOS Configurator settings apply on the next boot, while account and security settings may be used only when a new session is created. See [MiniOS Configurator](Preconfiguring-MiniOS) for the exact behavior.
 
-### 📋 **Additional Configuration Options**
+## Next steps
 
-- **Direct file editing**: Edit `/etc/live/config.conf` manually for advanced users
-- **Boot-time setup**: Use [Boot Parameters](Boot-Parameters) to configure system before it starts
-- **Configuration file guide**: See [Configuration File](Configuration-File) for detailed config.conf reference
-- **Pre-installation**: Configure before installing with [MiniOS Installer](MiniOS-Installer)
+Once MiniOS is booting and retaining the state you need:
 
-**Important:** Changes to `/etc/live/config.conf` (via MiniOS Configurator or manual editing) require a reboot to take effect. Command-line tools like `localectl` and `timedatectl` apply changes immediately but may not persist across reboots without proper configuration.
-
-## Step 5: Software Installation 🔄
-
-MiniOS provides multiple ways to install software:
-
-### 📦 **APT Package Manager**
-Basic Debian package management - use `man apt` for detailed command reference.
-
-### 🔄 **Module System**
-Advanced SquashFS modules for persistent software - see [Creating Modules](Creating-Modules) guide.
-
-**Key difference:** APT installations require persistence to survive reboots, while modules are automatically persistent.
-
-## Step 6: Data Persistence 💾
-
-**Good news:** MiniOS automatically sets up data persistence during installation! Your files, settings, and software installations are automatically saved.
-
-### How It Works
-- **Automatic Setup**: All installation methods create persistence automatically
-- **Smart Detection**: System chooses optimal persistence mode for your drive filesystem
-- **Portable**: Your data travels with you on the USB drive
-
-### Advanced Configuration
-For custom persistence setup, see detailed [Configuration File](Configuration-File) guide and [Boot Parameters](Boot-Parameters) reference.
-
-## Step 7: Security Setup 🔐
-
-### 👤 **Default Accounts**
-- **User**: `live` / `evil`
-- **Root**: `root` / `toor`
-
-### 🔒 **Important Security Steps**
-1. **Change passwords immediately** - Default credentials are publicly known
-2. **Use strong, unique passwords** for all accounts
-
-### Password Configuration Methods
-- **🔧 Recommended**: Use **MiniOS Configurator** (Applications Menu → System → Configure MiniOS → User tab)
-- **💻 Command Line**: `passwd live` and `sudo passwd root`
-- **📋 Advanced**: See [Security Hardening](Security-Hardening) guide for detailed security setup
-
-⚠️ **Never use default credentials on networked systems!**
-
-## Step 8: Customization & Advanced Topics 🛠️
-
-### 🎨 **Basic Customization**
-- Desktop themes and wallpapers via Settings
-- Panel layout and application preferences
-- Keyboard shortcuts and system settings
-
-### 🚀 **Advanced Configuration**
-- **Boot Parameters**: [Complete reference](Boot-Parameters) for system tuning
-- **Performance**: [Optimization guide](Performance-Optimization) for better speed
-- **Hardware**: [Compatibility guide](Hardware-Compatibility) for device support
-
-### 🔧 **Power User Features**
-- **Custom Builds**: [Building MiniOS](Building-MiniOS) from source
-- **Module Creation**: [Advanced modules](Creating-Modules) development
-- **ISO Rebuilding**: [Repack live system](Rebuilding-ISO) into bootable ISO
-- **Kernel Updates**: [Kernel management](Kernel-Management) guide
-
-## Getting Help & Community Resources 💬
-
-### 📚 **Documentation**
-- **Official Website**: [minios.dev](https://minios.dev) - Latest news and downloads
-- **All Guides**: Available in this documentation collection
-
-### 🐛 **Support & Issues**
-- **Bug Reports**: [GitHub Issues](https://github.com/minios-linux/minios-live/issues)
-- **Source Code**: [GitHub Repository](https://github.com/minios-linux/minios-live)
-
-### 📖 **Learning More**
-- **Debian Documentation**: [www.debian.org/doc](https://www.debian.org/doc/) - Since MiniOS is Debian-based
-- **Linux Basics**: General Linux tutorials apply to MiniOS
-
-## Welcome to MiniOS! 🎉
-
-You now have everything needed to get started with MiniOS. The system combines Linux power with portable convenience - perfect for system recovery, portable computing, or daily use.
-
-**Next steps:** Choose your edition, create your USB drive, and start exploring! 🚀
+- [MiniOS applications and tools](MiniOS-Applications) — see the MiniOS-specific utilities available in the system.
+- [Network configuration](Networking) — use NetworkManager normally or prepare MiniOS wired preconfiguration.
+- [MiniOS Store](Installing-Software) — install applications from the MiniOS catalog.
+- [Module Manager](Managing-Modules) — inspect and manage MiniOS modules.
+- [Backup and recovery](Backing-Up-MiniOS) — protect a system you plan to keep using.

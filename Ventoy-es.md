@@ -1,14 +1,14 @@
-<a id="using-ventoy"></a>
-# Usando Ventoy
+<a id="ventoy"></a>
+# Ventoy
 
-Ventoy es una herramienta popular para crear unidades USB booteables que te permite almacenar múltiples archivos ISO en un solo dispositivo y arrancar desde cualquiera de ellos.
+Ventoy es una herramienta popular para crear unidades USB de arranque que te permite almacenar varios archivos ISO en un solo dispositivo y arrancar desde cualquiera de ellos.
 
 <a id="important"></a>
 ## Importante
 
-⚠️ **Advertencia:** ¡La selección incorrecta del dispositivo resultará en pérdida de datos! Verifica siempre dos veces la unidad seleccionada y haz una copia de seguridad de tus datos importantes.
+**Advertencia:** ¡Seleccionar el dispositivo incorrecto resultará en la pérdida de datos! Verifica siempre dos veces la unidad seleccionada y haz una copia de seguridad de la información importante.
 
-⚠️ **Requisito de modo de arranque:** Para que MiniOS funcione correctamente con Ventoy, DEBES seleccionar el **modo GRUB2** al arrancar, o renombrar tu archivo ISO con el sufijo `VTGRUB2` (por ejemplo, `minios-standard-amd64_VTGRUB2.iso`) para forzar el modo GRUB2 automáticamente.
+**Requisito de modo de arranque:** Para que MiniOS funcione correctamente con Ventoy, DEBES seleccionar el **modo GRUB2** al arrancar, o renombrar tu archivo ISO con el sufijo `VTGRUB2` (por ejemplo, `minios-standard-amd64_VTGRUB2.iso`) para forzar automáticamente el modo GRUB2.
 
 <a id="drive-requirements"></a>
 ## Requisitos de la unidad
@@ -16,10 +16,10 @@ Ventoy es una herramienta popular para crear unidades USB booteables que te perm
 <a id="drive-size"></a>
 ### Tamaño de la unidad
 
-Consulta la [Guía de compatibilidad de hardware](Hardware-Compatibility-es#system-requirements) para ver los requisitos de sistema y tamaños de unidad en detalle.
+Consulta la [Guía de compatibilidad de hardware](Hardware-Compatibility-es) para ver los requisitos de sistema y tamaños de unidad detallados.
 
 <a id="installing-ventoy"></a>
-## Instalando Ventoy
+## Instalación de Ventoy
 
 <a id="method-1-standard-installation"></a>
 ### Método 1: Instalación estándar
@@ -29,54 +29,32 @@ Consulta la [Guía de compatibilidad de hardware](Hardware-Compatibility-es#syst
 3. **Instala Ventoy** en la unidad (todos los datos serán eliminados)
 4. **Copia el archivo ISO de MiniOS** en la carpeta raíz de la unidad USB
 
-Después de la instalación, la unidad estará lista para usarse. MiniOS creará automáticamente el almacenamiento para guardar los cambios.
+Esto crea un medio multiboot con archivos ISO: Ventoy mantiene el ISO como un archivo en su partición de datos y lo presenta al arrancar. No es una escritura de imagen cruda de MiniOS ni un despliegue del instalador de MiniOS.
 
 <a id="method-2-installation-with-separate-data-partition-recommended"></a>
 ### Método 2: Instalación con partición de datos separada (Recomendado)
 
 1. **Descarga Ventoy** desde el [sitio web oficial](https://www.ventoy.net/)
-2. **Ejecuta el instalador de Ventoy** y selecciona tu unidad USB  
+2. **Ejecuta el instalador de Ventoy** y selecciona tu unidad USB
 3. **Activa la opción "Reservar espacio"** durante la instalación para crear una partición adicional
 4. **Instala Ventoy** en la unidad
 5. **Copia el archivo ISO de MiniOS** en la carpeta raíz de la unidad USB
 6. **Crea una partición ext4** en el espacio reservado con la etiqueta `persistence`
 
-Este método ofrece operaciones de datos más rápidas y mayor control sobre el almacenamiento.
+Esto proporciona una posible ubicación para persistencia, pero crear la partición no habilita la persistencia ni crea una sesión automáticamente.
 
 <a id="integration-with-minios"></a>
 ## Integración con MiniOS
 
-MiniOS incluye soporte integrado para Ventoy y detecta automáticamente cuando se ejecuta en un entorno Ventoy. El sistema configura automáticamente la persistencia de cambios sin necesidad de configuración adicional por parte del usuario.
+MiniOS incluye soporte para detectar un archivo ISO presentado por Ventoy. El descubrimiento de la fuente y la selección de persistencia son procesos separados; Ventoy por sí solo no habilita la persistencia de MiniOS.
 
-<a id="automatic-change-persistence"></a>
-### Persistencia automática de cambios
+<a id="persistence"></a>
+### Persistencia
 
-MiniOS detecta automáticamente cuando se ejecuta en un entorno Ventoy y configura la persistencia de cambios:
-
-- **Con partición `persistence` separada**: La utiliza para almacenamiento directo de datos (modo nativo, máxima velocidad)
-- **Con instalación estándar**: Crea un archivo dinámico en la partición principal de Ventoy (modo dynfilefs)
-
-<a id="parameter-configuration-for-advanced-users"></a>
-### Configuración de parámetros (para usuarios avanzados)
-
-Cuando se requiere una configuración precisa, se pueden usar parámetros de arranque:
-
-**Para partición `persistence` separada (todos los modos disponibles):**
-- `perchmode=native` - Guardado directo en la partición (más rápido)
-- `perchmode=dynfilefs` - Archivo dinámicamente expandible
-- `perchmode=raw` - Archivo de tamaño fijo
-
-**Para instalación estándar de Ventoy (dos modos disponibles):**
-- `perchmode=dynfilefs` - Archivo dinámicamente expandible (predeterminado, ahorra espacio)
-- `perchmode=raw` - Archivo de tamaño fijo
-
-**Parámetros comunes para archivos:**
-- `perchsize=8000` - Tamaño del espacio de almacenamiento de datos en MB
-
-Más detalles en [parámetros de arranque](Boot-Parameters-es).
+La persistencia solo se habilita cuando una entrada de arranque o una línea de comandos del kernel la solicita. Su activación depende de que exista una ubicación compatible y escribible, así como una sesión utilizable; una instalación estándar de Ventoy no garantiza que se creen automáticamente. Consulta [Modos de arranque](Boot-Modes-es) y [Persistencia en initrd](Persistence-Internals-es) antes de confiar en los cambios guardados.
 
 <a id="using-minios-with-ventoy"></a>
-## Usando MiniOS con Ventoy
+## Uso de MiniOS con Ventoy
 
 <a id="booting"></a>
 ### Arranque
@@ -85,8 +63,8 @@ Después de instalar Ventoy y copiar el archivo ISO de MiniOS en la unidad:
 
 1. **Arranca desde la unidad USB** - selecciónala en la BIOS/UEFI
 2. **Selecciona MiniOS** de la lista de archivos ISO disponibles en el menú de Ventoy
-3. **⚠️ IMPORTANTE: Selecciona el modo GRUB2** cuando Ventoy lo solicite
-4. **Espera la carga** - el sistema se configurará automáticamente para funcionar
+3. **IMPORTANTE: Selecciona el modo GRUB2** cuando Ventoy lo solicite
+4. **Espera a que MiniOS cargue**
 
 <a id="ventoy-boot-mode-requirements"></a>
 ### **Requisitos del modo de arranque de Ventoy**

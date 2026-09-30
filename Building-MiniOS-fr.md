@@ -129,23 +129,18 @@ Le pipeline s’exécute dans cet ordre :
 Les noms avec tirets ci-dessus et les formes avec underscores sont tous acceptés.
 
 ```bash
-<a id="complete-pipeline"></a>
 # Complete pipeline
 sudo ./minios-live -
 
-<a id="one-stage-only"></a>
 # One stage only
 sudo ./minios-live build-iso
 
-<a id="inclusive-range"></a>
 # Inclusive range
 sudo ./minios-live build-chroot - build-live
 
-<a id="first-stage-through-build-live"></a>
 # First stage through build-live
 sudo ./minios-live - build-live
 
-<a id="build-modules-through-remove-sources"></a>
 # build-modules through remove-sources
 sudo ./minios-live build-modules -
 ```

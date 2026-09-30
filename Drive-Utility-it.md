@@ -1,35 +1,35 @@
-<a id="using-drive-utility"></a>
-# Utilizzo di Drive Utility
+<a id="drive-utility"></a>
+# Utilità disco
 
-Drive Utility è uno strumento grafico per scrivere immagini ISO di MiniOS su unità USB.
+Utilità disco è uno strumento grafico per scrivere immagini ISO MiniOS su unità USB.
 
-**Installazione:** Incluso di default in MiniOS, per altre distribuzioni vedi https://github.com/minios-linux/driveutility
+**Installazione:** Disponibile di default in MiniOS, per altre distribuzioni vedi https://github.com/minios-linux/driveutility
 
 <a id="important"></a>
 ## Importante
 
-⚠️ **Attenzione:** La selezione errata del dispositivo comporta la perdita dei dati! Controlla sempre attentamente l’unità selezionata ed esegui il backup dei dati importanti.
+**Attenzione:** La selezione errata del dispositivo comporterà la perdita dei dati! Controlla sempre con attenzione l’unità selezionata ed esegui il backup dei dati importanti.
 
 <a id="drive-requirements"></a>
 ## Requisiti dell’unità
 
 <a id="drive-size-for-minios-writing"></a>
-### Dimensione dell’unità (per scrittura di MiniOS)
+### Dimensione dell’unità (per scrittura MiniOS)
 
-Consulta la [Guida alla compatibilità hardware](Hardware-Compatibility-it#system-requirements) per i requisiti di sistema dettagliati e le dimensioni delle unità.
+Consulta la [Guida alla compatibilità hardware](Hardware-Compatibility-it) per i requisiti di sistema dettagliati e le dimensioni delle unità.
 
 <a id="supported-filesystems"></a>
 ### File system supportati
 
 - **FAT32**: massima compatibilità
-- **NTFS**: compatibilità con Windows  
+- **NTFS**: compatibilità con Windows
 - **EXT4**: consigliato per Linux
 
 <a id="launching-drive-utility"></a>
-## Avvio di Drive Utility
+## Avvio di Utilità disco
 
-**Dal menu applicazioni:**
-1. Apri il menu → Sistema → "Drive Utility"
+**Dal menu delle applicazioni:**
+1. Apri il menu → Sistema → "Utilità disco"
 
 **Dal terminale:**
 ```bash
@@ -44,26 +44,16 @@ driveutility
    - Clicca sul pulsante "Sfoglia" accanto al campo "Sorgente"
    - Trova e seleziona il file MiniOS.iso scaricato
 3. **Seleziona l’unità di destinazione:**
-   - Scegli la tua unità USB dall’elenco dispositivi
+   - Scegli la tua unità USB dall’elenco dei dispositivi
    - Verifica la selezione tramite dimensione e modello
 4. **Avvia la scrittura:**
    - Clicca sul pulsante "Scrivi"
-   - Conferma l’operazione – tutti i dati sull’unità verranno eliminati
-5. **Attendi il completamento** – il processo richiederà alcuni minuti
+   - Conferma l’operazione: tutti i dati sull’unità verranno eliminati
+5. **Attendi il completamento** - il processo richiederà alcuni minuti
 
-<a id="automatic-change-persistence"></a>
-## Persistenza automatica delle modifiche
+<a id="result-and-persistence"></a>
+## Risultato e persistenza
 
-Quando si scrive MiniOS tramite Drive Utility, viene creata una copia esatta dell’immagine ISO. MiniOS rileverà automaticamente il metodo di scrittura e configurerà la persistenza delle modifiche al primo avvio.
+La modalità scrittura esegue una scrittura raw dell’immagine: copia la struttura dell’ISO sull’intero dispositivo di destinazione. Non crea una partizione ext4 nello spazio inutilizzato, non avvia una sessione di persistenza e non esegue il deployment tramite Installatore MiniOS. Le opzioni del filesystem sopra riportate si applicano alle operazioni di Utilità disco che formattano un filesystem, non alla struttura delle partizioni copiata tramite scrittura ISO.
 
-<a id="parameter-configuration-for-advanced-users"></a>
-### Configurazione dei parametri (per utenti avanzati)
-
-Per una configurazione precisa della persistenza, è possibile utilizzare i parametri di avvio:
-
-- `perchmode=native` - Salvataggio diretto sulla partizione (se spazio disponibile)
-- `perchmode=dynfilefs` - File espandibile dinamicamente
-- `perchmode=raw` - File a dimensione fissa
-- `perchsize=8000` - Dimensione dello spazio dati in MB
-
-Dettagli nei [parametri di avvio](Boot-Parameters-it).
+La persistenza viene attivata solo quando una voce di avvio o una riga di comando del kernel la richiede, e richiede comunque uno spazio di archiviazione scrivibile adatto. Consulta [Modalità di avvio](Boot-Modes-it) e [Persistenza Initrd](Persistence-Internals-it) prima di fare affidamento sulle modifiche salvate.

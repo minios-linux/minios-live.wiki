@@ -1,73 +1,122 @@
-<a id="minios-system-architecture"></a>
-# Arquitetura do Sistema MiniOS
+<a id="system-architecture"></a>
+# Arquitetura do sistema
 
-Este documento fornece uma visão técnica da arquitetura do MiniOS. Ele explica como os componentes do sistema interagem para criar uma distribuição Linux Live portátil.
+MiniOS inicializa um sistema operacional somente leitura montado a partir de módulos SquashFS e adiciona uma camada gravável para a sessão atual. O initramfs é responsável por localizar a mídia, selecionar módulos e persistência, construir o sistema de arquivos raiz, aplicar a configuração inicial e transferir o controle para o sistema init instalado.
 
-<a id="overview"></a>
-## Visão Geral
+<a id="boot-discovery"></a>
+## Descoberta de boot
 
-O MiniOS é baseado em uma arquitetura modular que utiliza um sistema de arquivos em camadas e módulos SquashFS. Essa estrutura garante flexibilidade, portabilidade e a capacidade de preservar dados ao trabalhar a partir de mídias removíveis.
+O bootloader BIOS ou UEFI carrega um kernel Linux e o initramfs MiniOS a partir de `minios/boot/`. O initramfs então descobre a árvore de dados MiniOS que contém os módulos live. Uma fonte pode ser local, selecionada interativamente ou fornecida por um caminho de rede suportado; um ISO local é montado em loop antes que sua árvore de dados seja usada. A precedência exata e os formatos aceitos de `from=` estão documentados em [Descoberta do sistema Initrd](System-Discovery-pt-BR).
 
-<a id="key-components"></a>
-## Componentes Principais
+A mesma etapa de descoberta suporta fontes HTTP ISO e PXE. A rede opcional de early-boot serve apenas para **carregar MiniOS pela rede** (PXE / HTTP ISO). Não é uma configuração de rede de sessão durável. Veja [Boot pela rede](Network-Boot-pt-BR).
 
-<a id="1-boot-system"></a>
-### 1. Sistema de Boot
+Após a descoberta, MiniOS pode opcionalmente preparar uma cópia RAM. Se a fonte original continua necessária depende do modo de cópia, persistência e do sucesso no desanexamento. Veja [Modos de boot](Boot-Modes-pt-BR) para o modelo operacional.
 
-- **Bootloaders:** ISOLINUX/SYSLINUX para BIOS Legacy e GRUB para UEFI.
-- **Processo de Boot:** O bootloader inicia o kernel e o `initramfs`, que inicializa o hardware e monta os sistemas de arquivos, após o que o ambiente gráfico é iniciado.
+<a id="module-composition"></a>
+## Composição de módulos
 
-<a id="2-file-system-architecture"></a>
-### 2. Arquitetura do Sistema de Arquivos
+Cada arquivo `.sb` é um sistema de arquivos SquashFS somente leitura. Módulos embutidos são armazenados diretamente em `minios/`; locais adicionais de módulos podem contribuir para a composição ordenada. O initramfs seleciona, ordena e monta as camadas resultantes somente leitura. Níveis candidatos, substituição de basename, filtros, extensões de bundle personalizadas e coordenação com o kernel em execução são especificados em [Carregamento de módulos Initrd](Module-Loading-pt-BR).
 
-O sistema utiliza uma estrutura em múltiplas camadas, onde cada camada desempenha sua função.
+Uma imagem típica do Xfce contém os seguintes papéis ordenados, embora nomes e quantidades exatos dependam da build e dos módulos pulados para aquele alvo:
 
-```mermaid
-graph TD
-    subgraph "File System Layers"
-        A("User Space")
-        B("OverlayFS (Read/Write)")
-        C("Additional .sb Modules")
-        D("Base .sb Modules")
-        E("Kernel + InitramFS")
-    end
-    A --> B --> C --> D --> E
-```
-
-**Descrição das Camadas:**
-1.  **Camada de Boot:** Contém o kernel Linux e o `initramfs`.
-2.  **Camada Base:** O núcleo do MiniOS em forma de módulos SquashFS compactados.
-3.  **Camadas de Módulos:** Softwares adicionais em arquivos SquashFS separados.
-4.  **Camada de Overlay:** Permite salvar alterações do usuário.
-
-<a id="3-modular-system"></a>
-### 3. Sistema Modular
-
-**Módulos SquashFS (.sb):**
-- **01-kernel.sb:** Kernel Linux e drivers.
-- **02-firmware.sb:** Firmware para hardware.
-- **03-gui-base.sb:** Componentes básicos da interface gráfica.
-- **04-desktop.sb:** Ambiente de desktop.
-- **05-apps.sb:** Pacote de aplicativos.
-
-**Carregamento dos Módulos:**
-- Os módulos são carregados de acordo com sua numeração.
-- Cada módulo é montado como uma camada "somente leitura".
-- Módulos com numeração maior podem sobrescrever arquivos de módulos com numeração menor.
-
-<a id="runtime-architecture"></a>
-## Arquitetura em Tempo de Execução
-
-<a id="live-system-components"></a>
-### Componentes do Sistema Live
-
-- **`live-config`:** Responsável pela configuração inicial do hardware e criação do usuário `live`.
-- **Sistema de Persistência:** Permite salvar dados entre as sessões.
-
-**Estrutura de Armazenamento no Pen Drive USB:**
 ```text
-/minios/
-├── boot/      # Kernel and boot files
-├── modules/   # SquashFS modules
-└── changes/   # Storage for persistent data
+00-core-<arch>.sb
+01-kernel-<version>-<arch>.sb
+02-firmware-<arch>.sb
+03-gui-base-<arch>.sb
+04-xfce-desktop-<arch>.sb
+05-apps-<arch>.sb or the next applicable module
 ```
+
+Módulos posteriores têm maior precedência e podem substituir caminhos fornecidos por módulos anteriores. Um módulo pode depender de arquivos em qualquer módulo de número inferior, então um conjunto de arquivos de módulos é uma composição ordenada, não apenas uma coleção de pacotes independentes.
+
+<a id="aufs-and-overlayfs"></a>
+## AUFS e OverlayFS
+
+MiniOS utiliza um sistema de arquivos union para apresentar os módulos e a camada gravável como um único sistema de arquivos raiz. Ele seleciona AUFS quando o kernel em execução oferece suporte e recorre a OverlayFS caso contrário. `union=aufs` solicita AUFS, mas ainda recorre a OverlayFS quando AUFS não está disponível; `union=overlayfs` seleciona OverlayFS. Sob o UEFI Secure Boot, o initrd não carrega o `aufs-ng` módulo não assinado e utiliza OverlayFS, a menos que já exista outra implementação de AUFS utilizável.
+
+As duas implementações apresentam uma diferença operacional importante:
+
+- AUFS inicia com o branch gravável e adiciona os módulos montados como branches somente leitura. MiniOS pode ativar ou desativar um módulo no root em execução quando o ponto de montagem AUFS suporta essa operação.
+- OverlayFS recebe sua lista completa e ordenada `lowerdir` ao montar o root, além de um `upperdir` e `workdir`. O conjunto de módulos inferiores não pode ser alterado diretamente por **Gerenciador de módulos MiniOS**.
+
+**Gerenciador de módulos MiniOS** portanto, separa **Em execução agora**, o conjunto de módulos montados, de **Próxima inicialização**, os módulos selecionados pelas mídias e regras de boot atuais. Adicionar ou remover um módulo durável normalmente altera apenas a próxima inicialização. Criar ou abrir um módulo não o ativa. A ativação e desativação em tempo de execução estão disponíveis apenas com AUFS.
+
+Após a montagem do root e a conclusão da configuração inicial, o initrd do LiveKit utiliza `pivot_root`, mantém o initrd antigo para tarefas de desligamento e executa o init do novo root. O caminho do dracut prepara o mesmo root montado, mas deixa a etapa final `switch_root` para o dracut. Veja [Carregamento de módulos no initrd](Module-Loading-pt-BR) para detalhes sobre o limite de transição.
+
+<a id="writable-layer-and-sessions"></a>
+## Camada gravável e sessões
+
+Sem persistência, a camada gravável é mantida na memória e desaparece ao desligar. Com persistência, é possível ativar uma sessão numerada usando um backend de armazenamento compatível. A seleção, compatibilidade, falha de ativação, autoridade do boot atual e durabilidade são definidos em [Persistência do initrd](Persistence-Internals-pt-BR).
+
+| Modo | Armazenamento gravável | Observações |
+|------|------------------|-------|
+| `native` | Arquivos armazenados diretamente no diretório da sessão | Requer um sistema de arquivos POSIX gravável que preserve os metadados do Linux. |
+| `dynfilefs` | Sistema de arquivos ext4 expansível dividido em arquivos de apoio | Compatível com sistemas de arquivos POSIX e mídias FAT32, NTFS ou exFAT. |
+| `dynblk` | Sistema de arquivos ext4 fino em um dispositivo de bloco do kernel com suporte por `volumeNNN.db` arquivos | Requer suporte DynBlk no userspace, kernel e initrd. |
+| `raw` | Arquivo de tamanho fixo `changes.img` contendo ext4 | Compatível com sistemas de arquivos POSIX e mídias FAT32, NTFS ou exFAT. |
+| `squashfs` | Snapshot `changes.sb` compactado | Descompactado em RAM para uso; ao salvar, o snapshot é reconstruído e substituído de forma atômica. O sistema de arquivos de persistência deve preservar os metadados do Linux durante o salvamento. |
+
+Raw, DynFileFS e DynBlk podem opcionalmente utilizar uma camada LUKS2. Os metadados registram separadamente o backend de armazenamento e a criptografia. Ao desligar, libera-se o ext4, o mapper, qualquer loop proprietário e o backend na ordem de dependência.
+
+A sessão ativa selecionada para um futuro resume e a camada gravável realmente autorizada para o boot atual são estados relacionados, mas distintos. Alterar a seleção futura não substitui a camada gravável em execução.
+
+Consulte [Gerenciamento de sessões](Sessions-and-Persistence-pt-BR) para comandos de criação, seleção, dimensionamento, criptografia, conversão, exportação e recuperação.
+
+<a id="configuration-precedence"></a>
+## Precedência de configuração
+
+A configuração da mídia é `minios/config.conf`, com fragmentos opcionais em `minios/config.conf.d/`. As cópias em tempo de execução são `/etc/live/config.conf` e `/etc/live/config.conf.d/` no root composto.
+
+No boot, MiniOS compara os horários de modificação e copia um arquivo de mídia mais recente para o root em tempo de execução. Se a mídia for gravável e a cópia runtime for mais recente, ela é copiada de volta para a mídia. Arquivos de fragmentos são sincronizados pelo nome em ambas as direções. Se o relógio retrocedeu desde a sincronização anterior, MiniOS evita a substituição do timestamp e apenas preenche destinos ausentes.
+
+Opções da linha de comando do kernel sobrescrevem valores correspondentes lidos da configuração runtime para aquele boot. Isso significa que a ordem efetiva para uma configuração explicitamente suportada é o parâmetro de boot, depois a configuração runtime/mídia sincronizada e, por fim, o padrão embutido. Edições persistentes em runtime podem se tornar a configuração da mídia quando a fonte é gravável; mídias ISO somente leitura não podem receber essa atualização.
+
+Veja [Arquivo de configuração](config.conf-pt-BR) e [live-config](live-config-pt-BR) para as configurações suportadas.
+
+<a id="shutdown-and-save-lifecycle"></a>
+## Ciclo de desligamento e salvamento
+
+O desligamento normal primeiro dá ao sistema em execução a chance de gravar serviços e dados de sessão. Uma sessão SquashFS com salvamento no desligamento ativado é reconstruída e validada antes do desmontar do sistema de arquivos. O backend de salvamento grava um marcador de conclusão para a sessão em execução exata; o initramfs de desligamento verifica esse marcador e deixa a sessão suja se o salvamento obrigatório falhar.
+
+O initramfs de desligamento então desanexa dispositivos de loop não utilizados, desmonta o root antigo e a camada gravável, registra uma sessão bem-sucedida como limpa, desmonta a mídia e fecha um mapeamento LUKS de propriedade MiniOS. Mídias ópticas podem então ser ejetadas antes do desligamento ou reinicialização. Salvamentos manuais e periódicos SquashFS usam o mesmo backend de snapshot, mas apenas a política de desligamento configurada bloqueia a finalização limpa se faltar o salvamento no desligamento.
+
+<a id="media-tree"></a>
+## Árvore de mídia
+
+Uma imagem atual está organizada da seguinte forma. Diretórios opcionais aparecem apenas quando o recurso relacionado cria conteúdo.
+
+```text
+/
+|-- .disk/                         ISO metadata
+|-- EFI/                           UEFI boot files
+`-- minios/
+    |-- 00-core-<arch>.sb          base userspace
+    |-- 01-kernel-<version>-<arch>.sb
+    |-- 02-firmware-<arch>.sb
+    |-- NN-<name>-<arch>.sb        ordered system modules
+    |-- boot/                      kernels, initramfs, GRUB, and Syslinux data
+    |-- changes/                   session metadata and numbered sessions
+    |-- modules/                   additional next-boot modules
+    |-- config.conf                main media configuration
+    |-- config.conf.d/             optional configuration fragments
+    |-- kernels/                   optional inactive kernel repository
+    |-- userdata/                  optional linked or bound user directories
+    `-- log/                       optional exported boot logs
+```
+
+Os caminhos inicializados em `/run/initramfs/memory/` são pontos de montagem de implementação, não uma segunda cópia persistente desta árvore.
+
+<a id="related-documentation"></a>
+## Documentação relacionada
+
+- [Modos de boot](Boot-Modes-pt-BR)
+- [Descoberta do sistema Initrd](System-Discovery-pt-BR)
+- [Carregamento de módulos Initrd](Module-Loading-pt-BR)
+- [Persistência do Initrd](Persistence-Internals-pt-BR)
+- [Parâmetros de boot](Boot-Parameters-pt-BR)
+- [Menus de boot](Customizing-the-Boot-Menu-pt-BR)
+- [Arquivo de configuração](config.conf-pt-BR)
+- [Gerenciamento de sessão](Sessions-and-Persistence-pt-BR)
+- [Boot pela rede](Network-Boot-pt-BR)
+- [Criação de módulos](Managing-Modules-pt-BR#creating-modules)

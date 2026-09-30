@@ -1,12 +1,12 @@
-<a id="using-balena-etcher"></a>
-# Usando Balena Etcher
+<a id="balena-etcher"></a>
+# Balena Etcher
 
 Balena Etcher es un programa multiplataforma muy práctico para grabar imágenes ISO en unidades USB. Es compatible con Windows, macOS y Linux.
 
 <a id="important"></a>
 ## Importante
 
-⚠️ **Advertencia:** ¡Seleccionar el dispositivo incorrecto provocará la pérdida de datos! Verifica siempre la unidad seleccionada y haz una copia de seguridad de la información importante.
+**Advertencia:** ¡La selección incorrecta del dispositivo resultará en la pérdida de datos! Verifica siempre dos veces la unidad seleccionada y haz una copia de seguridad de los datos importantes.
 
 <a id="drive-requirements"></a>
 ## Requisitos de la unidad
@@ -14,7 +14,7 @@ Balena Etcher es un programa multiplataforma muy práctico para grabar imágenes
 <a id="drive-size"></a>
 ### Tamaño de la unidad
 
-Consulta la [Guía de compatibilidad de hardware](Hardware-Compatibility-es#system-requirements) para ver los requisitos detallados del sistema y los tamaños de las unidades.
+Consulta la [Guía de compatibilidad de hardware](Hardware-Compatibility-es) para ver los requisitos detallados del sistema y los tamaños de las unidades.
 
 <a id="preparation"></a>
 ## Preparación
@@ -37,19 +37,9 @@ Consulta la [Guía de compatibilidad de hardware](Hardware-Compatibility-es#syst
    - Haz clic en "Flash!"
    - Espera a que el proceso finalice (5–15 minutos)
 
-<a id="automatic-change-persistence"></a>
-## Persistencia automática de cambios
+<a id="result-and-persistence"></a>
+## Resultado y persistencia
 
-En el primer arranque, MiniOS comprobará el tipo de sistema de archivos de la unidad y elegirá el modo de persistencia de cambios óptimo. Si hay espacio libre disponible, el sistema creará automáticamente una partición ext4 para obtener el máximo rendimiento.
+Etcher realiza una escritura de imagen en bruto: copia la estructura del ISO en todo el dispositivo de destino. No crea una partición ext4 en el espacio no utilizado, no crea una sesión de persistencia ni realiza un despliegue del Instalador de MiniOS.
 
-<a id="parameter-configuration-for-advanced-users"></a>
-### Configuración de parámetros (para usuarios avanzados)
-
-Cuando se requiere una configuración precisa de la persistencia, se pueden utilizar parámetros de arranque:
-
-- `perchmode=native` - Guardado directo en la partición (predeterminado, más rápido)
-- `perchmode=dynfilefs` - Archivo dinámicamente expandible
-- `perchmode=raw` - Archivo de tamaño fijo
-- `perchsize=8000` - Tamaño del espacio de almacenamiento de datos en MB para archivos de imagen
-
-Más detalles en [parámetros de arranque](Boot-Parameters-es).
+La persistencia solo se activa cuando una entrada de arranque o una línea de comandos del kernel la solicita, y aún requiere un almacenamiento adecuado con permisos de escritura. Consulta [Modos de arranque](Boot-Modes-es) y [Persistencia de Initrd](Persistence-Internals-es) antes de depender de los cambios guardados.

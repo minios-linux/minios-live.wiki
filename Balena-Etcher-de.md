@@ -1,12 +1,12 @@
-<a id="using-balena-etcher"></a>
-# Verwendung von Balena Etcher
+<a id="balena-etcher"></a>
+# Balena Etcher
 
-Balena Etcher ist ein praktisches plattformübergreifendes Programm zum Schreiben von ISO-Images auf USB-Sticks. Geeignet für Windows, macOS und Linux.
+Balena Etcher ist ein praktisches plattformübergreifendes Programm zum Schreiben von ISO-Abbildern auf USB-Sticks. Geeignet für Windows, macOS und Linux.
 
 <a id="important"></a>
 ## Wichtig
 
-⚠️ **Warnung:** Eine falsche Geräteauswahl führt zu Datenverlust! Überprüfen Sie immer das ausgewählte Laufwerk und sichern Sie wichtige Daten.
+**Achtung:** Eine falsche Geräteauswahl führt zu Datenverlust! Überprüfen Sie immer das ausgewählte Laufwerk und sichern Sie wichtige Daten.
 
 <a id="drive-requirements"></a>
 ## Laufwerksanforderungen
@@ -14,7 +14,7 @@ Balena Etcher ist ein praktisches plattformübergreifendes Programm zum Schreibe
 <a id="drive-size"></a>
 ### Laufwerksgröße
 
-Siehe [Hardware-Kompatibilitätsleitfaden](Hardware-Compatibility-de#system-requirements) für detaillierte Systemanforderungen und Laufwerksgrößen.
+Siehe [Hardware-Kompatibilitätsleitfaden](Hardware-Compatibility-de) für detaillierte Systemanforderungen und Laufwerksgrößen.
 
 <a id="preparation"></a>
 ## Vorbereitung
@@ -27,29 +27,19 @@ Siehe [Hardware-Kompatibilitätsleitfaden](Hardware-Compatibility-de#system-requ
 ## Bootfähigen USB-Stick erstellen
 
 1. Starten Sie Balena Etcher
-2. Wählen Sie das MiniOS-ISO-Image aus:
+2. Wählen Sie das MiniOS ISO-Abbild aus:
    - Klicken Sie auf "Flash from file"
    - Geben Sie den Pfad zur ISO-Datei an
-3. Wählen Sie das Ziel-USB-Laufwerk aus:
+3. Wählen Sie das Ziel-USB-Laufwerk:
    - Klicken Sie auf "Select target"
-   - Prüfen Sie das Gerätemodell und die Größe
+   - Überprüfen Sie Modell und Größe des Geräts
 4. Schreibvorgang starten:
    - Klicken Sie auf "Flash!"
    - Warten Sie, bis der Vorgang abgeschlossen ist (5–15 Minuten)
 
-<a id="automatic-change-persistence"></a>
-## Automatische Änderungspersistenz
+<a id="result-and-persistence"></a>
+## Ergebnis und Persistenz
 
-Beim ersten Start prüft MiniOS den Dateisystemtyp des Laufwerks und wählt den optimalen Persistenzmodus für Änderungen. Ist freier Speicherplatz vorhanden, erstellt das System automatisch eine ext4-Partition für maximale Performance.
+Etcher führt ein Raw-Image-Write durch: Das ISO-Layout wird auf das gesamte Zielgerät kopiert. Es wird keine ext4-Partition im ungenutzten Speicherbereich erstellt, keine Persistenz-Sitzung angelegt und auch keine MiniOS-Installationsprogramm-Installation durchgeführt.
 
-<a id="parameter-configuration-for-advanced-users"></a>
-### Parameterkonfiguration (für fortgeschrittene Nutzer)
-
-Wenn eine genaue Persistenzkonfiguration erforderlich ist, können Boot-Parameter verwendet werden:
-
-- `perchmode=native` – Direktes Speichern auf der Partition (Standard, am schnellsten)
-- `perchmode=dynfilefs` – Dynamisch erweiterbare Datei
-- `perchmode=raw` – Datei mit fester Größe
-- `perchsize=8000` – Speicherplatz für Image-Dateien in MB
-
-Details unter [Boot-Parameter](Boot-Parameters-de).
+Persistenz wird nur aktiviert, wenn ein Boot-Eintrag oder eine Kernel-Befehlszeile dies anfordert, und es wird weiterhin ein geeignetes beschreibbares Speichermedium benötigt. Siehe [Boot-Modi](Boot-Modes-de) und [Initrd-Persistenz](Persistence-Internals-de), bevor Sie sich auf gespeicherte Änderungen verlassen.

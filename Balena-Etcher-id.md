@@ -1,12 +1,12 @@
-<a id="using-balena-etcher"></a>
-# Menggunakan Balena Etcher
+<a id="balena-etcher"></a>
+# Balena Etcher
 
 Balena Etcher adalah program lintas platform yang praktis untuk menulis image ISO ke USB drive. Cocok untuk Windows, macOS, dan Linux.
 
 <a id="important"></a>
 ## Penting
 
-⚠️ **Peringatan:** Pemilihan perangkat yang salah dapat menyebabkan kehilangan data! Selalu periksa kembali drive yang dipilih dan lakukan backup data penting.
+**Peringatan:** Pemilihan perangkat yang salah akan menyebabkan kehilangan data! Selalu periksa kembali drive yang dipilih dan lakukan backup data penting.
 
 <a id="drive-requirements"></a>
 ## Persyaratan Drive
@@ -14,17 +14,17 @@ Balena Etcher adalah program lintas platform yang praktis untuk menulis image IS
 <a id="drive-size"></a>
 ### Ukuran Drive
 
-Lihat [Panduan Kompatibilitas Perangkat Keras](Hardware-Compatibility-id#system-requirements) untuk persyaratan sistem dan ukuran drive secara detail.
+Lihat [Panduan Kompatibilitas Hardware](Hardware-Compatibility-id) untuk persyaratan sistem dan ukuran drive secara detail.
 
 <a id="preparation"></a>
 ## Persiapan
 
 1. Unduh Balena Etcher dari [situs resmi](https://www.balena.io/etcher/)
-2. Instal program di OS Anda
+2. Instal program pada sistem operasi Anda
 3. Hubungkan USB drive
 
 <a id="creating-bootable-usb-drive"></a>
-## Membuat USB Drive Bootable
+## Membuat USB Bootable
 
 1. Jalankan Balena Etcher
 2. Pilih image ISO MiniOS:
@@ -37,19 +37,9 @@ Lihat [Panduan Kompatibilitas Perangkat Keras](Hardware-Compatibility-id#system-
    - Klik "Flash!"
    - Tunggu hingga proses selesai (5–15 menit)
 
-<a id="automatic-change-persistence"></a>
-## Persistensi Perubahan Otomatis
+<a id="result-and-persistence"></a>
+## Hasil dan persistensi
 
-Pada boot pertama, MiniOS akan memeriksa tipe sistem file drive dan memilih mode persistensi perubahan yang optimal. Jika ada ruang kosong, sistem akan otomatis membuat partisi ext4 untuk performa maksimal.
+Etcher melakukan penulisan image secara mentah: ia menyalin tata letak ISO ke seluruh perangkat target. Etcher tidak membuat partisi ext4 di ruang yang tidak terpakai, tidak membuat sesi persistensi, maupun melakukan deployment Penginstal MiniOS.
 
-<a id="parameter-configuration-for-advanced-users"></a>
-### Konfigurasi Parameter (untuk Pengguna Lanjutan)
-
-Jika diperlukan konfigurasi persistensi yang lebih spesifik, parameter boot dapat digunakan:
-
-- `perchmode=native` - Menyimpan langsung ke partisi (default, tercepat)
-- `perchmode=dynfilefs` - File yang dapat diperluas secara dinamis
-- `perchmode=raw` - File dengan ukuran tetap
-- `perchsize=8000` - Ukuran ruang penyimpanan data dalam MB untuk file image
-
-Detail ada di [parameter boot](Boot-Parameters-id).
+Persistensi hanya diaktifkan jika ada entri boot atau baris perintah kernel yang memintanya, dan tetap membutuhkan media penyimpanan yang dapat ditulis dengan benar. Lihat [Mode Boot](Boot-Modes-id) dan [Persistensi Initrd](Persistence-Internals-id) sebelum mengandalkan perubahan yang disimpan.

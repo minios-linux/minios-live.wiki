@@ -1,119 +1,136 @@
-<a id="using-minios-installer"></a>
-# Utilisation de l’installateur MiniOS
+<a id="minios-installer"></a>
+# Programme d’installation MiniOS
 
-L’installateur MiniOS est un outil graphique permettant d’installer MiniOS sur des disques durs ou clés USB, avec prise en charge UEFI/BIOS et compatibilité avec plusieurs systèmes de fichiers.
+Le Programme d’installation MiniOS est un assistant GTK et un outil en ligne de commande permettant de déployer un système à partir d’une session live MiniOS en cours d’exécution. L’écriture ou la copie de MiniOS sur un support amovible constitue déjà une méthode d’installation ; le Programme d’installation MiniOS est l’outil de déploiement géré à utiliser lorsque vous souhaitez un agencement cible contrôlé, une configuration de persistance ou une conversion native optionnelle.
 
-<a id="important"></a>
-## Important
+<a id="before-starting"></a>
+## Avant de commencer
 
-⚠️ **Avertissement :** Une mauvaise sélection du périphérique entraînera une perte de données ! Vérifiez toujours soigneusement le périphérique choisi et sauvegardez vos données importantes.
+Un mauvais choix de disque cible ou de partitionnement peut entraîner la perte de données. Sauvegardez vos fichiers importants, déconnectez les disques inutiles et identifiez le disque cible par son chemin de périphérique, son modèle et sa capacité. La confirmation finale est le dernier moment où l'installation peut être annulée sans risque.
 
-<a id="drive-requirements"></a>
-## Exigences pour le disque
+Le disque contenant le système live MiniOS en cours d'exécution est exclu de la sélection des cibles. Pour des conseils sur la capacité requise, consultez le [Guide de compatibilité matérielle](Hardware-Compatibility-fr).
 
-<a id="drive-size"></a>
-### Taille du disque
+<a id="installation-modes"></a>
+## Modes d’installation
 
-Consultez le [Guide de compatibilité matérielle](Hardware-Compatibility-fr#system-requirements) pour connaître en détail les exigences système et les tailles de disque.
+Le **mode Live** copie les modules MiniOS compressés sélectionnés ainsi que les éléments de démarrage. Le résultat reste MiniOS : il conserve la structure modulaire du système live, la configuration de démarrage MiniOS, les workflows de gestion MiniOS et, si besoin, la persistance de session.
 
-<a id="supported-filesystems"></a>
-### Systèmes de fichiers pris en charge
+Le **mode natif** crée un environnement de bureau Debian classique à partir de l’image MiniOS sélectionnée. Il déploie les modules choisis dans un système de fichiers racine en écriture, conserve l’environnement de bureau et les applications courantes sélectionnés, supprime l’exécution live MiniOS et les utilitaires spécifiques au mode live, installe les paquets Debian nécessaires, génère un initramfs classique et installe le chargeur d’amorçage. L’installateur détecte la prise en charge native depuis l’image démarrée. Si les métadonnées du noyau requises et le contrat d’architecture EFI sont absents, le mode de compatibilité ne permet que l’installation live.
 
-- **ext4** (recommandé pour Linux)
-- **Btrfs** (système de fichiers moderne avec snapshots)
-- **FAT32** (compatibilité maximale)
-- **NTFS** (compatibilité Windows)
+::: warning Le mode natif modifie la gestion du système
+Le système installé conserve l’expérience de bureau MiniOS familière — son apparence, l’environnement de bureau choisi et les applications courantes — mais n’utilise plus l’architecture live MiniOS. Lors de la conversion, l’installateur supprime les paquets `minios-*` et autres utilitaires spécifiques au mode live, car les sessions, modules `.sb`, gestion modulaire du noyau et configuration de démarrage live ne sont plus applicables. Après redémarrage, le système se gère comme un bureau Debian classique avec APT, les paquets noyau Debian, l’initramfs standard et le chargeur d’amorçage installé. Voir [À propos de MiniOS](About-MiniOS-fr).
+:::
 
-<a id="creating-installation"></a>
-## Création de l’installation
+Ce déploiement diffère d’une simple écriture d’ISO brute, d’une configuration multiboot ISO-file Ventoy ou d’une installation live basée sur des fichiers. Consultez [Méthodes d’installation](Installation-Methods-fr) pour plus de détails.
 
-<a id="launching-minios-installer"></a>
-### Lancement de l’installateur MiniOS
+<a id="start-the-graphical-installer"></a>
+## Démarrer l’installateur graphique
 
-**Depuis le menu des applications :**
-1. Ouvrez le menu → Système → « Installer MiniOS »
+Ouvrez le menu des applications, sélectionnez Système, puis choisissez le Programme d’installation MiniOS. Il peut également être lancé depuis un terminal :
 
-**Depuis le terminal :**
 ```bash
 sudo minios-installer
 ```
 
-<a id="installation-process"></a>
-### Processus d’installation
+L’assistant recueille les paramètres du mode d’installation, de sécurité, de localisation, de réseau filaire, de clavier, de compte, de module, de stockage et de démarrage. Vérifiez la géométrie exacte des partitions et le résumé des opérations avant de valider la confirmation finale, qui est destructive.
 
-1. **Configurer les paramètres système (Optionnel mais recommandé) :**
-   - Cliquez sur le bouton **« Configurer MiniOS avant l’installation »**
-   - Définissez vos préférences :
-     - Langue et paramètres régionaux du système
-     - Fuseau horaire et disposition du clavier  
-     - Comptes utilisateurs et mots de passe
-     - Nom d’hôte et services système
-   - Enregistrez et fermez le configurateur
-   
-2. **Sélectionner le périphérique cible :**
-   - Choisissez un disque dur ou une clé USB dans la liste
-   - Vérifiez la taille et le modèle du périphérique
-   
-3. **Sélectionner le système de fichiers :**
-   - **ext4** : recommandé dans la plupart des cas
-   - **Btrfs** : pour utilisateurs avancés
-   - **FAT32** : pour une compatibilité maximale
-   
-4. **Confirmer l’effacement du disque :**
-   - Toutes les données sur le périphérique sélectionné seront supprimées
-   - Assurez-vous d’avoir choisi le bon périphérique
-   
-5. **Démarrer l’installation :**
-   - Cliquez sur le bouton « Installer »
-   - Attendez la fin du processus
-   
-6. **Finalisation :**
-   - Redémarrez le système
-   - Retirez la LiveUSB/LiveCD
-   - **Résultat :** Le système démarre avec vos paramètres préconfigurés
+<a id="placement-and-boot-layouts"></a>
+## Emplacement et schémas d’amorçage
 
-<a id="pre-installation-configuration"></a>
-## Configuration avant installation
+L’installateur graphique propose les choix d’emplacement suivants lorsque la cible est éligible :
 
-<a id="benefits-of-using-minios-configurator-before-installation"></a>
-### Avantages de l’utilisation du configurateur MiniOS avant l’installation
+- Tout effacer crée une nouvelle table de partitions et détruit toutes les données du disque cible.
+- Espace libre utilise un espace non alloué approprié sans réduire un système de fichiers existant.
+- À côté réduit la taille d’une partition ext2, ext3, ext4 ou NTFS finale, non montée et éligible. Les schémas sales, montés, imbriqués, ambigus ou autrement non sûrs sont refusés. L’installateur peut demander confirmation avant de télécharger les outils de système de fichiers manquants.
+- Le partitionnement manuel n’est disponible que pour les conversions natives dans l’interface graphique sur des disques directs éligibles. Les modifications sont préparées jusqu’à la confirmation finale.
 
-**Flux de travail recommandé pour les nouveaux utilisateurs :**
+Les schémas d’amorçage automatiques sont BIOS/MBR, UEFI/MBR et UEFI/GPT. UEFI fonctionne avec des schémas GPT ou MBR principal. BIOS est pris en charge sur MBR principal, mais pas sur GPT. Les schémas MBR étendus ou logiques ne sont pas pris en charge.
 
-1. **Configuration unique** : Définissez toutes vos préférences système une seule fois avant l’installation
-2. **Prêt à l’emploi** : Le système installé démarre avec la bonne langue, le bon clavier et les bons paramètres utilisateur
-3. **Aucune configuration après installation** : Évitez la configuration manuelle au premier démarrage
-4. **Expérience cohérente** : Les mêmes paramètres sur toutes les installations
+Le mode manuel permet de créer, supprimer, formater et réutiliser des partitions ; de réduire un système de fichiers pris en charge par la fin ; d’attribuer des points de montage, une partition système EFI et un swap ; et d’annuler ou réinitialiser les modifications préparées. Il ne prend pas en charge LVM, RAID, racines LUKS natives, stockage mappé ou imbriqué, bcache, ZFS ou l’édition de sous-volumes Btrfs. La persistance de session LUKS n’encrypte pas un système de fichiers racine natif.
 
-**Options de configuration disponibles :**
-- **🌍 Localisation** : Langue du système, paramètres régionaux et fuseau horaire
-- **⌨️ Saisie** : Dispositions clavier et options de basculement  
-- **👤 Comptes** : Nom d’utilisateur, nom complet, mots de passe et groupes d’utilisateurs
-- **🖥️ Système** : Nom d’hôte, services activés/désactivés
-- **🔒 Sécurité** : Définition d’un mot de passe sécurisé avant connexion Internet
+<a id="filesystems"></a>
+## Systèmes de fichiers
 
-**Flux de travail simple :**
-- Configurez vos préférences une fois avant l’installation
-- Installez MiniOS avec vos paramètres personnalisés
-- Démarrez sur un système entièrement configuré
+- Les schémas live peuvent utiliser ext2, ext4, Btrfs, FAT32 ou NTFS si les outils nécessaires sont installés.
+- Le système de fichiers racine créé par conversion native peut utiliser ext2, ext4 ou Btrfs. Ext4 est le choix par défaut polyvalent.
+- Les systèmes de fichiers ext3 existants peuvent être réutilisés ou réduits si pris en charge, mais ext3 n’est pas proposé pour un nouveau formatage.
+- FAT32 est limité aux fichiers de moins de 4 Gio et n’est disponible que pour les schémas live.
+- NTFS est disponible uniquement pour les schémas live, bien qu’une partition NTFS éligible puisse être réduite pour un placement à côté.
 
-<a id="automatic-change-persistence"></a>
-## Persistance automatique des modifications
+L’espace requis inclut les données des modules sélectionnés, les éléments de démarrage, la persistance demandée et une réserve de 25 pour cent pour le système de fichiers. L’espace EFI et swap natif sont calculés séparément.
 
-Après l’installation, l’installateur MiniOS crée un système sur le périphérique sélectionné :
+<a id="configuration-and-security"></a>
+## Configuration et sécurité
 
-- **Compatibilité UEFI/BIOS** : Création automatique des partitions de démarrage nécessaires
-- **Persistance des modifications** : Prise en charge complète des modes de persistance MiniOS
-- **Systèmes de fichiers** : Prise en charge de ext4, Btrfs, FAT32, NTFS
+L’installateur peut définir la langue, le fuseau horaire, le clavier, le nom d’utilisateur, les mots de passe, les groupes d’utilisateurs, le nom d’hôte, les services, le menu de démarrage et la sélection des modules. La sélection d’un module MiniOS supérieur inclut ses couches inférieures requises.
 
-<a id="parameter-configuration-for-advanced-users"></a>
-### Configuration des paramètres (pour utilisateurs avancés)
+Les profils de sécurité sont `convenient`, `balanced` et `strict`. Le mode live utilise par défaut `convenient` ; la conversion native commence avec `balanced`. Les contrôles SSH et XRDP sont séparés du profil choisi. Vérifiez les services d’accès à distance avant la première connexion réseau. Après une conversion native, la configuration de sécurité suit le flux de travail habituel d’administration système Debian.
 
-Pour une configuration précise de la persistance, des paramètres de démarrage peuvent être utilisés :
+La configuration réseau couvre le nom d’hôte et le DHCP filaire ou une IPv4 statique. L’installateur ne crée ni ne modifie de profils Wi-Fi. La conversion native et certaines opérations à côté peuvent nécessiter un accès réseau, avec votre consentement, pour obtenir GRUB, EFI, initramfs, `os-prober` ou les paquets de redimensionnement de système de fichiers avant toute modification du disque.
 
-- `perchmode=native` - Sauvegarde directe sur la partition (si espace libre disponible)
-- `perchmode=dynfilefs` - Fichier extensible dynamiquement
-- `perchmode=raw` - Fichier de taille fixe
-- `perchsize=8000` - Taille de l’espace de stockage pour les données en Mo
+<a id="live-session-persistence"></a>
+## Persistance de session live
 
-Détails dans [paramètres de démarrage](Boot-Parameters-fr).
+La persistance s’applique uniquement aux installations live :
+
+- Le mode de persistance `native` enregistre les modifications de la session live directement sur un système de fichiers cible compatible POSIX. Malgré son nom, il s’agit d’un **backend de persistance live** et cela n’a aucun lien avec l’installation native. Il n’est pas proposé sur FAT32 ou NTFS.
+- DynFileFS utilise un conteneur extensible.
+- Raw utilise une image de taille fixe.
+- LUKS utilise une image chiffrée créée par l’initrd au premier démarrage. La phrase de passe est demandée au démarrage et n’est jamais reçue ni stockée par l’installateur.
+
+Les modes conteneur sont limités par défaut à 4000 Mio. Les conteneurs Raw et LUKS ne peuvent pas dépasser 4000 Mio sur FAT32 ; DynFileFS n’est pas soumis à cette limite de taille de fichier unique. LUKS n’est proposé que si l’initrd en cours d’exécution et chaque initrd source copié annoncent la prise en charge crypto requise.
+
+Les options de démarrage résultantes utilisent `perchmode` et `perchsize`. Consultez [Persistance de l’initrd](Persistence-Internals-fr) et [Paramètres de démarrage](Boot-Parameters-fr) pour leur signification à l’exécution et les conditions d’activation.
+
+<a id="command-line-deployment"></a>
+## Déploiement en ligne de commande
+
+`minios-deploy` est destiné à l’automatisation, aux tests et à la récupération. Le partitionnement manuel et la configuration interactive du réseau filaire restent réservés à l’interface graphique.
+
+Listez les disques reconnus comme installables :
+
+```bash
+minios-deploy list-disks
+```
+
+Remplacez `/dev/sdb` dans chaque exemple par le disque cible vérifié. Commencez par afficher un plan non destructif :
+
+```bash
+minios-deploy plan /dev/sdb --mode live --placement free_space \
+  --filesystem ext4 --persistence-mode dynfilefs --persistence-size 8000
+```
+
+Prévisualisez les commandes de déploiement correspondantes sans écrire sur le disque :
+
+```bash
+sudo minios-deploy install /dev/sdb --mode live --placement free_space \
+  --filesystem ext4 --persistence-mode dynfilefs --persistence-size 8000 \
+  --security-profile balanced --dry-run
+```
+
+N’effectuez l’installation réelle qu’après avoir vérifié le plan, l’identité de la cible et le résultat du test à blanc. `--yes` autorise les modifications destructrices :
+
+```bash
+sudo minios-deploy install /dev/sdb --mode live --placement free_space \
+  --filesystem ext4 --persistence-mode dynfilefs --persistence-size 8000 \
+  --security-profile balanced --yes
+```
+
+Si vous souhaitez délibérément une conversion native dans un espace libre existant, utilisez les mêmes options de stockage pour la planification et l’installation :
+
+```bash
+minios-deploy plan /dev/sdb --mode native --placement free_space \
+  --filesystem ext4 --boot-layout auto
+sudo minios-deploy install /dev/sdb --mode native --placement free_space \
+  --filesystem ext4 --boot-layout auto --security-profile balanced \
+  --download-packages --yes
+```
+
+La conversion native peut ne pas apparaître dans l’aide CLI sur une image qui ne prend pas en charge l’installation native. La CLI accepte également des options de configuration pour les comptes, la langue, le fuseau horaire, le clavier, le nom d’hôte, les services et un `config.conf` de base. Vérifiez les options exactes proposées par l’image en cours d’exécution :
+
+```bash
+minios-deploy install --help
+man minios-deploy
+```
+
+Évitez `--password` et `--root-password` dans les environnements partagés, car les arguments en clair de la ligne de commande peuvent être exposés dans l’historique du shell et la liste des processus. Utilisez plutôt l’installateur graphique ou un flux de configuration protégé.

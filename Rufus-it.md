@@ -1,12 +1,12 @@
-<a id="using-rufus-windows"></a>
-# Utilizzo di Rufus (Windows)
+<a id="rufus"></a>
+# Rufus
 
-Rufus è un'utility molto diffusa per Windows che consente di formattare e creare unità USB avviabili.
+Rufus è un'utilità molto diffusa per Windows che aiuta a formattare e creare unità USB avviabili.
 
 <a id="important"></a>
 ## Importante
 
-⚠️ **Attenzione:** Una selezione errata del dispositivo comporterà la perdita dei dati! Controlla sempre con attenzione l'unità selezionata ed effettua il backup dei dati importanti.
+**Attenzione:** La selezione errata del dispositivo comporterà la perdita dei dati! Controlla sempre attentamente l'unità selezionata ed esegui il backup dei dati importanti.
 
 <a id="drive-requirements"></a>
 ## Requisiti dell'unità
@@ -14,7 +14,7 @@ Rufus è un'utility molto diffusa per Windows che consente di formattare e crear
 <a id="drive-size"></a>
 ### Dimensione dell'unità
 
-Consulta la [Guida alla compatibilità hardware](Hardware-Compatibility-it#system-requirements) per i requisiti di sistema dettagliati e le dimensioni delle unità.
+Consulta la [Guida alla compatibilità hardware](Hardware-Compatibility-it) per i requisiti di sistema dettagliati e le dimensioni delle unità.
 
 <a id="installing-rufus"></a>
 ## Installazione di Rufus
@@ -23,56 +23,32 @@ Consulta la [Guida alla compatibilità hardware](Hardware-Compatibility-it#syste
 2. **Avvia il programma** - Rufus non richiede installazione, è un'applicazione portatile
 
 <a id="creating-bootable-usb-drive"></a>
-## Creazione di una USB avviabile
+## Creazione di una chiavetta USB avviabile
 
-Rufus offre due metodi per scrivere MiniOS su una unità USB:
+Rufus può creare supporti MiniOS in due modi diversi. La modalità ISO normale è la scelta migliore quando si desidera che la chiavetta USB rimanga sia un normale filesystem scrivibile che un dispositivo di avvio.
 
-<a id="method-1-dd-mode-recommended"></a>
-### Metodo 1: Modalità DD (Consigliato)
+<a id="method-1-iso-mode"></a>
+### Metodo 1: modalità ISO
 
-1. **Avvia Rufus** come amministratore
-2. **Seleziona l'unità USB** nel campo "Dispositivo"
-3. **Seleziona il file ISO di MiniOS**:
-   - Clicca sul pulsante "SELEZIONA"
-   - Trova e seleziona il file ISO di MiniOS scaricato
-4. **Scegli la modalità di scrittura**:
-   - Nella finestra di dialogo "Immagine ISO ibrida rilevata", seleziona **"Scrivi in modalità immagine DD"**
-5. **Avvia il processo**: clicca sul pulsante "AVVIA"
-6. **Conferma l'operazione** - tutti i dati sull'unità verranno eliminati
-7. **Attendi il completamento** del processo di scrittura
+1. **Avvia Rufus** come amministratore.
+2. **Seleziona la chiavetta USB** nel campo **Dispositivo**.
+3. **Seleziona il file ISO di MiniOS** con **SELEZIONA**.
+4. Quando Rufus chiede come scrivere l'immagine ibrida, lascia **Modalità immagine ISO**.
+5. Scegli un filesystem adatto. FAT32 offre la massima compatibilità con il firmware; NTFS può limitare l'avvio UEFI diretto su alcuni sistemi.
+6. Clicca su **AVVIA** e conferma la formattazione del dispositivo selezionato.
 
-<a id="method-2-iso-mode-alternative"></a>
-### Metodo 2: Modalità ISO (Alternativa)
+La modalità ISO estrae i file MiniOS su un filesystem normale. Dopo l'installazione, lo spazio libero rimanente può ancora essere utilizzato per file ordinari. Di solito, questa è la disposizione Rufus più comoda per una chiavetta MiniOS portatile.
 
-1. **Avvia Rufus** come amministratore
-2. **Seleziona l'unità USB** nel campo "Dispositivo"
-3. **Seleziona il file ISO di MiniOS**:
-   - Clicca sul pulsante "SELEZIONA"
-   - Trova e seleziona il file ISO di MiniOS scaricato
-4. **Scegli la modalità di scrittura**:
-   - Nella finestra di dialogo "Immagine ISO ibrida rilevata", seleziona **"Scrivi in modalità immagine ISO"**
-5. **Configura le impostazioni**:
-   - **File system**: FAT32 (consigliato) oppure NTFS
-   - ⚠️ **Se scegli NTFS**: l'avvio in modalità EFI potrebbe non essere disponibile
-6. **Avvia il processo**: clicca sul pulsante "AVVIA"
-7. **Conferma la formattazione** - tutti i dati sull'unità verranno eliminati
+<a id="method-2-dd-mode"></a>
+### Metodo 2: modalità DD
 
-<a id="automatic-change-persistence"></a>
-## Persistenza automatica delle modifiche
+Scegli la **modalità DD Image** solo quando desideri specificamente una copia esatta, blocco per blocco, dell’ISO pubblicato. Rufus riproduce quindi la struttura dell’ISO sull’intero dispositivo, in modo simile a `dd`, Etcher o alla modalità di scrittura di Utilità disco.
 
-MiniOS rileva automaticamente il metodo di scrittura e configura la persistenza delle modifiche:
+La modalità DD è semplice e prevedibile, ma il dispositivo non avrà più il normale layout con un singolo filesystem scrivibile, come ci si aspetta da una chiavetta USB generica.
 
-- **Modalità DD**: Se è disponibile spazio libero, verrà creata una partizione ext4 per massime prestazioni
-- **Modalità ISO**: Utilizza un file dinamico per il salvataggio delle modifiche
+<a id="result-and-persistence"></a>
+## Risultato e persistenza
 
-<a id="parameter-configuration-for-advanced-users"></a>
-### Configurazione dei parametri (per utenti avanzati)
+La modalità ISO crea supporti MiniOS basati su file su un filesystem normale e scrivibile. La modalità DD crea supporti immagine raw. Nessuna delle due modalità è una distribuzione tramite Installatore MiniOS, e nessuna crea automaticamente una sessione persistente.
 
-Quando è necessaria una configurazione precisa della persistenza, è possibile utilizzare i parametri di avvio:
-
-- `perchmode=native` - Salvataggio diretto sulla partizione (per modalità DD)
-- `perchmode=dynfilefs` - File dinamicamente espandibile
-- `perchmode=raw` - File a dimensione fissa
-- `perchsize=8000` - Dimensione dello spazio di archiviazione dati in MB
-
-Dettagli in [parametri di avvio](Boot-Parameters-it).
+La persistenza di MiniOS può utilizzare uno spazio di archiviazione scrivibile adatto su un’installazione Rufus basata su file quando viene selezionata una modalità di avvio persistente. Vedi [Modalità di avvio](Boot-Modes-it) e [Gestione delle sessioni](Sessions-and-Persistence-it).

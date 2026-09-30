@@ -1,12 +1,12 @@
-<a id="using-rufus-windows"></a>
-# Menggunakan Rufus (Windows)
+<a id="rufus"></a>
+# Rufus
 
-Rufus adalah utilitas populer untuk Windows yang membantu memformat dan membuat USB drive bootable.
+Rufus adalah utilitas populer untuk Windows yang membantu memformat dan membuat USB bootable.
 
 <a id="important"></a>
 ## Penting
 
-⚠️ **Peringatan:** Pemilihan perangkat yang salah akan menyebabkan kehilangan data! Selalu periksa kembali drive yang dipilih dan lakukan backup data penting.
+**Peringatan:** Pemilihan perangkat yang salah akan menyebabkan kehilangan data! Selalu periksa kembali drive yang dipilih dan lakukan backup data penting.
 
 <a id="drive-requirements"></a>
 ## Persyaratan Drive
@@ -14,7 +14,7 @@ Rufus adalah utilitas populer untuk Windows yang membantu memformat dan membuat 
 <a id="drive-size"></a>
 ### Ukuran Drive
 
-Lihat [Panduan Kompatibilitas Hardware](Hardware-Compatibility-id#system-requirements) untuk persyaratan sistem dan ukuran drive secara detail.
+Lihat [Panduan Kompatibilitas Hardware](Hardware-Compatibility-id) untuk persyaratan sistem dan ukuran drive secara detail.
 
 <a id="installing-rufus"></a>
 ## Instalasi Rufus
@@ -25,54 +25,30 @@ Lihat [Panduan Kompatibilitas Hardware](Hardware-Compatibility-id#system-require
 <a id="creating-bootable-usb-drive"></a>
 ## Membuat USB Drive Bootable
 
-Rufus menawarkan dua metode untuk menulis MiniOS ke USB drive:
+Rufus dapat membuat media MiniOS dengan dua cara berbeda. Mode ISO normal adalah pilihan terbaik jika Anda ingin USB drive tetap menjadi filesystem yang dapat ditulis seperti biasa sekaligus sebagai perangkat boot.
 
-<a id="method-1-dd-mode-recommended"></a>
-### Metode 1: DD Mode (Direkomendasikan)
+<a id="method-1-iso-mode"></a>
+### Metode 1: Mode ISO
 
-1. **Jalankan Rufus** sebagai administrator
-2. **Pilih USB drive** pada kolom "Device"
-3. **Pilih file ISO MiniOS**:
-   - Klik tombol "SELECT"
-   - Cari dan pilih file ISO MiniOS yang sudah diunduh
-4. **Pilih mode penulisan**:
-   - Pada dialog "Hybrid ISO image detected", pilih **"Write in DD Image mode"**
-5. **Mulai proses**: Klik tombol "START"
-6. **Konfirmasi tindakan** - semua data di drive akan dihapus
-7. **Tunggu hingga proses penulisan selesai**
+1. **Jalankan Rufus** sebagai administrator.
+2. **Pilih USB drive** pada kolom **Device**.
+3. **Pilih file ISO MiniOS** dengan **SELECT**.
+4. Ketika Rufus menanyakan cara menulis hybrid image, biarkan pada **ISO Image mode**.
+5. Pilih filesystem yang sesuai. FAT32 memberikan kompatibilitas firmware paling luas; NTFS mungkin membatasi boot UEFI langsung di beberapa sistem.
+6. Klik **START** dan konfirmasi pemformatan perangkat yang dipilih.
 
-<a id="method-2-iso-mode-alternative"></a>
-### Metode 2: ISO Mode (Alternatif)
+Mode ISO akan mengekstrak file MiniOS ke dalam filesystem normal. Setelah instalasi, sisa ruang kosong masih dapat digunakan untuk file biasa. Ini biasanya merupakan tata letak Rufus yang lebih praktis untuk USB drive MiniOS portabel.
 
-1. **Jalankan Rufus** sebagai administrator
-2. **Pilih USB drive** pada kolom "Device"
-3. **Pilih file ISO MiniOS**:
-   - Klik tombol "SELECT"
-   - Cari dan pilih file ISO MiniOS yang sudah diunduh
-4. **Pilih mode penulisan**:
-   - Pada dialog "Hybrid ISO image detected", pilih **"Write in ISO Image mode"**
-5. **Konfigurasi pengaturan**:
-   - **File system**: FAT32 (disarankan) atau NTFS
-   - ⚠️ **Jika memilih NTFS**: Booting mode EFI mungkin tidak tersedia
-6. **Mulai proses**: Klik tombol "START"
-7. **Konfirmasi format** - semua data di drive akan dihapus
+<a id="method-2-dd-mode"></a>
+### Metode 2: Mode DD
 
-<a id="automatic-change-persistence"></a>
-## Persistensi Perubahan Otomatis
+Pilih **mode DD Image** hanya jika Anda memang ingin menyalin ISO yang dipublikasikan secara persis blok demi blok. Rufus kemudian mereproduksi tata letak ISO ke seluruh perangkat, mirip dengan `dd`, Etcher, atau mode tulis Utilitas Disk.
 
-MiniOS akan otomatis mendeteksi metode penulisan dan mengatur persistensi perubahan:
+Mode DD itu sederhana dan dapat diprediksi, tetapi perangkat tidak lagi memiliki tata letak filesystem tunggal yang dapat ditulis seperti yang diharapkan dari flash drive serbaguna.
 
-- **DD mode**: Jika ada ruang kosong, akan membuat partisi ext4 untuk performa maksimal
-- **ISO mode**: Menggunakan file dinamis untuk menyimpan perubahan
+<a id="result-and-persistence"></a>
+## Hasil dan persistensi
 
-<a id="parameter-configuration-for-advanced-users"></a>
-### Konfigurasi Parameter (untuk Pengguna Lanjutan)
+Mode ISO membuat media MiniOS berbasis file pada filesystem yang dapat ditulis secara normal. Mode DD membuat media image mentah. Tidak ada mode yang merupakan deployment Penginstal MiniOS, dan tidak ada yang secara otomatis membuat sesi persisten.
 
-Jika diperlukan konfigurasi persistensi yang lebih spesifik, parameter boot dapat digunakan:
-
-- `perchmode=native` - Menyimpan langsung ke partisi (untuk DD mode)
-- `perchmode=dynfilefs` - File yang dapat diperluas secara dinamis
-- `perchmode=raw` - File dengan ukuran tetap
-- `perchsize=8000` - Ukuran ruang penyimpanan data dalam MB
-
-Detail ada di [parameter boot](Boot-Parameters-id).
+Persistensi MiniOS dapat menggunakan penyimpanan yang dapat ditulis dan sesuai pada instalasi Rufus berbasis file jika mode boot persisten dipilih. Lihat [Mode boot](Boot-Modes-id) dan [Manajemen sesi](Sessions-and-Persistence-id).

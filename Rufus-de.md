@@ -1,12 +1,12 @@
-<a id="using-rufus-windows"></a>
-# Verwendung von Rufus (Windows)
+<a id="rufus"></a>
+# Rufus
 
-Rufus ist ein beliebtes Tool für Windows, das beim Formatieren und Erstellen von bootfähigen USB-Laufwerken hilft.
+Rufus ist ein beliebtes Tool für Windows, das beim Formatieren und Erstellen bootfähiger USB-Laufwerke hilft.
 
 <a id="important"></a>
 ## Wichtig
 
-⚠️ **Warnung:** Eine falsche Laufwerksauswahl führt zu Datenverlust! Überprüfen Sie immer das ausgewählte Laufwerk und sichern Sie wichtige Daten.
+**Warnung:** Eine falsche Laufwerksauswahl führt zu Datenverlust! Überprüfen Sie immer das ausgewählte Laufwerk und sichern Sie wichtige Daten.
 
 <a id="drive-requirements"></a>
 ## Laufwerksanforderungen
@@ -14,65 +14,41 @@ Rufus ist ein beliebtes Tool für Windows, das beim Formatieren und Erstellen vo
 <a id="drive-size"></a>
 ### Laufwerksgröße
 
-Siehe [Hardware-Kompatibilitätsleitfaden](Hardware-Compatibility-de#system-requirements) für detaillierte Systemanforderungen und Laufwerksgrößen.
+Siehe [Hardware-Kompatibilitätsleitfaden](Hardware-Compatibility-de) für detaillierte Systemanforderungen und Laufwerksgrößen.
 
 <a id="installing-rufus"></a>
-## Rufus installieren
+## Installation von Rufus
 
 1. **Laden Sie Rufus herunter** von der [offiziellen Webseite](https://rufus.ie/)
 2. **Starten Sie das Programm** – Rufus muss nicht installiert werden, es ist eine portable Anwendung
 
 <a id="creating-bootable-usb-drive"></a>
-## Bootfähigen USB-Stick erstellen
+## Bootfähiges USB-Laufwerk erstellen
 
-Rufus bietet zwei Methoden, um MiniOS auf einen USB-Stick zu schreiben:
+Rufus kann MiniOS-Medien auf zwei verschiedene Arten erstellen. Der normale ISO-Modus ist die bessere Wahl, wenn das USB-Laufwerk sowohl als gewöhnliches beschreibbares Dateisystem als auch als Bootmedium genutzt werden soll.
 
-<a id="method-1-dd-mode-recommended"></a>
-### Methode 1: DD-Modus (Empfohlen)
+<a id="method-1-iso-mode"></a>
+### Methode 1: ISO-Modus
 
-1. **Starten Sie Rufus** als Administrator
-2. **Wählen Sie das USB-Laufwerk** im Feld „Gerät“ aus
-3. **Wählen Sie die MiniOS-ISO-Datei**:
-   - Klicken Sie auf die Schaltfläche „AUSWÄHLEN“
-   - Suchen und wählen Sie die heruntergeladene MiniOS-ISO-Datei aus
-4. **Schreibmodus wählen**:
-   - Im Dialog „Hybrid-ISO-Image erkannt“ wählen Sie **„Im DD-Image-Modus schreiben“**
-5. **Vorgang starten**: Klicken Sie auf die Schaltfläche „START“
-6. **Aktion bestätigen** – alle Daten auf dem Laufwerk werden gelöscht
-7. **Warten Sie auf den Abschluss** des Schreibvorgangs
+1. **Starten Sie Rufus** als Administrator.
+2. **Wählen Sie das USB-Laufwerk** im Feld **Gerät** aus.
+3. **Wählen Sie die MiniOS ISO-Datei** mit **AUSWÄHLEN** aus.
+4. Wenn Rufus fragt, wie das Hybrid-Image geschrieben werden soll, belassen Sie **ISO-Abbildmodus**.
+5. Wählen Sie ein geeignetes Dateisystem. FAT32 bietet die breiteste Firmware-Kompatibilität; NTFS kann den direkten UEFI-Boot auf manchen Systemen einschränken.
+6. Klicken Sie auf **START** und bestätigen Sie das Formatieren des ausgewählten Geräts.
 
-<a id="method-2-iso-mode-alternative"></a>
-### Methode 2: ISO-Modus (Alternative)
+Im ISO-Modus werden die MiniOS-Dateien auf ein normales Dateisystem extrahiert. Nach der Installation kann der verbleibende freie Speicherplatz weiterhin für normale Dateien genutzt werden. Dies ist in der Regel das praktischere Rufus-Layout für ein portables MiniOS-Laufwerk.
 
-1. **Starten Sie Rufus** als Administrator
-2. **Wählen Sie das USB-Laufwerk** im Feld „Gerät“ aus
-3. **Wählen Sie die MiniOS-ISO-Datei**:
-   - Klicken Sie auf die Schaltfläche „AUSWÄHLEN“
-   - Suchen und wählen Sie die heruntergeladene MiniOS-ISO-Datei aus
-4. **Schreibmodus wählen**:
-   - Im Dialog „Hybrid-ISO-Image erkannt“ wählen Sie **„Im ISO-Image-Modus schreiben“**
-5. **Einstellungen konfigurieren**:
-   - **Dateisystem**: FAT32 (empfohlen) oder NTFS
-   - ⚠️ **Bei Auswahl von NTFS**: Start im EFI-Modus ist möglicherweise nicht verfügbar
-6. **Vorgang starten**: Klicken Sie auf die Schaltfläche „START“
-7. **Formatierung bestätigen** – alle Daten auf dem Laufwerk werden gelöscht
+<a id="method-2-dd-mode"></a>
+### Methode 2: DD-Modus
 
-<a id="automatic-change-persistence"></a>
-## Automatische Änderungsspeicherung
+Wählen Sie den **DD-Image-Modus** nur, wenn Sie gezielt eine exakte Block-für-Block-Kopie des veröffentlichten ISO möchten. Rufus reproduziert dann das ISO-Layout auf dem gesamten Gerät, ähnlich wie `dd`, Etcher oder das Laufwerksprogramm im Schreibmodus.
 
-MiniOS erkennt automatisch die verwendete Schreibmethode und konfiguriert die Änderungsspeicherung:
+Der DD-Modus ist einfach und vorhersehbar, aber das Gerät hat danach nicht mehr das übliche einzelne beschreibbare Dateisystem, das man von einem universellen USB-Stick erwartet.
 
-- **DD-Modus**: Wenn freier Speicherplatz vorhanden ist, wird eine ext4-Partition für maximale Performance erstellt
-- **ISO-Modus**: Verwendet eine dynamische Datei zum Speichern von Änderungen
+<a id="result-and-persistence"></a>
+## Ergebnis und Persistenz
 
-<a id="parameter-configuration-for-advanced-users"></a>
-### Parameterkonfiguration (für fortgeschrittene Nutzer)
+Der ISO-Modus erstellt dateibasierte MiniOS-Medien auf einem normalen beschreibbaren Dateisystem. Der DD-Modus erstellt Rohabbild-Medien. Keiner der Modi ist eine MiniOS-Installationsprogramm-Bereitstellung, und keiner erstellt automatisch eine persistente Sitzung.
 
-Wenn eine präzise Konfiguration der Änderungsspeicherung erforderlich ist, können Boot-Parameter verwendet werden:
-
-- `perchmode=native` – Direktes Speichern auf Partition (für DD-Modus)
-- `perchmode=dynfilefs` – Dynamisch erweiterbare Datei
-- `perchmode=raw` – Datei mit fester Größe
-- `perchsize=8000` – Speicherplatzgröße in MB
-
-Details unter [Boot-Parameter](Boot-Parameters-de).
+MiniOS-Persistenz kann geeigneten beschreibbaren Speicher auf einer dateibasierten Rufus-Installation verwenden, wenn ein persistenter Boot-Modus ausgewählt ist. Siehe [Boot-Modi](Boot-Modes-de) und [Sitzungsverwaltung](Sessions-and-Persistence-de).

@@ -1,87 +1,110 @@
 <a id="boot-parameters"></a>
-# Parameter Boot
+# Parameter boot
 
 <a id="how-to-use-boot-parameters"></a>
-## Cara Menggunakan Parameter Boot
+## Cara menggunakan parameter boot
 
-Parameter boot, juga dikenal sebagai parameter kernel, adalah perintah yang dapat Anda masukkan untuk menyesuaikan proses boot MiniOS. Parameter ini dapat digunakan untuk menonaktifkan deteksi perangkat keras, memulai MiniOS dari perangkat tertentu, dan lain-lain.
+Parameter boot menyesuaikan cara MiniOS dijalankan. Pisahkan setiap parameter dengan spasi pada command line kernel.
 
-<a id="for-syslinux"></a>
-### Untuk Syslinux:
+<a id="syslinux"></a>
+### Syslinux
 
-- Tekan <kbd>Esc</kbd> saat proses boot MiniOS untuk mengakses menu boot.
+- Tekan <kbd>Esc</kbd> saat urutan boot MiniOS untuk mengakses menu boot.
 - Tekan <kbd>Tab</kbd> untuk mengedit opsi boot.
-- Masukkan parameter yang diinginkan dan tekan Enter untuk memulai boot.
+- Masukkan parameter lalu tekan <kbd>Enter</kbd> untuk memulai booting.
 
-<a id="for-grub"></a>
-### Untuk Grub:
+<a id="grub"></a>
+### GRUB
 
-- Tekan <kbd>E</kbd> ketika Anda melihat menu grub.
+- Tekan <kbd>E</kbd> pada menu GRUB.
 - Edit parameter boot di akhir baris perintah.
 - Tekan <kbd>F10</kbd> untuk boot dengan pengaturan baru.
 
-<a id="boot-parameters-table"></a>
-## Tabel Parameter Boot
+<a id="boot-parameters-1"></a>
+## Parameter boot
 
-Tabel di bawah ini menampilkan parameter boot yang tersedia di MiniOS, fungsinya, dan contoh penggunaannya.
+Kolom aplikasi membedakan parameter yang biasanya diterima pada setiap proses boot dari pengaturan akun yang dimaksudkan untuk penyiapan awal. Dengan mode persistensi, komponen live-config biasanya hanya dijalankan sekali; lihat [live-config](live-config-id).
 
-**Legenda:**
-- 🔒 **Hanya sekali** - Diterapkan hanya pada boot pertama, tidak dapat diubah pada boot berikutnya
-- 🔄 **Dapat dikonfigurasi ulang** - Dapat diubah setiap kali boot dan diterapkan ulang
+Tabel ini adalah referensi cepat. Prioritas sumber dan bentuk yang diterima `from=` diatur dalam [Penemuan sistem Initrd](System-Discovery-id), pemfilteran modul di [Pemrosesan modul Initrd](Module-Loading-id), pemilihan persistensi di [Persistensi Initrd](Persistence-Internals-id), dan kombinasi yang didukung di [Mode boot](Boot-Modes-id).
 
-
-| Parameter | Dapat dikonfigurasi ulang | Deskripsi | Contoh Penggunaan |
+| Parameter | Aplikasi | Deskripsi | Contoh |
 |---|---|---|---|
-| `from` | 🔄 | Memuat data MiniOS dari direktori, perangkat, atau file ISO yang ditentukan. | `from=/minios/`<br>`from=/Downloads/minios.iso`<br>`from=http://domain.com/minios.iso`<br>`from=/dev/sr0/minios`<br>`from=/dev/disk/by-label/MyFlash/minios`<br>`from=askdisk`<br>`from=askdisk/customdir` |
-| `load` | 🔄 | Mengaktifkan pemuatan modul `.sb` tertentu menggunakan ekspresi reguler. Bekerja bersama dengan perintah `toram=trim`, hanya modul yang dipilih yang dimuat ke RAM.| `load=00-core`<br>`load=core,kernel,firmware`<br>`load=00,01,02`<br>`load=00-03` |
-| `noload` | 🔄 | Menonaktifkan pemuatan modul `.sb` tertentu menggunakan ekspresi reguler. Digunakan bersama perintah `toram=trim` untuk mengecualikan modul tertentu dari pemuatan ke RAM. | `noload=05-xfce-apps`<br>`noload=xfce-apps,firefox`<br>`noload=05,06`<br>`noload=04-06` |
-| `bext` | 🔄 | Menetapkan ekstensi file untuk bundle (modul). Default: `sb`. | `bext=mymod` |
-| `timing` | 🔄 | Mengaktifkan output timing saat startup untuk debugging performa. | `timing` |
-| `union` | 🔄 | Memaksa penggunaan filesystem union tertentu. | `union=aufs`<br>`union=overlayfs` |
-| `ip` | 🔄 | Menetapkan alamat IP statis untuk antarmuka jaringan, digunakan untuk boot PXE. Format: `<client-ip>:<server-ip>:<gateway-ip>:<netmask>`. | `ip=192.168.1.10:192.168.1.1:192.168.1.1:255.255.255.0` |
-| `cache` | 🔄 | Menetapkan ukuran cache (MB) untuk data yang dimuat melalui HTTP. | `cache=512` |
-| `rd.break` | 🔄 | Menghentikan proses boot di akhir tahap initramfs dan menyediakan shell debug. | `rd.break` |
-| `perchdir` | 🔄 | Memilih profil atau menjalankan aksi dengan profil. Menerima nomor profil atau kata kunci `resume` (lanjutkan sesi sebelumnya), `new` (mulai sesi baru), atau `ask` (pilih sesi saat startup). Jika dikosongkan, MiniOS akan mulai dalam mode "bersih". | `perchdir=1`<br>`perchdir=resume`<br>`perchdir=new`<br>`perchdir=ask`<br>`perchdir=/dev/sda1/changes`<br>`perchdir=/dev/disk/by-label/MyFlash/changes`<br>`perchdir=askdisk`<br>`perchdir=askdisk/customdir` |
-| `perchsize` | 🔄 | Menetapkan ukuran sistem file virtual DynFileFS (dalam MB), digunakan untuk menyimpan data pada file system non-Linux (misal FAT32, NTFS). Default: 16GB. Gunakan opsi ini jika disk target Anda lebih kecil. | `perchsize=4000`<br>`perchsize=32000` |
-| `perchmode` | 🔄 | Mode penyimpanan untuk perubahan persisten.<br>`native` (default) - menyimpan data apa adanya pada file system yang kompatibel POSIX;<br>`dynfilefs` - menyimpan data dalam file image yang dapat berkembang dinamis;<br>`raw` - menyimpan data dalam file image berukuran tetap.| `perchmode=native`<br>`perchmode=dynfilefs`<br>`perchmode=raw` |
-| `perch` | 🔄 | Mengaktifkan persistensi dan melanjutkan sesi terakhir yang digunakan. Setara dengan `perchdir=resume`. | `perch` |
-| `toram` | 🔄 | Menyalin sistem ke RAM. Dapat menggunakan nilai `trim` dan `full`. Jika tanpa parameter, default ke `full`.<br>`trim` - hanya data yang diperlukan yang disalin, memperhatikan filter `load` dan `noload`. Jika parameter `perch` ditentukan, perubahan juga dimuat.<br>`full` - seluruh folder minios dimuat, kecuali perubahan kecuali `perch` ditentukan. | `toram`<br>`toram=trim`<br>`toram=full` |
-| `text` | 🔄 | Menonaktifkan X server dan memulai dalam mode konsol teks. | `text` |
-| `automount` | 🔄 | Mengaktifkan mounting otomatis perangkat penyimpanan. | `automount` |
-| `debug` | 🔄 | Mengaktifkan output debugging saat startup. | `debug` |
-| `nozram` | 🔄 | Menonaktifkan swap zram. | `nozram` |
-| `zramsize` | 🔄 | Menetapkan ukuran swap zram (MB). | `zramsize=512`<br>`zramsize=2048` |
-| `zramcomp` | 🔄 | Menentukan algoritma kompresi zram. Opsi yang tersedia untuk Debian 12: `lzo`, `lzo-rle`, `lz4`, `lz4hc`, `zstd`. Default: `lzo-rle`. | `zramcomp=lzo`<br>`zramcomp=lz4` |
-| `default-target` | 🔄 | Menetapkan target systemd default. | `default-target=multi-user`<br>`default-target=rescue` |
-| `enable-services` | 🔄 | Mengaktifkan layanan systemd tertentu saat boot. | `enable-services=ssh,docker`<br>`enable-services=ssh` |
-| `disable-services` | 🔄 | Menonaktifkan layanan systemd tertentu saat boot. | `disable-services=apache2`<br>`disable-services=nginx` |
-| `novirtres` | 🔄 | Menonaktifkan perubahan resolusi layar otomatis di mesin virtual. Resolusi default di mesin virtual adalah 1280x800. (Hanya berlaku di lingkungan XFCE.) | `novirtres` |
-| `virtres` | 🔄 | Menetapkan resolusi layar di mesin virtual (lebar x tinggi). (Hanya berlaku di lingkungan XFCE.) | `virtres=1920x1080`<br>`virtres=1024x768` |
-| `components` | 🔄 | Menentukan komponen live-config yang akan dijalankan. | `components=hostname,user-setup,sudo` |
-| `nocomponents` | 🔄 | Menentukan komponen live-config yang TIDAK dijalankan. | `nocomponents=anacron,apport` |
-| `hostname` | 🔄 | Menetapkan hostname sistem. | `hostname=minios` |
-| `username` | 🔒 | Menetapkan username untuk autologin. | `username=live` |
-| `user-default-groups` | 🔒 | Menetapkan grup default untuk user. | `user-default-groups=audio,cdrom,video` |
-| `user-fullname` | 🔒 | Menetapkan nama lengkap user. | `user-fullname="MiniOS Live User"` |
-| `root-password` | 🔒 | Menetapkan password root dalam teks biasa. | `root-password=toor` |
-| `root-password-crypted` | 🔒 | Menetapkan password root dalam bentuk terenkripsi. | `root-password-crypted=$y$j9T$...` |
-| `user-password` | 🔒 | Menetapkan password user dalam teks biasa. | `user-password=live` |
-| `user-password-crypted` | 🔒 | Menetapkan password user dalam bentuk terenkripsi. | `user-password-crypted=$y$j9T$...` |
-| `locales` | 🔄 | Menetapkan locale sistem. | `locales=en_US.UTF-8` |
-| `timezone` | 🔄 | Menetapkan zona waktu sistem. | `timezone=Europe/Berlin` |
-| `keyboard-model` | 🔄 | Menetapkan model keyboard. | `keyboard-model=pc105` |
-| `keyboard-layouts` | 🔄 | Menetapkan layout keyboard (dipisahkan koma). | `keyboard-layouts=us,de` |
-| `keyboard-variants` | 🔄 | Menetapkan varian keyboard (dipisahkan koma). | `keyboard-variants=,dvorak` |
-| `keyboard-options` | 🔄 | Menetapkan opsi keyboard. | `keyboard-options=grp:alt_shift_toggle` |
-| `noroot` | 🔒 | Menonaktifkan hak sudo dan policykit. | `noroot` |
-| `noautologin` | 🔄 | Menonaktifkan autologin baik di konsol maupun grafis. | `noautologin` |
-| `nottyautologin` | 🔄 | Menonaktifkan autologin hanya di konsol. | `nottyautologin` |
-| `nox11autologin` | 🔄 | Menonaktifkan autologin hanya di grafis. | `nox11autologin` |
-| `xorg-driver` | 🔄 | Menetapkan driver xorg, bukan deteksi otomatis. | `xorg-driver=nouveau` |
-| `xorg-resolution` | 🔄 | Menetapkan resolusi xorg, bukan deteksi otomatis. | `xorg-resolution=1920x1080` |
-| `module-mode` | 🔄 | Menetapkan mode modul konfigurasi live. Jika disetel ke "merged", mengintegrasikan perubahan konfigurasi secara dinamis. | `module-mode=merged` |
-| `hooks` | 🔄 | Menjalankan file dari filesystem, media, atau URL secara bebas. | `hooks=filesystem`<br>`hooks=http://example.com/script.sh` |
+| `from` | Setiap boot | Memuat data MiniOS dari direktori, path perangkat yang didukung, atau ISO. Bentuk perangkat UUID, PARTUUID, dan by-id tidak diproses. Jika menggunakan literal **`http://` saja,** URL akan diutamakan dibandingkan `ip=` dan memulai [boot jaringan](Network-Boot-id) melalui httpfs2. | `from=/minios/`<br>`from=/Downloads/minios.iso`<br>`from=http://domain.com/minios.iso`<br>`from=/dev/sr0/minios`<br>`from=/dev/disk/by-label/MyFlash/minios`<br>`from=askdisk`<br>`from=askdisk:customdir` |
+| `load` | Setiap boot | Menyimpan kandidat `.sb` yang path-nya cocok dengan regular expression extended yang tidak di-anchored; koma menjadi alternatif, dan seluruh rentang angka naik memiliki ekspansi khusus. Juga memfilter `toram=trim`. Dapat mengecualikan modul inti atau kernel dan membuat sistem tidak dapat boot. | `load=00-core`<br>`load=core,kernel,firmware`<br>`load=00,01,02`<br>`load=00-03` |
+| `noload` | Setiap boot | Mengecualikan kandidat yang path-nya cocok dengan regular expression extended yang tidak di-anchored, termasuk dari `toram=trim`; diterapkan setelah `load` dan dapat mengecualikan modul inti atau kernel. | `noload=05-xfce-apps`<br>`noload=xfce-apps,firefox`<br>`noload=05,06`<br>`noload=04-06` |
+| `bext` | Setiap boot | Mengatur ekstensi bundle. Default: `sb`. Koordinasi kernel tetap menggunakan nama `.sb` literal, sehingga ekstensi kustom tidak dapat mengkoordinasikan modul `01-kernel`. | `bext=mymod` |
+| `timing` | Setiap boot | Mengaktifkan output waktu startup. | `timing` |
+| `union` | Setiap boot | Memilih filesystem union. | `union=aufs`<br>`union=overlayfs` |
+| `ip` | Setiap boot | Alamat statis untuk pengambilan jaringan awal. Format: `<client-ip>:<server-ip>:<gateway-ip>:<netmask>[:<port>]` (port HTTP PXE default **7529**). Literal `from=http://...` akan diutamakan dibandingkan `ip=` dan menggunakan field alamatnya; jika tidak, setiap `ip=` yang tidak kosong memaksa unduhan data PXE dan melewati media lokal. Ini bukan konfigurasi NetworkManager sesi. Lihat [Boot jaringan](Network-Boot-id). | `ip=192.168.1.10:192.168.1.1:192.168.1.1:255.255.255.0` |
+| `cache` | Setiap boot | Ukuran cache httpfs dalam MiB untuk boot jaringan HTTP ISO (`from=http://…`). Lihat [Boot jaringan](Network-Boot-id). | `cache=512` |
+| `rd.break` | Setiap boot | Membuka shell debug di akhir tahap initramfs. | `rd.break` |
+| `perchdir` | Setiap boot | Memilih sesi persistensi bernomor atau tindakan: `resume`, `new`, atau `ask`. Selector numerik yang tidak ada dapat menggunakan default metadata; tidak akan memesan atau membuat nomor tersebut. Perangkat/path atau bentuk `askdisk` akan memilih lokasi persistensi lain. Gunakan akhiran yang dipisahkan tanda titik dua untuk path kustom. Tanpa parameter persistensi, MiniOS akan mulai dari awal. | `perchdir=1`<br>`perchdir=resume`<br>`perchdir=new`<br>`perchdir=ask`<br>`perchdir=/dev/sda1/changes`<br>`perchdir=/dev/disk/by-label/MyFlash/changes`<br>`perchdir=askdisk`<br>`perchdir=askdisk:customdir` |
+| `perchsize` | Setiap boot | Ukuran kontainer logis untuk `dynfilefs`, `dynblk`, `vmdk`, dan `raw`; tidak berlaku untuk `native` atau `squashfs`. Angka saja atau nilai `M`/`MB` akan dialokasikan dalam MiB; `G`/`GB` dan `T`/`TB` diubah menjadi 1000 dan 1.000.000 MiB. Jika tanpa ukuran eksplisit, sesi initrd-DynFileFS, DynBlk, dan VMDK akan menggunakan hingga 16 GiB dan mengurangi default tersebut bila sisa ruang lebih sedikit setelah `perchreserve`; DynFileFS juga memperhitungkan overhead indeks dan batas RAM. DynBlk akan memeriksa batas backend terpasang menggunakan `dynblk limits --format dynblk` (atau `--format vmdk` untuk VMDK); tidak ada batas terpisah 512-GiB. Payload DynFileFS dan data backing DynBlk akan bertambah sesuai kebutuhan, sedangkan DynFileFS juga memesan indeks untuk kapasitas logis yang ditentukan. Permintaan raw dibatasi pada 1.000.000 MiB dan oleh ruang yang tersedia setelah `perchreserve`; Raw dibatasi 4000 MiB pada FAT32 baik terenkripsi maupun tidak. Kontainer raw baru default ke 4000 MiB. Manajer Sesi MiniOS masih mengatur kontainer DynFileFS yang dibuat manual ke 4000 MiB dan DynBlk/VMDK ke 16 GiB. Lihat [Persistensi Initrd](Persistence-Internals-id) untuk perilaku backend memori dan penyimpanan. | `perchsize=4000`<br>`perchsize=32GB`<br>`perchsize=512GB` |
+| `perchreserve` | Setiap boot | Margin alokasi dan ambang peringatan ruang rendah dalam MiB. Nilai ini dikurangkan saat mengatur ukuran kontainer baru atau memperbesar, tetapi bukan kuota runtime dan tidak mencegah penulisan selanjutnya hingga perangkat penuh. Default: 256; maksimum: 4096. | `perchreserve=512`<br>`perchreserve=1024` |
+| `perchmode` | Setiap boot | Mode penyimpanan persistensi.<br>`native` (default): direktori pada filesystem POSIX yang dapat ditulis.<br>`dynfilefs`: kontainer format-400 berbasis FUSE yang dapat diperluas, termasuk pada FAT32, NTFS, atau exFAT.<br>`dynblk`: perangkat blok kernel format-1 terpisah yang didukung oleh file tipis `volumeNNN.db`; nomor `/dev/dynblkN` dialokasikan secara dinamis dan beberapa volume dapat berdampingan.<br>`vmdk`: file sparse split standar `volume.vmdk` / `volume-sNNN.vmdk` yang diekspos oleh driver DynBlk; tanpa kompresi. Membutuhkan kapabilitas initrd versi tertentu.`vmdk-session-v1` initrd.<br>`raw`: image ext4 dengan ukuran tetap.<br>`squashfs`: snapshot terkompresi yang diekstrak ke upper layer berbasis RAM. Setup initrd hanya membuat metadata generasi nol; sistem berjalan akan membuat snapshot pertama sesuai permintaan atau saat shutdown. | `perchmode=native`<br>`perchmode=dynfilefs`<br>`perchmode=dynblk`<br>`perchmode=vmdk`<br>`perchmode=raw`<br>`perchmode=squashfs` |
+| `perchencrypt` | Hanya saat pembuatan | Lapisan enkripsi opsional untuk `raw`, `dynfilefs`, `dynblk`, atau sesi `vmdk`. `perchencrypt=luks` membutuhkan kapabilitas initramfs versi tertentu. Sesi yang sudah ada hanya mengambil enkripsi dari `luks-layer-v1`; parameter ini tidak mengubah atau mengkonversi sesi tersebut.`session_encryption[N]` | `perchmode=raw perchencrypt=luks`<br>`perchmode=dynfilefs perchencrypt=luks`<br>`perchmode=dynblk perchencrypt=luks` |
+| `perchcomp` | Hanya saat pembuatan | Memilih kompresi backend DynBlk untuk sesi DynBlk yang baru dibuat: `none`, `lz4`, `lz4hc`, `lzo`, `lzo-rle`, `zstd`, `deflate`, atau `842`. Codec kernel yang dipilih harus tersedia. Jika `perchencrypt=luks` membungkus DynBlk, MiniOS memaksa kompresi DynBlk ke `none`. VMDK tidak mendukung kompresi: boot akan mengabaikan codec non-`none` dengan peringatan. | `perchmode=dynblk perchcomp=lz4`<br>`perchmode=dynblk perchcomp=zstd` |
+| `perch` | Setiap boot | Mengaktifkan jalur resume persistensi lama. Tidak seperti `perchdir=resume`, tidak otomatis membuat pengganti yang kompatibel jika tidak ada sesi default yang dapat digunakan. | `perch` |
+| `toram` | Setiap boot | Hanya `toram` saja.`full` Dengan persistensi, salinan level atas full `*` mengabaikan dotfiles; tanpa persistensi akan mengabaikan `changes` tetapi menyalin entri level atas lain, termasuk dotfiles. Trim menyalin `config.conf` yang diperlukan, file reguler `authorized_keys`, modul terpilih level atas dan rekursif, serta seluruh pohon `changes/` saat persistensi diminta; mengabaikan `boot/`, `kernels/`, `rootcopy/`, `config.conf.d/`, log, data nonmodul lain, dan tier modul-persistensi terpisah. Tidak ada mode yang memeriksa kapasitas RAM terlebih dahulu. Penyimpanan persistensi yang disalin ke RAM tidak tahan lama, dan perubahan tidak disalin kembali. Lepaskan media hanya setelah memastikan sumber, loop, dan mapping telah dilepas dengan sukses. | `toram`<br>`toram=trim`<br>`toram=full` |
+| `text` | Setiap boot | Memulai dalam mode konsol teks. | `text` |
+| `automount` | Setiap boot | Mengaktifkan pemasangan otomatis perangkat penyimpanan. | `automount` |
+| `debug` | Setiap boot | Mengaktifkan diagnostik startup tambahan. | `debug` |
+| `nozram` | Setiap boot | Menonaktifkan swap zram. | `nozram` |
+| `zramsize` | Setiap boot | Mengatur ukuran swap zram dalam MiB. Jika dikosongkan, MiniOS akan menghitung berdasarkan total RAM. | `zramsize=512`<br>`zramsize=2048` |
+| `zramcomp` | Setiap boot | Memilih `lzo`, `lzo-rle`, `lz4`, `lz4hc`, atau `zstd`; ketersediaan tergantung kernel yang berjalan. Jika dikosongkan, kernel akan mempertahankan default. | `zramcomp=lzo`<br>`zramcomp=lz4` |
+| `default-target` | Setiap boot | Mengatur target default systemd. | `default-target=multi-user`<br>`default-target=rescue` |
+| `enable-services` | Setiap boot | Mengaktifkan layanan systemd tertentu saat boot. | `enable-services=ssh,docker`<br>`enable-services=ssh` |
+| `disable-services` | Setiap boot | Menonaktifkan layanan systemd tertentu saat boot. | `disable-services=apache2`<br>`disable-services=nginx` |
+| `novirtres` | Setiap boot | Menonaktifkan perubahan resolusi layar otomatis di mesin virtual. Default XFCE adalah 1280x800. | `novirtres` |
+| `virtres` | Setiap boot | Mengatur resolusi layar XFCE di mesin virtual. | `virtres=1920x1080`<br>`virtres=1024x768` |
+| `components` | Setiap boot | Hanya menjalankan komponen live-config yang terdaftar, sesuai urutan komponen. | `components=hostname,user-setup,sudo` |
+| `nocomponents` | Setiap boot | Menjalankan semua komponen live-config kecuali yang terdaftar. | `nocomponents=anacron,apport` |
+| `hostname` | Setiap boot | Mengatur hostname sistem. | `hostname=minios` |
+| `username` | Penyiapan awal | Mengatur nama pengguna yang dibuat untuk autologin. | `username=live` |
+| `user-default-groups` | Penyiapan awal | Mengatur grup default pengguna yang dibuat. | `user-default-groups=audio,cdrom,video` |
+| `user-fullname` | Penyiapan awal | Mengatur nama lengkap pengguna yang dibuat. | `user-fullname="MiniOS Live User"` |
+| `root-password` | Penyiapan awal | Mengatur password root dalam teks biasa. | `root-password=toor` |
+| `root-password-crypted` | Penyiapan awal | Mengatur password root sebagai hash crypt. | `root-password-crypted=$y$j9T$...` |
+| `user-password` | Penyiapan awal | Mengatur password pengguna dalam teks biasa. | `user-password=live` |
+| `user-password-crypted` | Penyiapan awal | Mengatur password pengguna sebagai hash crypt. | `user-password-crypted=$y$j9T$...` |
+| `locales` | Setiap boot | Mengatur satu atau lebih locale sistem. | `locales=en_US.UTF-8` |
+| `timezone` | Setiap boot | Mengatur zona waktu sistem. | `timezone=Europe/Berlin` |
+| `keyboard-model` | Setiap boot | Mengatur model keyboard. | `keyboard-model=pc105` |
+| `keyboard-layouts` | Setiap boot | Mengatur layout keyboard yang dipisahkan koma. | `keyboard-layouts=us,de` |
+| `keyboard-variants` | Setiap boot | Mengatur varian keyboard yang dipisahkan koma sesuai layout. | `keyboard-variants=,dvorak` |
+| `keyboard-options` | Setiap boot | Mengatur opsi keyboard. | `keyboard-options=grp:alt_shift_toggle` |
+| `noroot` | Penyiapan awal | Mencegah live-config memberikan hak sudo dan policykit. | `noroot` |
+| `noautologin` | Setiap boot | Mencegah live-config mengatur autologin konsol dan grafis; konfigurasi persistensi yang sudah ada tidak dihapus. | `noautologin` |
+| `nottyautologin` | Setiap boot | Mencegah pengaturan autologin konsol saja; konfigurasi persistensi yang sudah ada tidak dihapus. | `nottyautologin` |
+| `nox11autologin` | Setiap boot | Mencegah pengaturan autologin grafis saja; konfigurasi persistensi yang sudah ada tidak dihapus. | `nox11autologin` |
+| `xorg-driver` | Setiap boot | Memilih driver Xorg daripada deteksi otomatis. | `xorg-driver=nouveau` |
+| `xorg-resolution` | Setiap boot | Mengatur resolusi Xorg daripada deteksi otomatis. | `xorg-resolution=1920x1080` |
+| `module-mode` | Setiap boot | Dengan `merged`, mengintegrasikan perubahan konfigurasi ke sistem live yang sedang berjalan. | `module-mode=merged` |
+| `link-user-dirs` | Setiap boot | Menautkan direktori pengguna yang dikelola ke media MiniOS yang dapat ditulis. Tidak dapat digunakan bersamaan dengan `bind-user-dirs` dan tidak tersedia pada mode `toram` apa pun atau saat sesi persistensi aktif dienkripsi LUKS. Enkripsi aktif ditentukan dari sesi berjalan, bukan dari permintaan pembuatan `perchencrypt`. | `link-user-dirs` |
+| `bind-user-dirs` | Setiap boot | Bind-mount direktori pengguna yang dikelola dari media MiniOS yang dapat ditulis. Memiliki batasan `toram` dan enkripsi sesi aktif yang sama seperti `link-user-dirs`. | `bind-user-dirs` |
+| `user-dirs-path` | Setiap boot | Mengatur lokasi relatif media yang digunakan oleh `link-user-dirs` atau `bind-user-dirs`. Default: `/minios/userdata`. | `user-dirs-path=/minios/userdata` |
+| `hooks` | Setiap boot | Mengambil dan menjalankan hook dari filesystem, media live, atau URL yang didukung wget. | `hooks=filesystem`<br>`hooks=http://example.com/script.sh` |
 
-Pisahkan perintah dengan spasi. Lihat halaman referensi `man bootparam` untuk parameter kernel tambahan yang umum pada semua distribusi Linux.
+<a id="security-considerations"></a>
+## Pertimbangan Keamanan
+
+Baris perintah kernel berbentuk teks biasa dan biasanya terlihat pada konfigurasi bootloader, `/proc/cmdline`, serta diagnostik. Jangan menempatkan rahasia yang dapat digunakan ulang di `root-password=` atau `user-password=`. Sebaiknya gunakan parameter `*-crypted` yang sesuai, namun tetap perlakukan hash sandi yang terekspos sebagai data sensitif.
+
+Hook dijalankan sebagai kode boot dengan hak istimewa. `http://` hook tidak memiliki enkripsi transport maupun autentikasi server, sehingga siapa pun yang dapat mengubah jalur jaringan bisa menggantinya. Gunakan hanya konten dan mekanisme distribusi yang Anda percaya; jangan gunakan HTTP hook tanpa autentikasi untuk proses startup yang sensitif terhadap keamanan.
+
+Pisahkan perintah dengan spasi. Lihat `man bootparam` halaman referensi untuk parameter kernel tambahan yang umum di semua distribusi Linux.
 
 Untuk informasi detail tentang parameter live-config, lihat [live-config](live-config-id).
+
+Untuk memuat MiniOS melalui jaringan (PXE dan HTTP ISO), lihat [Network boot](Network-Boot-id).
+
+<a id="persistent-session-cache-and-log-parameters"></a>
+## Parameter cache sesi persisten dan log
+
+| Parameter | Aplikasi | Deskripsi | Contoh |
+|---|---|---|---|
+| `log-storage` atau `live-config.log-storage` | Setiap boot, dengan `perch` | `persistent` (default) atau `volatile`. Pada mode volatile, journald menggunakan hingga 32 MiB RAM dan `/var/log` menggunakan tmpfs 32 MiB. `minios-boot` dan `live-config` log boot tetap berada di media penyimpanan persisten yang dapat ditulis. Sistem file log RAM yang penuh akan berhenti menerima penulisan, bukan melimpah ke perangkat USB. | `log-storage=volatile` |
+| `apt-cache` atau `live-config.apt-cache` | Setiap boot, dengan `perch` | `persistent` (default) atau `volatile` untuk `/var/cache/apt/archives`. Mount RAM berukuran 256 atau 512 MiB jika memori cukup tersedia dan tidak ada swap non-zRAM yang aktif; unduhan besar dapat menghabiskannya. `/var/lib/apt/lists` dan status dpkg tetap persisten. | `apt-cache=volatile` |
+| `browser-cache` atau `live-config.browser-cache` | Setiap boot, dengan `perch` | `persistent` (default) atau `volatile` untuk cache browser-native standar. Setelah pengguna live selesai, beberapa `~/.cache` subdirektori menggunakan tmpfs bersama 512 MiB, dan cache disk Firefox dinonaktifkan melalui kebijakan sistem terkelola jika tidak ada file kebijakan Firefox lain yang tersedia. Profil dan cache aplikasi lain yang tidak terkait tetap persisten. | `browser-cache=volatile` |
+
+Ketiga parameter storage-policy diproses oleh `minios-boot` sebelum sistem init normal, **bukan** oleh pemilih persistensi awal. Parameter ini tidak mengaktifkan `perch` dan hanya berlaku setelah aktivasi persistensi yang berhasil. Initrd yang kompatibel akan menampilkan `perch-storage-v1` pada `/run/initramfs/etc/minios-initramfs-storage`. Konfigurator dan `config.conf` menyediakan pilihan yang sama; lihat [Performa](Performance-id#reduce-cache-and-log-writes-with-perch) untuk batasan, prioritas, dan catatan pemasangan browser.

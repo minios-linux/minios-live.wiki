@@ -1,12 +1,12 @@
-<a id="using-the-dd-command"></a>
-# Verwendung des Befehls `dd`
+<a id="dd"></a>
+# dd
 
-`dd` ist ein vielseitiges Kommandozeilen-Tool zum bitgenauen Kopieren von Daten zwischen Dateien und Geräten. Am häufigsten wird es zum Schreiben von ISO-Abbildern auf USB-Sticks, zur Erstellung von Backups und zur Datenwiederherstellung eingesetzt.
+`dd` ist ein vielseitiges Kommandozeilen-Tool zum bitgenauen Kopieren von Daten zwischen Dateien und Geräten. Am häufigsten wird es verwendet, um ISO-Abbilder auf USB-Sticks zu schreiben, Backups zu erstellen und zur Datenwiederherstellung.
 
 <a id="important"></a>
 ## Wichtig
 
-⚠️ **Warnung:** Eine falsche Laufwerksauswahl führt zu Datenverlust! Überprüfen Sie immer das ausgewählte Laufwerk und sichern Sie wichtige Daten.
+**Warnung:** Eine falsche Auswahl des Geräts führt zu Datenverlust! Überprüfen Sie immer das ausgewählte Laufwerk und sichern Sie wichtige Daten.
 
 <a id="drive-requirements"></a>
 ## Laufwerksanforderungen
@@ -14,7 +14,7 @@
 <a id="drive-size"></a>
 ### Laufwerksgröße
 
-Siehe [Hardware-Kompatibilitätsleitfaden](Hardware-Compatibility-de#system-requirements) für detaillierte Systemanforderungen und Laufwerksgrößen.
+Siehe [Hardware-Kompatibilitätsleitfaden](Hardware-Compatibility-de) für detaillierte Systemanforderungen und Laufwerksgrößen.
 
 <a id="preparation"></a>
 ## Vorbereitung
@@ -40,23 +40,13 @@ sudo dd if=MiniOS.iso of=/dev/sdX bs=4M status=progress conv=fsync
 sudo dd if=MiniOS.iso of=/dev/diskX bs=4m
 ```
 
-**Ersetzen Sie:**
+**Ersetzen:**
 - `MiniOS.iso` – Pfad zu Ihrer ISO-Datei
-- `/dev/sdX` – Ihr USB-Stick (z. B. `/dev/sdb`)
+- `/dev/sdX` – Ihr USB-Laufwerk (z. B. `/dev/sdb`)
 
-<a id="automatic-change-persistence"></a>
-## Automatische Änderungspersistenz
+<a id="result-and-persistence"></a>
+## Ergebnis und Persistenz
 
-Beim ersten Start prüft MiniOS den Dateisystemtyp des Laufwerks und wählt den optimalen Persistenzmodus für Änderungen. Wenn freier Speicherplatz vorhanden ist, erstellt das System automatisch eine ext4-Partition für maximale Performance.
+`dd` führt ein Raw-Image-Write durch: Es kopiert das ISO-Layout auf das gesamte Zielgerät. Es erstellt keine ext4-Partition im ungenutzten Speicherplatz, richtet keine Persistenz-Sitzung ein und führt keine MiniOS-Installationsprogramm-Bereitstellung durch.
 
-<a id="parameter-configuration-for-advanced-users"></a>
-### Parameterkonfiguration (für fortgeschrittene Nutzer)
-
-Für eine präzise Persistenzkonfiguration können Boot-Parameter verwendet werden:
-
-- `perchmode=native` – Direktes Speichern auf Partition (Standard, am schnellsten)
-- `perchmode=dynfilefs` – Dynamisch erweiterbare Datei
-- `perchmode=raw` – Datei mit fester Größe
-- `perchsize=8000` – Speicherplatzgröße für Daten in MB bei Image-Dateien
-
-Details unter [Boot-Parameter](Boot-Parameters-de).
+Persistenz wird nur aktiviert, wenn ein Boot-Eintrag oder eine Kernel-Befehlszeile dies anfordert, und es wird weiterhin ein geeignetes beschreibbares Speichermedium benötigt. Siehe [Boot-Modi](Boot-Modes-de) und [Initrd-Persistenz](Persistence-Internals-de), bevor Sie sich auf gespeicherte Änderungen verlassen.

@@ -1,251 +1,104 @@
-<a id="getting-started-with-minios"></a>
-# Memulai MiniOS 🌟
+<a id="quick-start"></a>
+# Mulai Cepat
 
-Selamat datang di MiniOS, tempat fleksibilitas dan portabilitas Linux bertemu dengan kemudahan dan kenyamanan penggunaan. Jika Anda baru mengenal MiniOS, panduan lengkap ini akan membantu Anda memulai dan memaksimalkan sistem operasi Anda.
+Panduan ini membawa Anda dari mengunduh image MiniOS hingga sistem siap digunakan. Panduan ini hanya membahas keputusan yang diperlukan untuk memulai pertama kali; panduan terkait menjelaskan setiap topik secara detail.
 
-<a id="step-1-choose-the-right-minios-edition"></a>
-## Langkah 1: Pilih Edisi MiniOS yang Tepat 📦
+<a id="1-download-minios"></a>
+## 1. Unduh MiniOS
 
-MiniOS menawarkan tiga edisi utama, masing-masing disesuaikan untuk kebutuhan spesifik:
+Pilih edisi yang paling sesuai dengan kebutuhan Anda:
 
-- **🚀 Standar** - Andal untuk tugas komputasi harian
-- **🧰 Toolbox** - Toolkit untuk power user dengan utilitas sistem lanjutan
-- **⚡ Ultra** - Paket lengkap dengan seluruh fitur
+| Edisi | Paling cocok untuk |
+|---|---|
+| **Standard** | **Direkomendasikan untuk sebagian besar pengguna dan pengalaman pertama MiniOS.** Sistem minimal dengan fungsionalitas dasar dan desktop Xfce yang ringkas serta efisien untuk komputasi sehari-hari. |
+| **Toolbox** | Edisi administrasi sistem dan diagnostik untuk pekerjaan IT profesional dan pemulihan sistem. Termasuk Standard ditambah alat administrasi, pemulihan, jaringan, pengujian perangkat keras, backup, dan akses jarak jauh. |
+| **Ultra** | Desktop lengkap dengan berbagai aplikasi dan alat profesional untuk kreativitas dan pengembangan. Termasuk Toolbox serta aplikasi perkantoran, grafis, video, audio, 3D, pengembangan, dan perangkat lunak container. |
+| **Flux** | Edisi Fluxbox yang sangat ringan untuk penggunaan sumber daya minimal dan perangkat keras lama. Memiliki set aplikasi yang lebih sedikit dan fitur desktop yang lebih terbatas dibandingkan Standard. **Tidak direkomendasikan untuk pemula.** |
 
-Untuk deskripsi detail fitur dan perangkat lunak yang disertakan di setiap edisi, lihat [Tentang MiniOS](About-MiniOS-id).
+Ketersediaan paket dan desktop yang tepat tergantung pada rilis. Lihat [Tentang MiniOS](About-MiniOS-id) untuk model edisi dan [Paket dan edisi](Package-and-Edition-Contents-id) untuk daftar paket yang dikelola.
 
-**Opsi Unduhan:**
-- **Situs Resmi**: [minios.dev](https://minios.dev) - Tinjauan lengkap edisi dan unduhan langsung
-- **GitHub Releases**: [Rilis terbaru](https://github.com/minios-linux/minios-live/releases) - Semua versi dan catatan rilis
+Unduh file ISO dari [situs web MiniOS](https://minios.dev), halaman resmi [GitHub Releases](https://github.com/minios-linux/minios-live/releases), atau [SourceForge](https://sourceforge.net/projects/minios-linux/).
 
-Untuk rincian paket yang termasuk di setiap edisi, lihat [Daftar Paket](Packages-id).
+<a id="2-verify-the-download"></a>
+## 2. Verifikasi unduhan
 
-<a id="step-2-create-a-bootable-usb-drive"></a>
-## Langkah 2: Buat USB Bootable 🔌
+Verifikasi file ISO sebelum menginstalnya. Rilis MiniOS menyediakan file `.iso.sha256` yang sesuai; lihat [Memverifikasi unduhan](Verifying-Downloads-id) untuk perintah di Linux, macOS, dan Windows.
 
-**Metode Instalasi yang Direkomendasikan:**
+<a id="3-install-minios"></a>
+## 3. Instal MiniOS
 
-<a id="windows"></a>
-### 🖥️ **Windows**
+Untuk MiniOS, menulis sistem ke media yang dapat dilepas sudah merupakan metode instalasi: perangkat yang dihasilkan akan menjadi sistem MiniOS yang dapat di-boot.
 
-- **[Rufus](Rufus-id)** ⭐ - Sederhana dan andal
-- **[Balena Etcher](Balena-Etcher-id)** ⭐ - GUI lintas platform
-- **[Ventoy](Ventoy-id)** ⭐ - Dukungan multi-boot
+Pilih metode berdasarkan hasil yang Anda inginkan dari perangkat tersebut:
 
-<a id="linux"></a>
-### 🐧 **Linux**
+| Yang Anda inginkan | Metode | Hasil |
+|---|---|---|
+| USB drive normal yang juga dapat boot MiniOS | [Rufus](Rufus-id) dalam mode ISO normal atau [Instalasi berbasis file](Manual-File-Based-Installation-id) | File MiniOS dan bootloader berada di filesystem normal, sehingga drive tetap bisa digunakan untuk file biasa |
+| MiniOS bersama ISO image lain | [Ventoy](Ventoy-id) | Ventoy tetap memiliki partisi data normal, mendukung multiboot, dan MiniOS mendukung sesi persisten pada tata letak ini |
+| Instalasi MiniOS portabel yang terkelola | [Penginstal MiniOS](MiniOS-Installer-id) dalam mode **Live** | Membuat instalasi MiniOS modular dan dapat mengonfigurasi penyimpanan persisten |
+| Salinan blok demi blok yang persis dari ISO | [Rufus](Rufus-id) dalam mode DD, [Balena Etcher](Balena-Etcher-id), [Utilitas Disk](Drive-Utility-id), atau [`dd`](dd-id) | Mereproduksi tata letak blok ISO; sederhana dan dapat diprediksi, tetapi perangkat tidak lagi berfungsi seperti flash drive umum |
 
-- **[Perintah dd](dd-id)** ⭐ - Alat command-line yang cepat
-- **[Balena Etcher](Balena-Etcher-id)** ⭐ - GUI yang ramah pengguna
+Untuk drive portabel yang juga ingin Anda gunakan untuk penyimpanan file biasa, sebaiknya gunakan Rufus dalam mode ISO, instalasi berbasis file, Ventoy, atau instalasi Live yang sesuai yang dibuat oleh Penginstal MiniOS. Penulisan image mentah berguna jika Anda membutuhkan salinan persis dari image yang dipublikasikan dibandingkan menggunakan perangkat sebagai penyimpanan umum.
 
-<a id="macos"></a>
-### 🍎 **macOS**
+::: danger Periksa perangkat target
+Kebanyakan metode instalasi akan menimpa sebagian atau seluruh data pada perangkat yang dipilih.
+Cadangkan data penting dan pastikan model serta kapasitas perangkat sebelum memulai.
+:::
 
-- **[Balena Etcher](Balena-Etcher-id)** ⭐ - GUI mudah digunakan
-- **[Perintah dd](dd-id)** ⭐ - Alat terminal bawaan
+Lihat [Menginstal MiniOS](Installation-Methods-id) untuk perbedaan antara penulisan image mentah, Ventoy, tata letak berbasis file, dan Penginstal MiniOS.
 
-<a id="from-minios"></a>
-### 🏠 **Dari MiniOS**
+<a id="4-start-minios-for-the-first-time"></a>
+## 4. Jalankan MiniOS untuk pertama kali
 
-- **[MiniOS Installer](MiniOS-Installer-id)** - Alat grafis bawaan
+1. Restart komputer dengan perangkat MiniOS terpasang.
+2. Buka menu boot firmware komputer dan pilih perangkat tersebut.
+3. Biarkan entri default **Start MiniOS** tetap terpilih dan mulai sistem.
+4. Pastikan grafis, keyboard, jaringan, dan perangkat penyimpanan yang Anda butuhkan berfungsi dengan baik.
 
-**Metode tambahan:** [UNetbootin](UNetbootin-id), [Drive Utility](Drive-Utility-id), [Metode Original](Original-Method-id)
+**Start MiniOS** adalah mode boot default normal. Mode ini menggunakan pemilihan persistensi otomatis: MiniOS mencoba melanjutkan sesi default yang kompatibel dan, jika tidak ada sesi yang dapat digunakan, dapat membuat sesi baru jika tersedia media penyimpanan yang dapat ditulis. Jika persistensi tidak dapat diaktifkan, MiniOS akan melanjutkan dengan layer sementara yang dapat ditulis dan memberi tahu bahwa perubahan tidak akan disimpan.
 
-<a id="drive-size-requirements"></a>
-### Kebutuhan Ukuran Drive
+Artinya, boot pertama kali secara normal tidak mengharuskan Anda membuat sesi terlebih dahulu. Pilih **Start tanpa menyimpan** hanya jika Anda memang menginginkan boot sementara yang bersih tanpa membuka atau membuat sesi persisten.
 
-- **Standar (787 MB)**: minimum 2 GB
-- **Toolbox (1,2 GB)**: minimum 4 GB
-- **Ultra (1,7 GB)**: minimum 4 GB
-- **Ukuran yang disarankan**: 8 GB atau lebih besar untuk penggunaan nyaman dengan persistensi perubahan
+Lihat [Mode boot](Boot-Modes-id) untuk pilihan startup lainnya. Jika perangkat tidak bisa boot atau perangkat keras penting tidak berfungsi, lihat [Kompatibilitas perangkat keras](Hardware-Compatibility-id) dan [Pemecahan masalah](Troubleshooting-id).
 
-**Catatan Penting:**
-- Setiap tautan di atas menyediakan instruksi langkah demi langkah yang detail
-- Metode yang direkomendasikan (⭐) telah diuji untuk keandalan dan kemudahan penggunaan
-- Pilih metode yang paling sesuai dengan sistem operasi dan tingkat pengalaman Anda
+<a id="5-choose-another-session-behavior-when-needed"></a>
+## 5. Pilih perilaku sesi lain jika diperlukan
 
-<a id="step-3-boot-and-explore"></a>
-## Langkah 3: Boot dan Jelajahi 🖥️
+Untuk penggunaan portabel normal, tetap gunakan entri **Mulai MiniOS** secara default. Pilih mode lain hanya jika Anda memerlukan hasil yang berbeda:
 
-Setelah boot dari USB, jelajahi lingkungan desktop MiniOS:
+| Pilihan boot | Gunakan saat | Hasil |
+|---|---|---|
+| **Mulai MiniOS** (default) | Penggunaan portabel normal | Secara otomatis melanjutkan sesi default yang kompatibel atau membuat sesi baru jika didukung |
+| **Mulai sesi baru** | Anda ingin ruang kerja tambahan yang terpisah | Membuat sesi persisten tambahan dengan nomor urut dan menjaga sesi yang ada tetap utuh |
+| **Pilih sesi tersimpan** | Anda ingin memilih salah satu dari beberapa ruang kerja yang sudah ada | Memungkinkan Anda memilih sesi yang sudah ada secara interaktif |
+| **Mulai tanpa menyimpan** | Anda ingin boot sementara yang bersih tanpa persistensi | Menggunakan lapisan tulis sementara di RAM |
+| **Jalankan dari RAM** | Anda ingin menyalin MiniOS ke RAM untuk boot ini | Berjalan dari salinan RAM; perlakukan perubahan sebagai sementara |
 
-**Fitur utama yang bisa ditemukan**:
-- Menu aplikasi (panel kiri bawah)
-- Pengaturan dan preferensi sistem
-- Manajer file (Thunar)
-- Aplikasi pra-instal (browser, office suite, utilitas)
-- Opsi kustomisasi desktop
+Persistensi otomatis tetap membutuhkan media penyimpanan yang dapat ditulis. Penulisan ISO mentah tidak secara otomatis menyiapkan penyimpanan persisten. Instalasi berbasis file, tata letak Ventoy, dan instalasi Live yang dibuat oleh [Penginstal MiniOS](MiniOS-Installer-id) dapat menyediakan tata letak yang dapat ditulis untuk penggunaan MiniOS persisten. Sesi yang ada dapat diperiksa dan dikelola dengan [Manajemen sesi](Sessions-and-Persistence-id).
 
-Lingkungan desktop default adalah XFCE, menawarkan keseimbangan antara fitur dan performa.
+Sebelum mengandalkan persistensi, reboot sekali dan pastikan MiniOS melaporkan sesi yang diharapkan aktif dan perubahan uji bertahan setelah reboot.
 
-<a id="step-4-system-configuration"></a>
-## Langkah 4: Konfigurasi Sistem 🌐
+<a id="6-preconfigure-minios"></a>
+## 6. Prakonfigurasi MiniOS
 
-**Atur bahasa sistem, keyboard, zona waktu, dan preferensi lainnya:**
+Sebagian besar alat konfigurasi khusus MiniOS menyiapkan pengaturan untuk boot berikutnya atau sesi baru, bukan langsung mengubah desktop yang sedang berjalan.
 
-<a id="using-minios-configurator-recommended"></a>
-### 🔧 **Menggunakan MiniOS Configurator** (Direkomendasikan)
+Gunakan **Konfigurator MiniOS** untuk prakonfigurasi ini: lokal, zona waktu, keyboard, hostname, layanan, default akun, kebijakan keamanan, dan pengaturan startup MiniOS lainnya. Buka dari menu aplikasi atau jalankan:
 
-**Akses:** Menu Aplikasi → Sistem → Konfigurasi MiniOS
-
-**Pengaturan utama yang dapat Anda atur:**
-- **🌍 Bahasa & Locale**: Atur bahasa sistem (misal: `en_US.UTF-8`, `ru_RU.UTF-8`, `pt_BR.UTF-8`)
-- **⏰ Zona Waktu**: Atur zona waktu Anda (misal: `Europe/Berlin`, `America/New_York`, `Asia/Tokyo`)
-- **⌨️ Keyboard**: Atur layout dan opsi pengalihan (misal: `us,ru` dengan toggle `Alt+Shift`)
-- **👤 Pengaturan Pengguna**: Ubah username, nama lengkap, dan grup pengguna
-- **🔐 Kata Sandi**: Atur kata sandi aman untuk akun user dan root
-- **🖥️ Sistem**: Atur hostname, aktif/nonaktifkan layanan
-- **🔧 Lanjutan**: Opsi boot dan perilaku sistem
-
-**Cara menggunakan:**
-1. Buka MiniOS Configurator dari menu sistem
-2. Navigasi melalui tab untuk mengatur berbagai aspek
-3. Simpan perubahan Anda
-4. **Reboot untuk menerapkan perubahan** - pengaturan berlaku setelah restart dan bertahan di reboot berikutnya
-
-**Catatan teknis:** MiniOS Configurator akan memodifikasi `/etc/live/config.conf`, yaitu file konfigurasi utama MiniOS yang mengatur perilaku sistem saat boot. Untuk informasi detail tentang parameter konfigurasi dan perilakunya, lihat panduan [Configuration File](Configuration-File-id).
-
-<a id="alternative-command-line-configuration"></a>
-### 💻 **Alternatif: Konfigurasi Command Line**
-
-**Perubahan langsung (diterapkan saat itu juga):**
 ```bash
-<a id="set-system-locale-for-current-session"></a>
-# Set system locale for current session
-sudo localectl set-locale LANG=en_US.UTF-8
-
-<a id="set-keyboard-layout-with-switching"></a>
-# Set keyboard layout with switching
-sudo localectl set-x11-keymap us,ru pc105 ,dvorak grp:alt_shift_toggle
-
-<a id="set-timezone"></a>
-# Set timezone
-sudo timedatectl set-timezone Europe/Berlin
-
-<a id="change-user-password"></a>
-# Change user password
-passwd live
+minios-configurator
 ```
 
-**Agar perubahan bertahan setelah reboot:** Gunakan MiniOS Configurator atau edit langsung `/etc/live/config.conf`.
+Gunakan desktop standar dan alat Linux untuk pengaturan runtime biasa seperti koneksi jaringan, audio, konfigurasi tampilan, dan preferensi aplikasi.
+Beberapa pengaturan Konfigurator MiniOS akan diterapkan pada boot berikutnya, sedangkan pengaturan akun dan keamanan mungkin hanya digunakan saat sesi baru dibuat. Lihat [Konfigurator MiniOS](Preconfiguring-MiniOS-id) untuk perilaku detailnya.
 
-<a id="additional-configuration-options"></a>
-### 📋 **Opsi Konfigurasi Lainnya**
+<a id="next-steps"></a>
+## Langkah selanjutnya
 
-- **Edit file langsung**: Edit `/etc/live/config.conf` secara manual untuk pengguna tingkat lanjut
-- **Setup saat boot**: Gunakan [Boot Parameters](Boot-Parameters-id) untuk mengatur sistem sebelum mulai
-- **Panduan file konfigurasi**: Lihat [Configuration File](Configuration-File-id) untuk referensi config.conf secara detail
-- **Pra-instalasi**: Konfigurasi sebelum instalasi dengan [MiniOS Installer](MiniOS-Installer-id)
+Setelah MiniOS berhasil boot dan menyimpan status yang Anda butuhkan:
 
-**Penting:** Perubahan pada `/etc/live/config.conf` (melalui MiniOS Configurator atau edit manual) memerlukan reboot agar berlaku. Alat command line seperti `localectl` dan `timedatectl` akan langsung menerapkan perubahan, namun bisa jadi tidak bertahan setelah reboot tanpa konfigurasi yang tepat.
-
-<a id="step-5-software-installation"></a>
-## Langkah 5: Instalasi Perangkat Lunak 🔄
-
-MiniOS menyediakan beberapa cara untuk menginstal perangkat lunak:
-
-<a id="apt-package-manager"></a>
-### 📦 **APT Package Manager**
-
-Manajemen paket Debian dasar - gunakan `man apt` untuk referensi perintah secara detail.
-
-<a id="module-system"></a>
-### 🔄 **Sistem Modul**
-
-Modul SquashFS lanjutan untuk perangkat lunak yang persisten - lihat panduan [Membuat Modul](Creating-Modules-id).
-
-**Perbedaan utama:** Instalasi APT membutuhkan persistensi agar bertahan setelah reboot, sedangkan modul otomatis persisten.
-
-<a id="step-6-data-persistence"></a>
-## Langkah 6: Persistensi Data 💾
-
-**Kabar baik:** MiniOS secara otomatis mengatur persistensi data saat instalasi! File, pengaturan, dan instalasi perangkat lunak Anda akan otomatis tersimpan.
-
-<a id="how-it-works"></a>
-### Cara Kerjanya
-
-- **Setup Otomatis**: Semua metode instalasi secara otomatis membuat persistensi
-- **Deteksi Cerdas**: Sistem memilih mode persistensi optimal sesuai filesystem drive Anda
-- **Portabel**: Data Anda ikut berpindah bersama USB drive
-
-<a id="advanced-configuration"></a>
-### Konfigurasi Lanjutan
-
-Untuk pengaturan persistensi kustom, lihat panduan [Configuration File](Configuration-File-id) dan referensi [Boot Parameters](Boot-Parameters-id) secara detail.
-
-<a id="step-7-security-setup"></a>
-## Langkah 7: Pengaturan Keamanan 🔐
-
-<a id="default-accounts"></a>
-### 👤 **Akun Default**
-
-- **User**: `live` / `evil`
-- **Root**: `root` / `toor`
-
-<a id="important-security-steps"></a>
-### 🔒 **Langkah Keamanan Penting**
-
-1. **Segera ganti kata sandi** - Kredensial default sudah diketahui publik
-2. **Gunakan kata sandi yang kuat dan unik** untuk semua akun
-
-<a id="password-configuration-methods"></a>
-### Metode Konfigurasi Kata Sandi
-
-- **🔧 Direkomendasikan**: Gunakan **MiniOS Configurator** (Menu Aplikasi → Sistem → Konfigurasi MiniOS → tab User)
-- **💻 Command Line**: `passwd live` dan `sudo passwd root`
-- **📋 Lanjutan**: Lihat panduan [Security Hardening](Security-Hardening-id) untuk pengaturan keamanan detail
-
-⚠️ **Jangan pernah gunakan kredensial default pada sistem yang terhubung jaringan!**
-
-<a id="step-8-customization-advanced-topics"></a>
-## Langkah 8: Kustomisasi & Topik Lanjutan 🛠️
-
-<a id="basic-customization"></a>
-### 🎨 **Kustomisasi Dasar**
-
-- Tema desktop dan wallpaper melalui Pengaturan
-- Tata letak panel dan preferensi aplikasi
-- Pintasan keyboard dan pengaturan sistem
-
-<a id="advanced-configuration-1"></a>
-### 🚀 **Konfigurasi Lanjutan**
-
-- **Boot Parameters**: [Referensi lengkap](Boot-Parameters-id) untuk tuning sistem
-- **Performa**: [Panduan optimasi](Performance-Optimization-id) untuk kecepatan lebih baik
-- **Hardware**: [Panduan kompatibilitas](Hardware-Compatibility-id) untuk dukungan perangkat
-
-<a id="power-user-features"></a>
-### 🔧 **Fitur Power User**
-
-- **Custom Builds**: [Membangun MiniOS](Building-MiniOS-id) dari source
-- **Pembuatan Modul**: Pengembangan [modul lanjutan](Creating-Modules-id)
-- **Rebuild ISO**: [Merepak sistem live](Rebuilding-ISO-id) menjadi ISO bootable
-- **Update Kernel**: Panduan [manajemen kernel](Kernel-Management-id)
-
-<a id="getting-help-community-resources"></a>
-## Bantuan & Sumber Daya Komunitas 💬
-
-<a id="documentation"></a>
-### 📚 **Dokumentasi**
-
-- **Situs Resmi**: [minios.dev](https://minios.dev) - Berita terbaru dan unduhan
-- **Semua Panduan**: Tersedia di koleksi dokumentasi ini
-
-<a id="support-issues"></a>
-### 🐛 **Dukungan & Masalah**
-
-- **Laporan Bug**: [GitHub Issues](https://github.com/minios-linux/minios-live/issues)
-- **Source Code**: [GitHub Repository](https://github.com/minios-linux/minios-live)
-
-<a id="learning-more"></a>
-### 📖 **Belajar Lebih Lanjut**
-
-- **Dokumentasi Debian**: [www.debian.org/doc](https://www.debian.org/doc/) - Karena MiniOS berbasis Debian
-- **Dasar Linux**: Tutorial Linux umum berlaku untuk MiniOS
-
-<a id="welcome-to-minios"></a>
-## Selamat Datang di MiniOS! 🎉
-
-Sekarang Anda sudah memiliki semua yang dibutuhkan untuk mulai menggunakan MiniOS. Sistem ini menggabungkan kekuatan Linux dengan portabilitas yang praktis - sempurna untuk pemulihan sistem, komputasi portabel, atau penggunaan harian.
-
-**Langkah selanjutnya:** Pilih edisi Anda, buat USB drive, dan mulai eksplorasi! 🚀
+- [Aplikasi dan alat MiniOS](MiniOS-Applications-id) — lihat utilitas khusus MiniOS yang tersedia di sistem.
+- [Konfigurasi jaringan](Networking-id) — gunakan NetworkManager seperti biasa atau siapkan prakonfigurasi kabel MiniOS.
+- [Toko Aplikasi MiniOS](Installing-Software-id) — instal aplikasi dari katalog MiniOS.
+- [Manajer Modul](Managing-Modules-id) — periksa dan kelola modul MiniOS.
+- [Backup dan pemulihan](Backing-Up-MiniOS-id) — lindungi sistem yang ingin Anda gunakan terus-menerus.

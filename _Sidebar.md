@@ -11,12 +11,12 @@
   - [ru](Home-ru)
 
 ## English
-**📂 Getting started**
+**📋 Getting started**
   - [Quick start](Quick-Start)
   - [About MiniOS](About-MiniOS)
   - [Hardware compatibility](Hardware-Compatibility)
 
-**📂 Installing MiniOS**
+**🚀 Installing MiniOS**
   - [Installation methods](Installation-Methods)
   - [Verifying downloads](Verifying-Downloads)
   - Installation tools
@@ -28,21 +28,21 @@
   - [Manual file-based installation](Manual-File-Based-Installation)
   - [MiniOS Installer](MiniOS-Installer)
 
-**📂 Using MiniOS**
+**🖥️ Using MiniOS**
   - [Boot modes](Boot-Modes)
   - [Sessions and persistence](Sessions-and-Persistence)
   - [MiniOS applications](MiniOS-Applications)
   - [Networking](Networking)
   - [Installing software](Installing-Software)
 
-**📂 Preparing and customizing MiniOS**
+**⚙️ Preparing and customizing MiniOS**
   - [Preconfiguring MiniOS](Preconfiguring-MiniOS)
   - [Managing modules](Managing-Modules)
   - [Managing kernels](Managing-Kernels)
   - [Creating custom MiniOS images](Creating-Custom-MiniOS-Images)
   - [Customizing the boot menu](Customizing-the-Boot-Menu)
 
-**📂 Maintenance and recovery**
+**🛡️ Maintenance and recovery**
   - [Updating MiniOS](Updating-MiniOS)
   - [Backing up MiniOS](Backing-Up-MiniOS)
   - [Troubleshooting](Troubleshooting)
@@ -50,7 +50,7 @@
   - [Performance](Performance)
   - [Virtualization](Virtualization)
 
-**📂 Reference**
+**📖 Reference**
   - [System architecture](System-Architecture)
   - Boot process
     - [System discovery](System-Discovery)
@@ -68,12 +68,12 @@
   - [CondinAPT](CondinAPT)
 
 ## de
-**📂 Erste Schritte**
+**📋 Erste Schritte**
   - [Schnellstart](Quick-Start-de)
   - [Über MiniOS](About-MiniOS-de)
   - [Hardware-Kompatibilität](Hardware-Compatibility-de)
 
-**📂 MiniOS installieren**
+**🚀 MiniOS installieren**
   - [Installationsmethoden](Installation-Methods-de)
   - [Downloads verifizieren](Verifying-Downloads-de)
   - Installationswerkzeuge
@@ -85,21 +85,21 @@
   - [Manuelle dateibasierte Installation](Manual-File-Based-Installation-de)
   - [MiniOS-Installationsprogramm](MiniOS-Installer-de)
 
-**📂 MiniOS verwenden**
+**🖥️ MiniOS verwenden**
   - [Startmodi](Boot-Modes-de)
   - [Sitzungen und Persistenz](Sessions-and-Persistence-de)
   - [MiniOS-Anwendungen](MiniOS-Applications-de)
   - [Netzwerk](Networking-de)
   - [Software installieren](Installing-Software-de)
 
-**📂 MiniOS vorbereiten und anpassen**
+**⚙️ MiniOS vorbereiten und anpassen**
   - [MiniOS vorkonfigurieren](Preconfiguring-MiniOS-de)
   - [Module verwalten](Managing-Modules-de)
   - [Kernel verwalten](Managing-Kernels-de)
   - [Eigene MiniOS-Images erstellen](Creating-Custom-MiniOS-Images-de)
   - [Startmenü anpassen](Customizing-the-Boot-Menu-de)
 
-**📂 Wartung und Wiederherstellung**
+**🛡️ Wartung und Wiederherstellung**
   - [MiniOS aktualisieren](Updating-MiniOS-de)
   - [MiniOS sichern](Backing-Up-MiniOS-de)
   - [Fehlerbehebung](Troubleshooting-de)
@@ -107,7 +107,7 @@
   - [Leistung](Performance-de)
   - [Virtualisierung](Virtualization-de)
 
-**📂 Referenz**
+**📖 Referenz**
   - [Systemarchitektur](System-Architecture-de)
   - Startvorgang
     - [Systemerkennung](System-Discovery-de)
@@ -125,12 +125,12 @@
   - [CondinAPT](CondinAPT-de)
 
 ## es
-**📂 Primeros pasos**
+**📋 Primeros pasos**
   - [Inicio rápido](Quick-Start-es)
   - [Acerca de MiniOS](About-MiniOS-es)
   - [Compatibilidad de hardware](Hardware-Compatibility-es)
 
-**📂 Instalando MiniOS**
+**🚀 Instalando MiniOS**
   - [Métodos de instalación](Installation-Methods-es)
   - [Verificación de descargas](Verifying-Downloads-es)
   - Herramientas de instalación
@@ -142,21 +142,21 @@
   - [Instalación manual basada en archivos](Manual-File-Based-Installation-es)
   - [Instalador de MiniOS](MiniOS-Installer-es)
 
-**📂 Usar MiniOS**
+**🖥️ Usar MiniOS**
   - [Modos de arranque](Boot-Modes-es)
   - [Sesiones y persistencia](Sessions-and-Persistence-es)
   - [Aplicaciones de MiniOS](MiniOS-Applications-es)
   - [Redes](Networking-es)
   - [Instalación de software](Installing-Software-es)
 
-**📂 Preparar y personalizar MiniOS**
+**⚙️ Preparar y personalizar MiniOS**
   - [Preconfiguración de MiniOS](Preconfiguring-MiniOS-es)
   - [Gestión de módulos](Managing-Modules-es)
   - [Gestión de kernels](Managing-Kernels-es)
   - [Creación de imágenes personalizadas de MiniOS](Creating-Custom-MiniOS-Images-es)
   - [Personalizar el menú de arranque](Customizing-the-Boot-Menu-es)
 
-**📂 Mantenimiento y recuperación**
+**🛡️ Mantenimiento y recuperación**
   - [Actualizar MiniOS](Updating-MiniOS-es)
   - [Copia de seguridad de MiniOS](Backing-Up-MiniOS-es)
   - [Solución de problemas](Troubleshooting-es)
@@ -164,7 +164,7 @@
   - [Rendimiento](Performance-es)
   - [Virtualización](Virtualization-es)
 
-**📂 Referencia**
+**📖 Referencia**
   - [Arquitectura del sistema](System-Architecture-es)
   - Proceso de arranque
     - [Descubrimiento del sistema](System-Discovery-es)
@@ -182,12 +182,12 @@
   - [CondinAPT](CondinAPT-es)
 
 ## fr
-**📂 Premiers pas**
+**📋 Premiers pas**
   - [Démarrage rapide](Quick-Start-fr)
   - [À propos de MiniOS](About-MiniOS-fr)
   - [Compatibilité matérielle](Hardware-Compatibility-fr)
 
-**📂 Installation de MiniOS**
+**🚀 Installation de MiniOS**
   - [Méthodes d'installation](Installation-Methods-fr)
   - [Vérification des téléchargements](Verifying-Downloads-fr)
   - Outils d'installation
@@ -199,21 +199,21 @@
   - [Installation manuelle basée sur les fichiers](Manual-File-Based-Installation-fr)
   - [Programme d’installation MiniOS](MiniOS-Installer-fr)
 
-**📂 Utiliser MiniOS**
+**🖥️ Utiliser MiniOS**
   - [Modes de démarrage](Boot-Modes-fr)
   - [Sessions et persistance](Sessions-and-Persistence-fr)
   - [Applications MiniOS](MiniOS-Applications-fr)
   - [Réseau](Networking-fr)
   - [Installation de logiciels](Installing-Software-fr)
 
-**📂 Préparer et personnaliser MiniOS**
+**⚙️ Préparer et personnaliser MiniOS**
   - [Préconfiguration de MiniOS](Preconfiguring-MiniOS-fr)
   - [Gestion des modules](Managing-Modules-fr)
   - [Gestion des noyaux](Managing-Kernels-fr)
   - [Créer des images MiniOS personnalisées](Creating-Custom-MiniOS-Images-fr)
   - [Personnaliser le menu de démarrage](Customizing-the-Boot-Menu-fr)
 
-**📂 Maintenance et récupération**
+**🛡️ Maintenance et récupération**
   - [Mise à jour de MiniOS](Updating-MiniOS-fr)
   - [Sauvegarder MiniOS](Backing-Up-MiniOS-fr)
   - [Dépannage](Troubleshooting-fr)
@@ -221,7 +221,7 @@
   - [Performance](Performance-fr)
   - [Virtualisation](Virtualization-fr)
 
-**📂 Référence**
+**📖 Référence**
   - [Architecture du système](System-Architecture-fr)
   - Processus de démarrage
     - [Découverte du système](System-Discovery-fr)
@@ -239,12 +239,12 @@
   - [CondinAPT](CondinAPT-fr)
 
 ## id
-**📂 Memulai**
+**📋 Memulai**
   - [Mulai cepat](Quick-Start-id)
   - [Tentang MiniOS](About-MiniOS-id)
   - [Kompatibilitas perangkat keras](Hardware-Compatibility-id)
 
-**📂 Menginstal MiniOS**
+**🚀 Menginstal MiniOS**
   - [Metode instalasi](Installation-Methods-id)
   - [Memverifikasi unduhan](Verifying-Downloads-id)
   - Alat instalasi
@@ -256,21 +256,21 @@
   - [Instalasi manual berbasis file](Manual-File-Based-Installation-id)
   - [Penginstal MiniOS](MiniOS-Installer-id)
 
-**📂 Menggunakan MiniOS**
+**🖥️ Menggunakan MiniOS**
   - [Mode boot](Boot-Modes-id)
   - [Sesi dan persistensi](Sessions-and-Persistence-id)
   - [Aplikasi MiniOS](MiniOS-Applications-id)
   - [Jaringan](Networking-id)
   - [Menginstal perangkat lunak](Installing-Software-id)
 
-**📂 Menyiapkan dan menyesuaikan MiniOS**
+**⚙️ Menyiapkan dan menyesuaikan MiniOS**
   - [Pra-konfigurasi MiniOS](Preconfiguring-MiniOS-id)
   - [Mengelola modul](Managing-Modules-id)
   - [Mengelola kernel](Managing-Kernels-id)
   - [Membuat citra MiniOS kustom](Creating-Custom-MiniOS-Images-id)
   - [Menyesuaikan menu boot](Customizing-the-Boot-Menu-id)
 
-**📂 Pemeliharaan dan pemulihan**
+**🛡️ Pemeliharaan dan pemulihan**
   - [Memperbarui MiniOS](Updating-MiniOS-id)
   - [Mencadangkan MiniOS](Backing-Up-MiniOS-id)
   - [Pemecahan masalah](Troubleshooting-id)
@@ -278,7 +278,7 @@
   - [Performa](Performance-id)
   - [Virtualisasi](Virtualization-id)
 
-**📂 Referensi**
+**📖 Referensi**
   - [Arsitektur sistem](System-Architecture-id)
   - Proses boot
     - [Penemuan sistem](System-Discovery-id)
@@ -296,12 +296,12 @@
   - [CondinAPT](CondinAPT-id)
 
 ## it
-**📂 Per iniziare**
+**📋 Per iniziare**
   - [Avvio rapido](Quick-Start-it)
   - [Informazioni su MiniOS](About-MiniOS-it)
   - [Compatibilità hardware](Hardware-Compatibility-it)
 
-**📂 Installazione di MiniOS**
+**🚀 Installazione di MiniOS**
   - [Metodi di installazione](Installation-Methods-it)
   - [Verifica dei download](Verifying-Downloads-it)
   - Strumenti di installazione
@@ -313,21 +313,21 @@
   - [Installazione manuale basata su file](Manual-File-Based-Installation-it)
   - [Installatore MiniOS](MiniOS-Installer-it)
 
-**📂 Usare MiniOS**
+**🖥️ Usare MiniOS**
   - [Modalità di avvio](Boot-Modes-it)
   - [Sessioni e persistenza](Sessions-and-Persistence-it)
   - [Applicazioni MiniOS](MiniOS-Applications-it)
   - [Rete](Networking-it)
   - [Installazione software](Installing-Software-it)
 
-**📂 Preparare e personalizzare MiniOS**
+**⚙️ Preparare e personalizzare MiniOS**
   - [Preconfigurazione di MiniOS](Preconfiguring-MiniOS-it)
   - [Gestione dei moduli](Managing-Modules-it)
   - [Gestione dei kernel](Managing-Kernels-it)
   - [Creazione di immagini MiniOS personalizzate](Creating-Custom-MiniOS-Images-it)
   - [Personalizzazione del menu di avvio](Customizing-the-Boot-Menu-it)
 
-**📂 Manutenzione e ripristino**
+**🛡️ Manutenzione e ripristino**
   - [Aggiornamento di MiniOS](Updating-MiniOS-it)
   - [Backup di MiniOS](Backing-Up-MiniOS-it)
   - [Risoluzione dei problemi](Troubleshooting-it)
@@ -335,7 +335,7 @@
   - [Prestazioni](Performance-it)
   - [Virtualizzazione](Virtualization-it)
 
-**📂 Riferimento**
+**📖 Riferimento**
   - [Architettura di sistema](System-Architecture-it)
   - Processo di avvio
     - [Rilevamento del sistema](System-Discovery-it)
@@ -353,12 +353,12 @@
   - [CondinAPT](CondinAPT-it)
 
 ## pt-BR
-**📂 Primeiros passos**
+**📋 Primeiros passos**
   - [Início rápido](Quick-Start-pt-BR)
   - [Sobre o MiniOS](About-MiniOS-pt-BR)
   - [Compatibilidade de hardware](Hardware-Compatibility-pt-BR)
 
-**📂 Instalando o MiniOS**
+**🚀 Instalando o MiniOS**
   - [Métodos de instalação](Installation-Methods-pt-BR)
   - [Verificando downloads](Verifying-Downloads-pt-BR)
   - Ferramentas de instalação
@@ -370,21 +370,21 @@
   - [Instalação manual baseada em arquivos](Manual-File-Based-Installation-pt-BR)
   - [Instalador do MiniOS](MiniOS-Installer-pt-BR)
 
-**📂 Usar MiniOS**
+**🖥️ Usar MiniOS**
   - [Modos de boot](Boot-Modes-pt-BR)
   - [Sessões e persistência](Sessions-and-Persistence-pt-BR)
   - [Aplicativos MiniOS](MiniOS-Applications-pt-BR)
   - [Rede](Networking-pt-BR)
   - [Instalando softwares](Installing-Software-pt-BR)
 
-**📂 Preparando e personalizando o MiniOS**
+**⚙️ Preparando e personalizando o MiniOS**
   - [Pré-configurando o MiniOS](Preconfiguring-MiniOS-pt-BR)
   - [Gerenciando módulos](Managing-Modules-pt-BR)
   - [Gerenciando kernels](Managing-Kernels-pt-BR)
   - [Criando imagens personalizadas do MiniOS](Creating-Custom-MiniOS-Images-pt-BR)
   - [Personalizando o menu de boot](Customizing-the-Boot-Menu-pt-BR)
 
-**📂 Manutenção e recuperação**
+**🛡️ Manutenção e recuperação**
   - [Atualizando o MiniOS](Updating-MiniOS-pt-BR)
   - [Fazendo backup do MiniOS](Backing-Up-MiniOS-pt-BR)
   - [Solução de problemas](Troubleshooting-pt-BR)
@@ -392,7 +392,7 @@
   - [Desempenho](Performance-pt-BR)
   - [Virtualização](Virtualization-pt-BR)
 
-**📂 Referência**
+**📖 Referência**
   - [Arquitetura do sistema](System-Architecture-pt-BR)
   - Processo de boot
     - [Descoberta do sistema](System-Discovery-pt-BR)
@@ -410,12 +410,12 @@
   - [CondinAPT](CondinAPT-pt-BR)
 
 ## ru
-**📂 Начало работы**
+**📋 Начало работы**
   - [Быстрый старт](Quick-Start-ru)
   - [О MiniOS](About-MiniOS-ru)
   - [Совместимость с оборудованием](Hardware-Compatibility-ru)
 
-**📂 Установка MiniOS**
+**🚀 Установка MiniOS**
   - [Методы установки](Installation-Methods-ru)
   - [Проверка загрузок](Verifying-Downloads-ru)
   - Инструменты установки
@@ -427,21 +427,21 @@
   - [Ручная установка на основе файлов](Manual-File-Based-Installation-ru)
   - [Установщик MiniOS](MiniOS-Installer-ru)
 
-**📂 Использование MiniOS**
+**🖥️ Использование MiniOS**
   - [Режимы загрузки](Boot-Modes-ru)
   - [Сессии и постоянство](Sessions-and-Persistence-ru)
   - [Приложения MiniOS](MiniOS-Applications-ru)
   - [Сетевые подключения](Networking-ru)
   - [Установка программ](Installing-Software-ru)
 
-**📂 Подготовка и настройка MiniOS**
+**⚙️ Подготовка и настройка MiniOS**
   - [Предварительная настройка MiniOS](Preconfiguring-MiniOS-ru)
   - [Управление модулями](Managing-Modules-ru)
   - [Управление ядрами](Managing-Kernels-ru)
   - [Создание пользовательских образов MiniOS](Creating-Custom-MiniOS-Images-ru)
   - [Настройка загрузочного меню](Customizing-the-Boot-Menu-ru)
 
-**📂 Обслуживание и восстановление**
+**🛡️ Обслуживание и восстановление**
   - [Обновление MiniOS](Updating-MiniOS-ru)
   - [Резервное копирование MiniOS](Backing-Up-MiniOS-ru)
   - [Устранение неполадок](Troubleshooting-ru)
@@ -449,7 +449,7 @@
   - [Производительность](Performance-ru)
   - [Виртуализация](Virtualization-ru)
 
-**📂 Справочник**
+**📖 Справочник**
   - [Архитектура системы](System-Architecture-ru)
   - Процесс загрузки
     - [Обнаружение системы](System-Discovery-ru)

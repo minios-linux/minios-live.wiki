@@ -1,0 +1,73 @@
+<a id="preconfiguring-minios"></a>
+# Preconfigurazione di MiniOS
+
+Il Configuratore MiniOS è un editor grafico per la configurazione live di MiniOS. Valida le modifiche e scrive la configurazione per un avvio successivo. Le scelte iniziali di cache/log vengono applicate da `minios-boot`; i restanti componenti live-config vengono eseguiti in seguito. Il salvataggio non modifica direttamente il sistema in esecuzione.
+
+<a id="start-the-configurator"></a>
+## Avvia il configuratore
+
+Apri il Configuratore MiniOS dal menu delle applicazioni oppure esegui:
+
+```bash
+minios-configurator
+```
+
+Il target predefinito è `/etc/live/config.conf`. Per modificare un altro file regolare, indica il suo percorso:
+
+```bash
+minios-configurator /path/to/config.conf
+```
+
+Il salvataggio richiede l'autenticazione PolicyKit. I collegamenti simbolici e i file di destinazione non regolari vengono rifiutati.
+
+<a id="media-and-runtime-configuration"></a>
+## Configurazione di supporti e runtime
+
+MiniOS può leggere la configurazione da due posizioni:
+
+- `minios/config.conf` e `minios/config.conf.d/*.conf` sul supporto live
+- `/etc/live/config.conf` e `/etc/live/config.conf.d/*.conf` nel filesystem root in esecuzione
+
+Il Configuratore MiniOS modifica solo il file selezionato. Se non viene specificato un percorso, modifica il file runtime `/etc/live/config.conf`; non apre direttamente il file sul supporto. MiniOS sincronizza la configurazione più recente tra il filesystem runtime e i supporti MiniOS scrivibili durante l’avvio. I supporti in sola lettura non possono ricevere modifiche runtime, e la configurazione runtime persistente può restare indipendente dalla copia sul supporto.
+
+All’avvio, MiniOS sincronizza i file sul supporto e runtime in base alla data di modifica. Per le nuove policy di storage, i successivi `config.conf.d` frammenti sovrascrivono il file principale, `LIVE_CONFIG_CMDLINE` viene dopo, e la riga di comando effettiva del kernel prevale su tutto.
+Usa `-i` per sovrapporre le impostazioni riconosciute dalla riga di comando del kernel corrente nell’editor:
+
+```bash
+minios-configurator --inherit-cmdline /etc/live/config.conf
+```
+
+Il file selezionato rimane la destinazione del salvataggio. I parametri kernel sconosciuti vengono ignorati.
+
+<a id="when-settings-apply"></a>
+## Quando si applicano le impostazioni
+
+Ogni controllo indica quando viene utilizzato. Il salvataggio non applica mai un'impostazione alla sessione corrente.
+
+<a id="applied-after-reboot"></a>
+### Applicato dopo il riavvio
+
+Hostname, lingua, fuso orario, tastiera, destinazione di avvio, selezione dei servizi, modalità modulo, gestione dei supporti delle directory utente, impostazioni di debug, esportazione log e le tre impostazioni avanzate di storage vengono lette a un avvio successivo. Riavvia dopo il salvataggio per applicarle.
+
+In **Avanzate**, **Archiviazione log di sistema**, **Cache download APT**, e **Cache browser** offrono ciascuna `persistent` (predefinito) oppure `volatile`. Le loro `volatile` scelte si applicano solo a una sessione sana e durevole `perch`. I log di `minios-boot` e `live-config` restano persistenti anche quando i log ordinari sono temporanei. Lo stato dei pacchetti APT e i profili del browser restano persistenti; solo i log e le cache selezionate vengono spostati su RAM con limiti. La configurazione del browser viene eseguita dopo la creazione dell’utente live. Il Configuratore avvisa se l’initrd in esecuzione non contiene il `perch-storage-v1` marcatore richiesto per queste impostazioni. Vedi [Prestazioni](Performance-it#reduce-cache-and-log-writes-with-perch) prima di scegliere le dimensioni di RAM per un computer con poca memoria.
+
+<a id="used-only-for-a-new-session"></a>
+### Utilizzate solo per una nuova sessione
+
+Creazione account, password utente e root, `noroot`, policy sudo e PolicyKit, policy SSH e XRDP, accesso X11, suggerimenti password e blocco schermo sono impostazioni "one-shot". Una sessione persistente normalmente registra i componenti `live-config` completati sotto `/var/lib/live/config/`, quindi modificare questi valori e riavviare la stessa sessione non ricrea l'account o lo stato di sicurezza. Avvia una nuova sessione per applicarli come impostazioni iniziali.
+
+I profili di sicurezza sono preset dell'editor. Il nome del profilo non viene salvato; le singole impostazioni di sicurezza vengono salvate e restano modificabili.
+
+<a id="user-directories-and-persistence"></a>
+## Directory utente e persistenza
+
+Il collegamento e il mount bind delle directory utente sono modalità alternative ed esclusive. Entrambe utilizzano un supporto dati locale MiniOS già scrivibile e un percorso sicuro relativo al supporto. Non sono disponibili con `toram`, `toram=full`, o `toram=trim`, e MiniOS non unisce automaticamente due alberi di directory già popolati.
+
+`perchmode` e `perchsize` sono parametri di avvio initramfs, non impostazioni del Configuratore MiniOS. I nuovi controlli di storage cache/log non selezionano né creano una `perch` sessione. Il Configuratore MiniOS non crea, sblocca, ridimensiona o ripara un contenitore di persistenza. Per la persistenza cifrata segnala se il marcatore di cifratura initramfs è presente.
+
+<a id="save-behavior"></a>
+## Comportamento del salvataggio
+
+La revisione elenca solo i valori modificati e oscura le password. Il salvataggio aggiorna solo le chiavi modificate preservando commenti, ordine, chiavi sconosciute, proprietà, permessi e attributi estesi. La scrittura è atomica.
+
+Per la documentazione completa su variabili e parametri di avvio, consulta [File di configurazione](config.conf-it), [Parametri di avvio](Boot-Parameters-it) e [live-config](live-config-it).

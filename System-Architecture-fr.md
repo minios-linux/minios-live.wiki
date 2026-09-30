@@ -1,73 +1,122 @@
-<a id="minios-system-architecture"></a>
-# Architecture du système MiniOS
+<a id="system-architecture"></a>
+# Architecture du système
 
-Ce document fournit une vue d’ensemble technique de l’architecture de MiniOS. Il explique comment les composants du système interagissent pour créer une distribution Linux Live portable.
+MiniOS démarre un système d’exploitation en lecture seule assemblé à partir de modules SquashFS et ajoute une couche modifiable pour la session en cours. L’initramfs est chargé de détecter le support, de sélectionner les modules et la persistance, de construire le système de fichiers racine, d’appliquer la configuration initiale, puis de transférer le contrôle au système d’initialisation installé.
 
-<a id="overview"></a>
-## Vue d’ensemble
+<a id="boot-discovery"></a>
+## Découverte au démarrage
 
-MiniOS repose sur une architecture modulaire utilisant un système de fichiers multi-couches et des modules SquashFS. Cette structure garantit flexibilité, portabilité et la possibilité de conserver les données lors de l’utilisation sur des supports amovibles.
+Le chargeur de démarrage BIOS ou UEFI charge un noyau Linux et un initramfs MiniOS depuis `minios/boot/`. L’initramfs découvre ensuite l’arborescence de données MiniOS qui contient les modules live. Une source peut être locale, sélectionnée de manière interactive, ou fournie via un chemin réseau pris en charge ; une ISO locale est montée en boucle avant d’utiliser son arborescence de données. La priorité exacte et les formats acceptés pour `from=` sont documentés dans [Découverte du système Initrd](System-Discovery-fr).
 
-<a id="key-components"></a>
-## Composants clés
+La même étape de découverte prend en charge les sources ISO HTTP et PXE. Le réseau en tout début de démarrage est optionnel et uniquement destiné au **chargement de MiniOS via le réseau** (PXE / ISO HTTP). Il ne s’agit pas d’une configuration réseau de session durable. Voir [Démarrage réseau](Network-Boot-fr).
 
-<a id="1-boot-system"></a>
-### 1. Système de démarrage
+Après la découverte, MiniOS peut éventuellement préparer une copie RAM. Le maintien de la source d’origine dépend du mode de copie, de la persistance et du détachement réussi. Consultez [Modes de démarrage](Boot-Modes-fr) pour le modèle opérationnel.
 
-- **Bootloaders :** ISOLINUX/SYSLINUX pour les BIOS Legacy et GRUB pour l’UEFI.
-- **Processus de démarrage :** Le bootloader lance le noyau et `initramfs`, qui initialise le matériel et monte les systèmes de fichiers, après quoi l’environnement graphique démarre.
+<a id="module-composition"></a>
+## Composition des modules
 
-<a id="2-file-system-architecture"></a>
-### 2. Architecture du système de fichiers
+Chaque fichier `.sb` est un système de fichiers SquashFS en lecture seule. Les modules intégrés sont stockés directement sous `minios/` ; d’autres emplacements de modules peuvent contribuer à la composition ordonnée. L’initramfs sélectionne, ordonne et monte les couches résultantes en lecture seule. Les niveaux candidats, le remplacement de nom de base, les filtres, les extensions de bundle personnalisées et la coordination avec le noyau en cours d’exécution sont détaillés dans [Chargement des modules Initrd](Module-Loading-fr).
 
-Le système utilise une structure multi-couches, où chaque couche remplit sa fonction.
+Une image Xfce typique contient les rôles suivants dans cet ordre, bien que les noms et le nombre exacts dépendent de la construction et des modules exclus pour cette cible :
 
-```mermaid
-graph TD
-    subgraph "File System Layers"
-        A("User Space")
-        B("OverlayFS (Read/Write)")
-        C("Additional .sb Modules")
-        D("Base .sb Modules")
-        E("Kernel + InitramFS")
-    end
-    A --> B --> C --> D --> E
-```
-
-**Description des couches :**
-1.  **Couche de démarrage :** Contient le noyau Linux et `initramfs`.
-2.  **Couche de base :** Le cœur de MiniOS sous forme de modules SquashFS compressés.
-3.  **Couches de modules :** Logiciels additionnels sous forme de fichiers SquashFS séparés.
-4.  **Couche overlay :** Permet de sauvegarder les modifications de l’utilisateur.
-
-<a id="3-modular-system"></a>
-### 3. Système modulaire
-
-**Modules SquashFS (.sb) :**
-- **01-kernel.sb :** Noyau Linux et pilotes.
-- **02-firmware.sb :** Microprogrammes pour le matériel.
-- **03-gui-base.sb :** Composants de l’interface graphique de base.
-- **04-desktop.sb :** Environnement de bureau.
-- **05-apps.sb :** Suite d’applications.
-
-**Chargement des modules :**
-- Les modules sont chargés dans l’ordre de leur numérotation.
-- Chaque module est monté comme une couche « en lecture seule ».
-- Les modules avec un numéro supérieur peuvent écraser les fichiers des modules avec un numéro inférieur.
-
-<a id="runtime-architecture"></a>
-## Architecture à l’exécution
-
-<a id="live-system-components"></a>
-### Composants du système Live
-
-- **`live-config` :** Responsable de la configuration initiale du matériel et de la création de l’utilisateur `live`.
-- **Système de persistance :** Permet de sauvegarder les données entre les sessions.
-
-**Structure de stockage sur la clé USB :**
 ```text
-/minios/
-├── boot/      # Kernel and boot files
-├── modules/   # SquashFS modules
-└── changes/   # Storage for persistent data
+00-core-<arch>.sb
+01-kernel-<version>-<arch>.sb
+02-firmware-<arch>.sb
+03-gui-base-<arch>.sb
+04-xfce-desktop-<arch>.sb
+05-apps-<arch>.sb or the next applicable module
 ```
+
+Les modules ultérieurs ont une priorité plus élevée et peuvent remplacer les chemins fournis par les modules précédents. Un module peut dépendre de fichiers présents dans chaque module de numéro inférieur, de sorte qu’un ensemble de fichiers de modules constitue une composition ordonnée, et non une simple collection de paquets indépendants.
+
+<a id="aufs-and-overlayfs"></a>
+## AUFS et OverlayFS
+
+MiniOS utilise un système de fichiers union pour présenter les modules et la couche inscriptible comme un seul système de fichiers racine. Il sélectionne AUFS lorsque le noyau en cours d’exécution le prend en charge, et bascule sinon sur OverlayFS. `union=aufs` demande AUFS mais bascule tout de même sur OverlayFS si AUFS n’est pas disponible ; `union=overlayfs` sélectionne OverlayFS. Sous UEFI Secure Boot, l’initrd ne charge pas le `aufs-ng` module non signé et utilise OverlayFS sauf si une autre implémentation AUFS utilisable est déjà présente.
+
+Les deux implémentations présentent une différence opérationnelle importante :
+
+- AUFS commence avec la branche inscriptible et ajoute les modules montés comme branches en lecture seule. MiniOS peut activer ou désactiver un module dans la racine active lorsque le montage AUFS prend en charge cette opération.
+- OverlayFS reçoit sa liste complète et ordonnée `lowerdir` lors du montage de la racine, ainsi qu’un `upperdir` et `workdir`. Son ensemble de modules inférieurs ne peut pas être modifié à chaud par **Gestionnaire de modules MiniOS**.
+
+**Gestionnaire de modules MiniOS** sépare donc **En cours d’exécution**, l’ensemble des modules montés, de **Démarrage suivant**, les modules sélectionnés par le support actuel et les règles de démarrage. Ajouter ou retirer un module persistant modifie normalement uniquement le démarrage suivant. Créer ou ouvrir un module ne l’active pas. L’activation et la désactivation à chaud ne sont possibles qu’avec AUFS.
+
+Une fois la racine assemblée et l’initialisation précoce terminée, l’initrd LiveKit utilise `pivot_root`, conserve l’ancien initrd pour l’arrêt, et exécute l’init de la nouvelle racine. Le chemin dracut prépare la même racine assemblée mais laisse la finalisation `switch_root` à dracut. Voir [Chargement des modules initrd](Module-Loading-fr) pour la description détaillée de la transition.
+
+<a id="writable-layer-and-sessions"></a>
+## Layer modifiable et sessions
+
+Sans persistance, la couche modifiable est stockée en mémoire et disparaît à l’extinction. L’activation de la persistance permet d’utiliser une session numérotée avec un backend de stockage compatible. La sélection, la compatibilité, les échecs d’activation, l’autorité de démarrage en cours et la durabilité sont définies dans [Persistance initrd](Persistence-Internals-fr).
+
+| Mode | Stockage modifiable | Remarques |
+|------|------------------|-------|
+| `native` | Fichiers stockés directement dans le répertoire de session | Nécessite un système de fichiers POSIX modifiable qui préserve les métadonnées Linux. |
+| `dynfilefs` | Système de fichiers ext4 extensible réparti sur plusieurs fichiers de support | Compatible avec les systèmes de fichiers POSIX ainsi que les supports FAT32, NTFS ou exFAT. |
+| `dynblk` | Système de fichiers ext4 léger sur un périphérique bloc du noyau, basé sur `volumeNNN.db` fichiers | Nécessite la prise en charge DynBlk côté utilisateur, noyau et initrd. |
+| `raw` | Fichier de taille fixe `changes.img` contenant ext4 | Compatible avec les systèmes de fichiers POSIX ainsi que les supports FAT32, NTFS ou exFAT. |
+| `squashfs` | Instantané `changes.sb` compressé | Décompressé dans RAM pour l’utilisation ; l’enregistrement sauvegarde, reconstruit et remplace l’instantané de façon atomique. Le système de fichiers de persistance doit préserver les métadonnées Linux lors de la sauvegarde. |
+
+Raw, DynFileFS et DynBlk peuvent éventuellement intégrer une couche LUKS2. Les métadonnées enregistrent séparément le backend de stockage et le chiffrement. À l’extinction, ext4, le mapper, tout loop possédé et le backend sont libérés dans l’ordre des dépendances.
+
+La session active sélectionnée pour une reprise ultérieure et la couche modifiable réellement autorisée pour le démarrage actuel sont deux états liés mais distincts. Modifier la sélection future ne remplace pas la couche modifiable en cours d’utilisation.
+
+Voir [Gestion des sessions](Sessions-and-Persistence-fr) pour les commandes de création, sélection, dimensionnement, chiffrement, conversion, export et récupération.
+
+<a id="configuration-precedence"></a>
+## Priorité de la configuration
+
+La configuration du support est `minios/config.conf`, avec des fragments optionnels dans `minios/config.conf.d/`. Les copies en cours d’exécution sont `/etc/live/config.conf` et `/etc/live/config.conf.d/` dans la racine composée.
+
+Au démarrage, MiniOS compare les dates de modification et copie un fichier du support plus récent dans la racine en cours d’exécution. Si le support est modifiable et que la copie en cours d’exécution est plus récente, elle est recopiée sur le support. Les fichiers fragments sont synchronisés par nom dans les deux sens. Si l’horloge a reculé depuis la synchronisation précédente, MiniOS évite de remplacer les horodatages et ne complète que les destinations manquantes.
+
+Les options de la ligne de commande du noyau remplacent les valeurs correspondantes lues dans la configuration en cours d’exécution pour ce démarrage. Cela signifie que l’ordre effectif pour un paramètre explicitement pris en charge est le paramètre de démarrage, puis la configuration synchronisée en cours d’exécution/support, puis la valeur par défaut intégrée. Les modifications persistantes de la configuration en cours d’exécution peuvent devenir la configuration du support si la source est modifiable ; un support ISO en lecture seule ne peut pas recevoir cette mise à jour.
+
+Voir [Fichier de configuration](config.conf-fr) et [live-config](live-config-fr) pour les paramètres pris en charge.
+
+<a id="shutdown-and-save-lifecycle"></a>
+## Cycle d’arrêt et de sauvegarde
+
+L’arrêt normal donne d’abord au système en cours la possibilité de vider les services et les données de session. Une session SquashFS avec sauvegarde à l’arrêt activée est reconstruite et validée avant le démontage du système de fichiers. Le backend de sauvegarde écrit un marqueur de complétion pour la session en cours exacte ; l’initramfs d’arrêt vérifie ce marqueur et laisse la session sale si la sauvegarde requise a échoué.
+
+L’initramfs d’arrêt détache ensuite les périphériques loop inutilisés, démonte l’ancienne racine et la couche modifiable, enregistre une session réussie comme propre, démonte le support et ferme un mapping LUKS appartenant à MiniOS. Un média optique peut alors être éjecté avant l’extinction ou le redémarrage. Les sauvegardes manuelles et périodiques SquashFS utilisent le même backend d’instantané, mais seule la politique de sauvegarde à l’arrêt configurée bloque la finalisation propre en cas d’absence de sauvegarde à l’arrêt.
+
+<a id="media-tree"></a>
+## Arborescence des médias
+
+L’organisation actuelle d’une image est la suivante. Les répertoires optionnels n’apparaissent que si la fonctionnalité associée a généré du contenu.
+
+```text
+/
+|-- .disk/                         ISO metadata
+|-- EFI/                           UEFI boot files
+`-- minios/
+    |-- 00-core-<arch>.sb          base userspace
+    |-- 01-kernel-<version>-<arch>.sb
+    |-- 02-firmware-<arch>.sb
+    |-- NN-<name>-<arch>.sb        ordered system modules
+    |-- boot/                      kernels, initramfs, GRUB, and Syslinux data
+    |-- changes/                   session metadata and numbered sessions
+    |-- modules/                   additional next-boot modules
+    |-- config.conf                main media configuration
+    |-- config.conf.d/             optional configuration fragments
+    |-- kernels/                   optional inactive kernel repository
+    |-- userdata/                  optional linked or bound user directories
+    `-- log/                       optional exported boot logs
+```
+
+Les chemins démarrés sous `/run/initramfs/memory/` sont des points de montage d’implémentation, et non une seconde copie persistante de cette arborescence.
+
+<a id="related-documentation"></a>
+## Documentation associée
+
+- [Modes de démarrage](Boot-Modes-fr)
+- [Découverte du système Initrd](System-Discovery-fr)
+- [Chargement des modules Initrd](Module-Loading-fr)
+- [Persistance Initrd](Persistence-Internals-fr)
+- [Paramètres de démarrage](Boot-Parameters-fr)
+- [Menus de démarrage](Customizing-the-Boot-Menu-fr)
+- [Fichier de configuration](config.conf-fr)
+- [Gestion de session](Sessions-and-Persistence-fr)
+- [Démarrage réseau](Network-Boot-fr)
+- [Création de modules](Managing-Modules-fr#creating-modules)

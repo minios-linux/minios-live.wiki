@@ -1,47 +1,95 @@
-<a id="minios-the-ultimate-portable-linux-experience"></a>
-# MiniOS: La experiencia Linux portátil definitiva 🌐
+<a id="about-minios"></a>
+# Acerca de MiniOS
 
-MiniOS es una distribución Linux versátil y portátil basada en Debian, creada con los scripts minios-live. Su objetivo principal es ofrecer un entorno completo y cómodo para trabajar, entretenerse y crear en cualquier hardware compatible con x86, mientras mantiene tus datos personales a salvo en medios extraíbles.
+MiniOS es una distribución de Linux basada en Debian diseñada principalmente como un sistema operativo portátil. Puede ejecutarse desde medios extraíbles o un disco local, manteniendo el sistema operativo, las aplicaciones y el entorno de usuario independientes de cualquier ordenador en particular.
 
-<a id="based-on-debian-stability-and-versatility"></a>
-## Basado en Debian: Estabilidad y Versatilidad 🎯
+Una instalación de escritorio convencional se va vinculando gradualmente a la máquina en la que fue instalada. MiniOS adopta un enfoque diferente: el entorno de trabajo puede acompañar al usuario y moverse entre ordenadores compatibles.
+La configuración, los archivos, el software instalado y las sesiones persistentes pueden viajar con el sistema en lugar de permanecer en un solo disco interno.
 
-Construido sobre la sólida base de Debian, MiniOS hereda todas las ventajas de una de las distribuciones Linux más estables y seguras. Esta base le proporciona a MiniOS:
+Por lo tanto, MiniOS está pensado para ser más que un entorno temporal en vivo. Su objetivo es ofrecer un sistema Linux portátil completo que sea práctico para el trabajo diario, mantenimiento, recuperación, experimentación y tareas especializadas.
 
-- **Estabilidad**: Garantiza una experiencia de usuario fluida y confiable.
-- **Seguridad**: Se beneficia del fuerte enfoque en seguridad de Debian, con actualizaciones y parches oportunos.
-- **Compatibilidad**: Acceso al extenso repositorio de paquetes de software de Debian.
-- **Soporte de la comunidad**: Aprovecha el amplio conocimiento y respaldo de la comunidad de Debian.
+<a id="what-makes-minios-different"></a>
+## ¿Qué hace diferente a MiniOS?
 
-<a id="key-features-of-minios"></a>
-## Características clave de MiniOS 🛠️
+<a id="portable-by-design"></a>
+### Portátil por diseño
 
-- **Modularidad**: Ofrece una amplia variedad de módulos personalizables para adaptar el sistema a necesidades específicas.
-- **Portabilidad**: Diseñado para instalarse en una unidad USB y usarse en diferentes dispositivos.
-- **Compatibilidad**: Funciona en una gran variedad de sistemas, con soporte para UEFI y BIOS heredado.
-- **Actualizaciones**: Incluye la versión más reciente con kernel actualizado y herramientas adicionales para depuración.
+MiniOS se basa en una idea sencilla: **el sistema operativo debe pertenecer al usuario, no al dispositivo en el que se ejecuta**.
 
-<a id="minios-editions-customized-for-your-needs"></a>
-## Ediciones de MiniOS: Personalizadas para tus necesidades 📦
+El ordenador proporciona el procesador, la memoria, la pantalla, las interfaces de almacenamiento y los periféricos. El entorno de MiniOS puede permanecer en los propios medios del usuario y arrancar en diferentes hardware. Esto convierte al ordenador en el lugar donde el sistema se ejecuta hoy, en vez de ser el lugar al que el sistema pertenece de forma permanente.
 
-<a id="standard-the-reliable-workhorse"></a>
-### 🚀 **Standard**: El caballo de batalla confiable
+<a id="modular-by-design"></a>
+### Modular por diseño
 
-MiniOS Standard es tu opción ideal para las tareas diarias. Confiable, bien equipado y listo para la acción, es la columna vertebral de la familia MiniOS.
+MiniOS se ensambla a partir de módulos SquashFS de solo lectura separados, en lugar de una única imagen de sistema grande y escribible. El sistema base, kernel, firmware, escritorio, aplicaciones y software adicional pueden mantenerse como capas independientes.
 
-<a id="toolbox-the-power-users-toolkit"></a>
-### 🧰 **Toolbox**: El kit de herramientas para usuarios avanzados
+Los cambios del usuario pueden almacenarse de forma independiente respecto a esos módulos base. Esto permite agregar, reemplazar, desactivar o probar partes del sistema sin tener que reescribir todo el sistema operativo, y facilita volver a un estado base conocido cuando un experimento no funciona como se esperaba.
 
-MiniOS Toolbox está diseñado para profesionales y usuarios avanzados que necesitan un conjunto robusto de utilidades para administración del sistema, particionado de discos y tareas de recuperación de datos. Es el kit definitivo para quienes requieren capacidades avanzadas de gestión del sistema.
+La modularidad también permite que diferentes ediciones de MiniOS y sistemas personalizados compartan la misma arquitectura en lugar de convertirse en productos no relacionados.
 
-<a id="ultra-the-all-in-one-powerhouse"></a>
-### ⚡ **Ultra**: La estación de trabajo todo en uno
+<a id="small-without-sacrificing-convenience"></a>
+### Pequeño sin sacrificar comodidad
 
-MiniOS Ultra es la versión más completa de MiniOS, combinando todas las funciones y herramientas de las ediciones Standard y Toolbox, además de software adicional para desarrollo, multimedia y redes avanzadas. Ideal para quienes buscan una estación de trabajo portátil y lista para usar con todo incluido.
+El nombre **MiniOS** refleja un objetivo importante del proyecto: mantener el sistema lo más pequeño posible dentro de lo razonable. Pero el tamaño no se busca a costa de hacer el sistema incómodo, frágil o de utilidad limitada.
 
-Para consultar la lista detallada de paquetes incluidos en cada edición, visita: [Lista de Paquetes](Packages-es)
+Es fácil producir una imagen en vivo muy pequeña si se eliminan el firmware, la localización, el soporte de sistemas de archivos, la persistencia, la integración de escritorio, las herramientas de recuperación y las aplicaciones. Un sistema operativo portátil enfrenta un reto distinto: debe seguir siendo útil incluso cuando se inicia en hardware que no se conocía al crear la imagen.
 
-<a id="why-choose-minios"></a>
-## ¿Por qué elegir MiniOS? 💡
+Por eso, MiniOS busca el **tamaño práctico más pequeño posible, preservando la máxima comodidad, soporte de hardware y funcionalidad razonables**. Un componente no se elimina solo porque aumenta el tamaño de la ISO; la cuestión importante es si el espacio que ocupa aporta suficiente valor práctico.
 
-MiniOS destaca como una opción inteligente para quienes necesitan un sistema operativo portátil, estable y seguro. Es perfecto para revivir PCs antiguos, crear una estación de trabajo portátil o simplemente disfrutar la libertad de Linux en cualquier lugar.
+Por eso, algunas ediciones de MiniOS son más grandes de lo que el nombre podría sugerir inicialmente.
+El tamaño adicional es deliberado cuando mejora la usabilidad diaria o hace que el mismo sistema portátil sea útil en una gama más amplia de ordenadores. Los usuarios que necesiten un sistema más pequeño pueden elegir una edición más ligera o un conjunto de módulos reducido, mientras que quienes necesiten una estación de trabajo completa pueden mantener más funcionalidades.
+
+<a id="debian-not-a-separate-ecosystem"></a>
+### Debian, no un ecosistema separado
+
+MiniOS está basado en Debian y permanece deliberadamente como parte del ecosistema Debian.
+Utiliza paquetes Debian estándar, APT, servicios habituales y convenciones conocidas de Linux. Se añade infraestructura específica de MiniOS solo cuando un sistema modular portátil necesita comportamientos que una instalación convencional no proporciona.
+
+El proyecto prefiere los mecanismos establecidos de Linux cuando ya resuelven el problema, en lugar de reemplazarlos por equivalentes específicos de MiniOS.
+
+<a id="transparent-and-adaptable"></a>
+### Transparente y adaptable
+
+MiniOS intenta automatizar las tareas rutinarias sin ocultar la estructura del sistema. El usuario puede permanecer dentro de las herramientas gráficas e imágenes listas para usar, pero el mismo sistema también puede inspeccionarse, reconfigurarse, ampliarse con módulos o reconstruirse para un propósito especializado.
+
+Esto permite que MiniOS sirva para diferentes tareas sin dividirse en productos no relacionados. Un escritorio portátil ligero, un kit de recuperación y una estación de trabajo más amplia pueden usar el mismo modelo subyacente y diferenciarse principalmente en los módulos y aplicaciones que incluyen.
+
+<a id="how-minios-works"></a>
+## Cómo funciona MiniOS
+
+Al iniciar, MiniOS combina módulos SquashFS de solo lectura en un único sistema de archivos raíz en ejecución y añade una capa de escritura para la sesión actual. Sin persistencia, ese estado de escritura es temporal. Con persistencia, los cambios seleccionados pueden sobrevivir a un reinicio mientras que los módulos base permanecen separados.
+
+El sistema modular en vivo no es solo una opción de instalación: **es el modelo MiniOS que lo define**. Los módulos MiniOS, las sesiones persistentes, la configuración en el arranque, la gestión modular del kernel, la composición de imágenes y las aplicaciones de gestión MiniOS están diseñadas en torno a esta arquitectura en vivo.
+
+El Instalador de MiniOS también ofrece una ruta de instalación **nativa** para usuarios que prefieren un sistema de escritorio convencional sobre un sistema de archivos raíz escribible. La instalación nativa mantiene la experiencia de escritorio familiar de MiniOS —su entorno de escritorio seleccionado, identidad visual y aplicaciones habituales—, pero abandona el modelo modular en vivo: las sesiones MiniOS, los flujos de trabajo de módulos `.sb`, la gestión modular del kernel y las utilidades específicas de MiniOS diseñadas para el modo en vivo se eliminan. El sistema instalado se mantiene entonces como un escritorio Debian convencional con APT, paquetes de kernel de Debian, un initramfs normal y el gestor de arranque instalado.
+
+Para detalles técnicos, consulta [MiniOS system architecture](System-Architecture-es).
+Para el comportamiento visible de la sesión y las opciones de almacenamiento, consulta [Modos de arranque](Boot-Modes-es) y [Gestión de sesiones](Sessions-and-Persistence-es).
+
+<a id="editions"></a>
+## Ediciones
+
+Las ediciones de MiniOS son diferentes configuraciones de la misma arquitectura, no sistemas operativos separados.
+
+| Edición | Propósito |
+|---|---|
+| **Standard** | Sistema mínimo con Xfce y funcionalidad básica para el uso diario; recomendado para la mayoría de los usuarios |
+| **Toolbox** | Administración y diagnóstico del sistema para trabajo profesional en TI y recuperación del sistema |
+| **Ultra** | Escritorio completo con una amplia gama de aplicaciones y herramientas profesionales para creatividad y desarrollo |
+| **Flux** | Edición ultra ligera con Fluxbox para un uso mínimo de recursos y hardware antiguo; no recomendada para principiantes |
+
+La disponibilidad exacta de escritorios y paquetes depende de la versión y la plataforma de destino. Para la selección de paquetes mantenidos y las relaciones entre ediciones, consulta [Paquetes y ediciones](Package-and-Edition-Contents-es). Para las herramientas específicas de MiniOS disponibles en el sistema, consulta [aplicaciones y herramientas de MiniOS](MiniOS-Applications-es).
+
+<a id="next-steps"></a>
+## Próximos pasos
+
+- [Inicio rápido](Quick-Start-es) — comienza a usar MiniOS.
+- [Aplicaciones y herramientas de MiniOS](MiniOS-Applications-es) — descubre las utilidades incluidas de MiniOS.
+- [Arquitectura del sistema MiniOS](System-Architecture-es) — comprende en detalle el modelo de módulos, sesiones y arranque.
+- [Paquetes y ediciones](Package-and-Edition-Contents-es) — compara el contenido mantenido de cada edición.
+
+Recursos del proyecto:
+
+- [Sitio web de MiniOS](https://minios.dev)
+- [Código fuente](https://github.com/minios-linux/minios-live)
+- [Seguimiento de incidencias](https://github.com/minios-linux/minios-live/issues)

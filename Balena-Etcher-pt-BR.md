@@ -1,55 +1,45 @@
-<a id="using-balena-etcher"></a>
-# Usando o Balena Etcher
+<a id="balena-etcher"></a>
+# Balena Etcher
 
-O Balena Etcher é um programa prático e multiplataforma para gravar imagens ISO em drives USB. Compatível com Windows, macOS e Linux.
+Balena Etcher é um programa prático e multiplataforma para gravar imagens ISO em unidades USB. Compatível com Windows, macOS e Linux.
 
 <a id="important"></a>
 ## Importante
 
-⚠️ **Atenção:** Selecionar o dispositivo incorreto resultará em perda de dados! Sempre confira o drive selecionado e faça backup dos dados importantes.
+**Atenção:** Selecionar o dispositivo incorreto resultará em perda de dados! Sempre confira o drive selecionado e faça backup dos dados importantes.
 
 <a id="drive-requirements"></a>
-## Requisitos do Drive
+## Requisitos da Unidade
 
 <a id="drive-size"></a>
-### Tamanho do Drive
+### Tamanho da Unidade
 
-Consulte o [Guia de Compatibilidade de Hardware](Hardware-Compatibility-pt-BR#system-requirements) para requisitos detalhados de sistema e tamanhos de drive.
+Consulte o [Guia de Compatibilidade de Hardware](Hardware-Compatibility-pt-BR) para requisitos detalhados de sistema e tamanhos de unidade.
 
 <a id="preparation"></a>
 ## Preparação
 
 1. Baixe o Balena Etcher no [site oficial](https://www.balena.io/etcher/)
 2. Instale o programa no seu sistema operacional
-3. Conecte o drive USB
+3. Conecte a unidade USB
 
 <a id="creating-bootable-usb-drive"></a>
-## Criando um Pendrive Bootável
+## Criando um Pen Drive USB Inicializável
 
 1. Abra o Balena Etcher
 2. Selecione a imagem ISO do MiniOS:
    - Clique em "Flash from file"
    - Informe o caminho do arquivo ISO
-3. Selecione o drive USB de destino:
+3. Selecione a unidade USB de destino:
    - Clique em "Select target"
-   - Confira o modelo e tamanho do dispositivo
+   - Confira o modelo e o tamanho do dispositivo
 4. Inicie a gravação:
    - Clique em "Flash!"
-   - Aguarde o término do processo (5–15 minutos)
+   - Aguarde a conclusão do processo (5–15 minutos)
 
-<a id="automatic-change-persistence"></a>
-## Persistência Automática de Alterações
+<a id="result-and-persistence"></a>
+## Resultado e persistência
 
-No primeiro boot, o MiniOS verificará o tipo de sistema de arquivos do drive e escolherá o modo de persistência de alterações mais adequado. Se houver espaço livre disponível, o sistema criará automaticamente uma partição ext4 para máximo desempenho.
+O Etcher faz uma gravação bruta da imagem: ele copia o layout ISO para todo o dispositivo de destino. Não cria uma partição ext4 no espaço não utilizado, não cria uma sessão de persistência nem realiza a implantação do Instalador do MiniOS.
 
-<a id="parameter-configuration-for-advanced-users"></a>
-### Configuração de Parâmetros (para Usuários Avançados)
-
-Quando for necessário configurar a persistência de forma precisa, é possível utilizar parâmetros de boot:
-
-- `perchmode=native` - Salvamento direto na partição (padrão, mais rápido)
-- `perchmode=dynfilefs` - Arquivo expansível dinamicamente
-- `perchmode=raw` - Arquivo de tamanho fixo
-- `perchsize=8000` - Espaço de armazenamento de dados em MB para arquivos de imagem
-
-Mais detalhes em [parâmetros de boot](Boot-Parameters-pt-BR).
+A persistência só é ativada quando uma entrada de boot ou a linha de comando do kernel solicita, e ainda assim requer um armazenamento gravável adequado. Consulte [Modos de Boot](Boot-Modes-pt-BR) e [Persistência no Initrd](Persistence-Internals-pt-BR) antes de confiar em alterações salvas.

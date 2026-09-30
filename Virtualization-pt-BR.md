@@ -1,122 +1,82 @@
-<a id="minios-virtualization-guide"></a>
-# Guia de Virtualização do MiniOS
+<a id="virtualization"></a>
+# Virtualização
 
-Este guia aborda como executar o MiniOS em máquinas virtuais, otimizar o desempenho e usar o MiniOS como host de virtualização. O MiniOS é baseado no Debian 13 "Trixie" e inclui drivers de virtualização e ferramentas de integração para convidados já integrados, garantindo desempenho ideal.
+MiniOS pode ser executado como convidado no VirtualBox, VMware, QEMU/KVM e Hyper-V.
+Toolbox e Ultra também incluem softwares para executar máquinas virtuais QEMU/KVM a partir do próprio MiniOS.
 
-<a id="minios-specific-virtualization-features"></a>
-## Recursos Específicos de Virtualização do MiniOS
+Esta página documenta o comportamento de virtualização específico do MiniOS. Para criação comum de VMs e configurações do hipervisor, utilize a documentação do hipervisor.
 
-O MiniOS possui suporte nativo para detecção de virtualização e ajuste automático de resolução. O sistema inclui o script `minios-virtreschange`, que detecta automaticamente ambientes virtuais (VirtualBox, VMware, KVM, QEMU, Xen, Hyper-V) e ajusta a resolução da tela conforme necessário.
+<a id="running-minios-as-a-guest"></a>
+## Executando o MiniOS como convidado
 
-**Gerenciamento Automático de Resolução:**
-- **Parâmetro do kernel:** `virtres=LARGURAxALTURA` (ex: `virtres=1920x1080`)
-- **Desabilitar ajuste automático:** parâmetro do kernel `novirtres`
-- **Resolução padrão:** 1280x800 (caso o parâmetro virtres não seja especificado)
-- **Detecção:** Detecta automaticamente ambientes de VM e ajusta conforme necessário
+<a id="recommended-vm-layout"></a>
+### Layout recomendado para VM
 
-<a id="running-minios-as-a-guest-system"></a>
-## Executando o MiniOS como Sistema Convidado
+Para a maior compatibilidade, conecte a mídia de boot do MiniOS e qualquer disco virtual que irá conter uma instalação live do MiniOS por meio de um **controlador IDE ou SATA**. Esta recomendação se aplica ao VirtualBox, VMware, QEMU/KVM e Hyper-V sempre que esse tipo de controlador estiver disponível.
 
-<a id="general-vm-configuration"></a>
-### Configuração Geral da VM
+Outros controladores de armazenamento virtual podem funcionar, mas o MiniOS precisa conseguir acessar sua fonte live durante a fase do initramfs, antes que toda a árvore de módulos do kernel de `01-kernel-*.sb` esteja disponível.
 
-**Configurações recomendadas (todas as plataformas):**
-- **Memória:** mínimo de 2 GB, recomendado 4 GB (Edição Standard: mínimo de 1 GB)
-- **Processadores:** mínimo de 2 núcleos
-- **Armazenamento:** mínimo de 4 GB (8 GB recomendados para persistência)
-- **Tipo de SO:** Linux 64-bit / Outro Linux 64-bit
+<a id="early-boot-storage-support"></a>
+### Suporte a armazenamento no início do boot
 
-**Seleção do Controlador de Disco:**
-- **VMware:** Use o controlador SCSI para melhor desempenho
-- **VirtualBox:** Use o controlador SATA com AHCI
-- **QEMU/KVM:** Use dispositivos de bloco VirtIO
-- **Hyper-V:** Use o controlador SCSI
+MiniOS carrega intencionalmente apenas um conjunto selecionado de drivers de armazenamento no initramfs. Os builders atuais do Dracut e LiveKit usam a mesma política:
 
-**Seleção do Adaptador de Rede:**
-- **VMware:** Use VMXNET3 para melhor desempenho
-- **VirtualBox:** Use Intel PRO/1000 MT Desktop
-- **QEMU/KVM:** Use interface de rede VirtIO
-- **Hyper-V:** Use adaptador de rede sintético
+| Interface de armazenamento | Flux | Standard / Toolbox / Ultra |
+|---|---|---|
+| IDE / PATA / SATA | Sim | Sim |
+| NVMe | Sim | Sim |
+| Armazenamento USB / UAS | Sim | Sim |
+| Armazenamento Hyper-V (`hv_storvsc`) | Sim | Sim |
+| VirtIO block / SCSI | Não | Sim |
+| VMware PVSCSI | Não | Sim |
+| Xen block frontend | Não | Não |
 
-<a id="installing-guest-tools"></a>
-### Instalando Ferramentas para Convidado
+Drivers SAS/RAID comuns como `mpt3sas`, `mptspi`, `mptsas`, `megaraid_sas` e `aacraid` estão presentes na árvore completa de módulos do kernel, mas não são incluídos no initramfs do MiniOS.
 
-**VMware (VMware Workstation/Player):**
-Nas edições Toolbox e Ultra do MiniOS, o `open-vm-tools` já vem pré-instalado. Para a edição Standard:
-```bash
-sudo apt update
-sudo apt install open-vm-tools open-vm-tools-desktop
-```
+Essa distinção só importa antes que a fonte live do MiniOS tenha sido encontrada e o sistema completo tenha iniciado. Hardware que funciona normalmente após o boot não é necessariamente adequado para armazenar a própria fonte live.
 
-**VirtualBox:**
-```bash
-<a id="insert-guest-additions-cd-and-install"></a>
-# Insert Guest Additions CD and install
-sudo mount /dev/cdrom /mnt
-sudo /mnt/VBoxLinuxAdditions.run
-sudo reboot
-```
+Por esse motivo, **IDE ou SATA continuam sendo a escolha recomendada de armazenamento para VM**, mesmo para edições cujo initramfs também contém suporte a VirtIO ou VMware PVSCSI.
 
-**QEMU/KVM:**
-Nas edições Toolbox e Ultra do MiniOS, o `qemu-guest-agent` já vem pré-instalado. Para a edição Standard:
-```bash
-sudo apt install qemu-guest-agent
-sudo systemctl enable qemu-guest-agent
-```
+<a id="guest-integration"></a>
+### Integração do convidado
 
-**Hyper-V:**
-Os componentes de integração já estão pré-instalados no MiniOS. Para recursos avançados:
-```bash
-sudo apt install linux-cloud-tools-generic linux-tools-generic
-```
+O kernel já fornece os drivers básicos de hardware virtual usados pelos principais hipervisores. Toolbox e Ultra adicionam pacotes de serviços de convidado para integração mais avançada:
+
+| Plataforma | Integração de convidado incluída no Toolbox / Ultra |
+|---|---|
+| VMware | `open-vm-tools`, `open-vm-tools-desktop` |
+| QEMU/KVM | `qemu-guest-agent` |
+| VirtualBox | `virtualbox-guest-utils`, `virtualbox-guest-x11` em bases compatíveis |
+| Hyper-V | `hyperv-daemons` |
+
+O kernel Debian atual usado pelo amd64 MiniOS também inclui drivers de convidado para VirtualBox, drivers de vídeo/rede VMware, VirtIO e Hyper-V. Os pacotes de serviços de convidado adicionam recursos de integração; eles não são o que torna o boot básico da VM possível.
+
+<a id="xfce-resolution-handling"></a>
+### Gerenciamento de resolução no Xfce
+
+MiniOS fornece `/usr/bin/minios-virtual-resolution` até `minios-tools` e o inicia a partir da sessão de autostart do Xfce. Ele detecta máquinas virtuais comuns e utiliza o XRandR apenas quando ferramentas de convidado ativas ainda não estão gerenciando o display.
+
+Sem uma substituição, a resolução solicitada é `1280x800`. Use `virtres=WIDTHxHEIGHT` para solicitar outra resolução ou `novirtres` para desativar esse ajuste de MiniOS.
+Após um ajuste bem-sucedido, o utilitário cria `~/.config/minios/virtual-resolution-configured`. Em uma sessão persistente, ele não aplicará o ajuste automático novamente até que esse marcador seja removido.
 
 <a id="using-minios-as-a-virtualization-host"></a>
-## Usando o MiniOS como Host de Virtualização
+## Usando o MiniOS como host de virtualização
 
-O MiniOS oferece suporte nativo para execução de containers e máquinas virtuais nas edições Toolbox e Ultra. A edição Ultra fornece suporte completo ao Docker e KVM/QEMU, enquanto a Toolbox inclui apenas ferramentas de virtualização.
+Toolbox e Ultra incluem o stack QEMU/KVM utilizado para máquinas virtuais locais:
 
-<a id="docker-support"></a>
-### Suporte ao Docker
+- `qemu-system-x86`;
+- `qemu-utils`;
+- `libvirt-daemon-system`;
+- `virt-manager`.
 
-**Edição Ultra:** O Docker já vem pré-instalado, incluindo o lazydocker – uma interface para gerenciar o Docker
+Ultra inclui ainda seu stack Docker e `lazydocker` para cargas de trabalho em containers.
 
-**Outras edições:** O Docker pode ser instalado manualmente:
-```bash
-<a id="install-from-debian-repositories"></a>
-# Install from Debian repositories
-sudo apt update
-sudo apt install docker.io docker-compose
+Esta documentação não descreve a instalação de produtos de virtualização que não fazem parte de uma edição.
 
-<a id="or-install-the-official-version"></a>
-# Or install the official version
-curl -fsSL https://get.docker.com -o get-docker.sh
-sudo sh get-docker.sh
-```
+<a id="see-also"></a>
+## Veja também
 
-<a id="kvmqemu-support"></a>
-### Suporte ao KVM/QEMU
-
-**Edições Toolbox e Ultra:** As ferramentas KVM já vêm pré-instaladas, incluindo o virt-manager – uma interface gráfica para gerenciar máquinas virtuais
-
-**Outras edições:** As ferramentas de virtualização podem ser instaladas manualmente:
-```bash
-<a id="install-kvm-tools"></a>
-# Install KVM tools
-sudo apt update
-sudo apt install qemu-kvm libvirt-daemon-system virt-manager
-```
-
-<a id="virtualbox-support"></a>
-### Suporte ao VirtualBox
-
-O VirtualBox não está incluído nos repositórios oficiais do Debian 13, mas pode ser instalado pelos pacotes oficiais da Oracle:
-
-```bash
-<a id="download-deb-package-from-httpswwwvirtualboxorgwikilinuxdownloads"></a>
-# Download deb-package from https://www.virtualbox.org/wiki/Linux_Downloads
-<a id="and-install"></a>
-# and install
-sudo apt install ./virtualbox-*.deb
-```
-
-Os usuários são adicionados automaticamente ao grupo `vboxusers` para acessar os recursos do VirtualBox.
+- [Compatibilidade de hardware](Hardware-Compatibility-pt-BR)
+- [Descoberta do sistema no initrd](System-Discovery-pt-BR)
+- [Parâmetros de boot](Boot-Parameters-pt-BR)
+- [Pacotes e edições](Package-and-Edition-Contents-pt-BR)
