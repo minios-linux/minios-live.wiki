@@ -250,15 +250,14 @@ Las composiciones de Ejecutando ahora y Próximo arranque son independientes. Co
 Enumere los módulos que realmente componen la raíz actual de AUFS o OverlayFS, desde la prioridad más baja a la más alta:
 
 ```bash
-sb list
-sb list --json
+sudo sb2dir --keep-ownership --allow-special 06-example.sb example-root
 ```
 
 Enumere los módulos seleccionados por las reglas de arranque actuales:
 
 ```bash
-sb next-boot
-sb next-boot --json
+sb list
+sb list --json
 ```
 
 Estas consultas no requieren privilegios de root. Las reglas canónicas de [niveles de candidatos y reemplazo](Module-Loading-es#candidate-tiers) determinan qué origen suministra cada nombre base de Próximo arranque.
@@ -266,13 +265,14 @@ Estas consultas no requieren privilegios de root. Las reglas canónicas de [nive
 Para que un módulo de usuario esté disponible en el próximo arranque:
 
 ```bash
-sudo sb next-boot add 50-extra.sb
+sb next-boot
+sb next-boot --json
 ```
 
 MiniOS utiliza almacenamiento duradero y editable adecuado, prepara y valida la copia, y la publica de forma atómica sin reemplazar un módulo existente. El nombre de archivo debe cumplir con los filtros de arranque actuales. Elimine un módulo de usuario seleccionado por su nombre base exacto:
 
 ```bash
-sudo sb next-boot remove 50-extra.sb
+sudo sb next-boot add 50-extra.sb
 ```
 
 No se permite la eliminación de módulos base ni de módulos en fuentes de solo lectura o volátiles.
@@ -280,8 +280,7 @@ No se permite la eliminación de módulos base ni de módulos en fuentes de solo
 La activación en tiempo de ejecución es una operación independiente, solo para la sesión actual:
 
 ```bash
-sudo sb activate 50-extra.sb
-sudo sb deactivate 50-extra.sb
+sudo sb next-boot remove 50-extra.sb
 ```
 
 La activación y desactivación solo funcionan cuando `/` es actualmente una unión AUFS. No están disponibles en OverlayFS, y el soporte de AUFS del kernel por sí solo no es suficiente. Ningún comando modifica el Próximo arranque.
@@ -289,8 +288,8 @@ La activación y desactivación solo funcionan cuando `/` es actualmente una uni
 El despachador de conversión de compatibilidad requiere ambos operandos:
 
 ```bash
-sudo sb conv my-app-root 06-my-app.sb
-sudo sb conv 06-my-app.sb example-root
+sudo sb activate 50-extra.sb
+sudo sb deactivate 50-extra.sb
 ```
 
 El uso directo de `dir2sb` y `sb2dir` es preferible porque la conversión estándar puede ejecutarse sin privilegios de root.

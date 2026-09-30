@@ -250,15 +250,14 @@ Les compositions Actif et Prochain démarrage sont indépendantes. Voir [constru
 Liste les modules effectivement utilisés pour composer le root AUFS ou OverlayFS, du plus faible au plus fort :
 
 ```bash
-sb list
-sb list --json
+sudo sb2dir --keep-ownership --allow-special 06-example.sb example-root
 ```
 
 Liste les modules sélectionnés par les règles de démarrage en cours :
 
 ```bash
-sb next-boot
-sb next-boot --json
+sb list
+sb list --json
 ```
 
 Ces requêtes ne nécessitent pas les droits root. Les règles canoniques [de priorité des candidats et de remplacement](Module-Loading-fr#candidate-tiers) déterminent quelle source fournit chaque nom de module pour le prochain démarrage.
@@ -266,13 +265,14 @@ Ces requêtes ne nécessitent pas les droits root. Les règles canoniques [de pr
 Pour rendre un module utilisateur disponible au prochain démarrage :
 
 ```bash
-sudo sb next-boot add 50-extra.sb
+sb next-boot
+sb next-boot --json
 ```
 
 MiniOS utilise un stockage persistant adapté, prépare et valide la copie, puis la publie de façon atomique sans remplacer un module existant. Le nom de fichier doit respecter les filtres de démarrage actuels. Pour retirer un module utilisateur sélectionné, indiquez son nom exact :
 
 ```bash
-sudo sb next-boot remove 50-extra.sb
+sudo sb next-boot add 50-extra.sb
 ```
 
 La suppression est refusée pour les modules de base et ceux présents sur des sources en lecture seule ou volatiles.
@@ -280,8 +280,7 @@ La suppression est refusée pour les modules de base et ceux présents sur des s
 L’activation à l’exécution est une opération distincte, valable uniquement pour la session en cours :
 
 ```bash
-sudo sb activate 50-extra.sb
-sudo sb deactivate 50-extra.sb
+sudo sb next-boot remove 50-extra.sb
 ```
 
 L’activation et la désactivation ne fonctionnent que si `/` est actuellement une union AUFS. Elles sont indisponibles sur OverlayFS, et le seul support du noyau AUFS ne suffit pas. Aucune de ces commandes ne modifie le prochain démarrage.
@@ -289,8 +288,8 @@ L’activation et la désactivation ne fonctionnent que si `/` est actuellement 
 Le répartiteur de conversion de compatibilité requiert les deux opérandes :
 
 ```bash
-sudo sb conv my-app-root 06-my-app.sb
-sudo sb conv 06-my-app.sb example-root
+sudo sb activate 50-extra.sb
+sudo sb deactivate 50-extra.sb
 ```
 
 L’utilisation directe de `dir2sb` et de `sb2dir` est préférable, car la conversion classique peut s’effectuer sans droits root.

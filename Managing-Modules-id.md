@@ -250,15 +250,14 @@ Running Now dan Next Boot adalah komposisi yang terpisah. Lihat [konstruksi unio
 Daftar modul yang benar-benar membentuk root AUFS atau OverlayFS saat ini, dari prioritas terendah hingga tertinggi:
 
 ```bash
-sb list
-sb list --json
+sudo sb2dir --keep-ownership --allow-special 06-example.sb example-root
 ```
 
 Daftar modul yang dipilih berdasarkan aturan boot saat ini:
 
 ```bash
-sb next-boot
-sb next-boot --json
+sb list
+sb list --json
 ```
 
 Kueri ini tidak memerlukan akses root. Aturan kanonik [candidate-tier dan penggantian](Module-Loading-id#candidate-tiers) menentukan sumber mana yang menyediakan setiap basename Next Boot.
@@ -266,13 +265,14 @@ Kueri ini tidak memerlukan akses root. Aturan kanonik [candidate-tier dan pengga
 Untuk membuat modul pengguna tersedia pada boot berikutnya:
 
 ```bash
-sudo sb next-boot add 50-extra.sb
+sb next-boot
+sb next-boot --json
 ```
 
 MiniOS menggunakan penyimpanan tulis yang tahan lama, melakukan staging dan validasi salinan, serta mempublikasikannya secara atomik tanpa menggantikan modul yang sudah ada. Nama file harus memenuhi filter boot saat ini. Hapus modul pengguna terpilih berdasarkan basename persisnya:
 
 ```bash
-sudo sb next-boot remove 50-extra.sb
+sudo sb next-boot add 50-extra.sb
 ```
 
 Penghapusan ditolak untuk modul dasar serta modul di sumber read-only atau volatile.
@@ -280,8 +280,7 @@ Penghapusan ditolak untuk modul dasar serta modul di sumber read-only atau volat
 Aktivasi runtime adalah operasi terpisah, hanya berlaku untuk sesi saat ini:
 
 ```bash
-sudo sb activate 50-extra.sb
-sudo sb deactivate 50-extra.sb
+sudo sb next-boot remove 50-extra.sb
 ```
 
 Aktivasi dan deaktivasi hanya dapat dilakukan jika `/` saat ini merupakan union AUFS. Fitur ini tidak tersedia di OverlayFS, dan dukungan kernel AUFS saja tidak cukup. Kedua perintah ini tidak mengubah Next Boot.
@@ -289,8 +288,8 @@ Aktivasi dan deaktivasi hanya dapat dilakukan jika `/` saat ini merupakan union 
 Dispatcher konverter kompatibilitas memerlukan kedua operand:
 
 ```bash
-sudo sb conv my-app-root 06-my-app.sb
-sudo sb conv 06-my-app.sb example-root
+sudo sb activate 50-extra.sb
+sudo sb deactivate 50-extra.sb
 ```
 
 Penggunaan langsung `dir2sb` dan `sb2dir` lebih disarankan karena konversi biasa dapat dijalankan tanpa akses root.
