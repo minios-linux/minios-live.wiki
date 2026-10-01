@@ -30,30 +30,28 @@ Laufzeit-Aktivierung und -Deaktivierung sind nur verfügbar, wenn das Root-Datei
 <a id="inspecting-a-module"></a>
 ## Modul untersuchen
 
-Wählen Sie ein Modul aus, um dessen Quelltext, komprimierte Größe und Dateisystem-Inhalte anzuzeigen. Wenn die zugehörige Datei verfügbar ist, **In Ordner extrahieren** erstellt ein neues Verzeichnis mit den Moduldateien.
+Wählen Sie ein Modul aus, um dessen Speicherort, komprimierte Größe und Dateisystem-Inhalte anzuzeigen. Ist die zugehörige Datei verfügbar, können Sie sie **In Ordner extrahieren** verwenden, um ein neues Verzeichnis mit den Moduldateien zu erstellen.
 
-Für die Inspektion sind keine Administratorrechte erforderlich. **In Ordner extrahieren** fordert eine Administrator-Authentifizierung an, um Eigentümer, Berechtigungen und spezielle Dateien beizubehalten. Beim Extrahieren werden niemals vorhandene Ziele überschrieben oder das Quellmodul verändert.
+Für die Untersuchung sind keine Administratorrechte erforderlich. **In Ordner extrahieren** fordert jedoch eine Administrator-Authentifizierung an, um Eigentümer, Berechtigungen und spezielle Dateien beizubehalten. Beim Extrahieren werden niemals vorhandene Ziele überschrieben oder das Quellmodul verändert.
 
-Sie können auch eine lokale `.sb`-Datei aus dem Dateimanager öffnen. Das Öffnen einer Datei dient nur zur Inspektion; sie wird weder aktiviert noch zu Next Boot hinzugefügt.
+Sie können auch eine lokale `.sb`-Datei aus dem Dateimanager öffnen. Das Öffnen einer Datei dient nur zur Untersuchung; sie wird dadurch weder aktiviert noch zum nächsten Start hinzugefügt.
 
 <a id="creating-a-module"></a>
 ## Ein Modul erstellen
 
-Der Arbeitsbereich "Erstellen" verwendet einen **Konfigurieren**, **Überprüfen**, **Ausführen**, und **Ergebnis**-Ablauf. Ein erfolgreich erstelltes Modul bleibt als Datei am Ausgabespeicherort erhalten. Es wird nicht aktiviert und nicht automatisch zu Next Boot hinzugefügt.
+Der Arbeitsbereich „Erstellen“ verwendet einen **Konfigurieren**, **Überprüfen**, **Ausführen**, und **Ergebnis**-Ablauf. Ein erfolgreich erstelltes Modul bleibt als Datei am Ausgabepfad erhalten. Es wird nicht aktiviert und nicht automatisch zu Next Boot hinzugefügt.
 
-Verfügbare Methoden sind:
+Verfügbare Methoden:
 
-- **Pakete** installiert Repository-Pakete und ausgewählte lokale `.deb`-Dateien einschließlich Abhängigkeiten in einer isolierten MiniOS Build-Umgebung. Für die Paketinstallation ist eine Administrator-Authentifizierung erforderlich.
-- **Installationsskript** führt ein überprüftes Skript ohne interaktives Terminal aus. Ein optionaler Seed-Ordner kann Anfangsdateien bereitstellen. Das Skript läuft mit Administratorrechten, wird aber nicht im resultierenden Modul gespeichert.
-- **Interaktives Chroot** öffnet eine temporäre Root-Shell im eingebetteten Terminal. Geben Sie `exit` ein, wenn Sie fertig sind, und erstellen Sie dann das Modul, öffnen Sie die Shell erneut oder verwerfen Sie die Änderungen. Das Schließen oder Verwerfen der Sitzung verändert das laufende System nicht.
-- **Ordner** verpackt den Inhalt eines vorhandenen Verzeichnisses. Das Quellverzeichnis selbst wird nicht in das Modul verschachtelt. Der grafische Ablauf fordert Administratorrechte an, um geschützte Dateien zu lesen und Dateisystemattribute zu erhalten; das Quellverzeichnis bleibt unverändert. Extrahierte Ordner mit beibehaltenem Eigentum werden automatisch erkannt und behalten ihre Eigentümer. Für einen älteren extrahierten Ordner ohne Ursprungsnachweis wählen Sie **Quell-Eigentümer beibehalten** falls die Eigentümer erhalten bleiben müssen.
-- **Aktuelle Sitzungsänderungen** erfasst berechtigte Dateien und Löschungen aus der aktuellen beschreibbaren Sitzungsschicht. Es verwendet die Standard-MiniOS `savechanges`-Richtlinie, die Protokolle, Caches, Bootdaten und temporäre Laufzeitpfade auslässt. Das Lesen der vollständigen beschreibbaren Schicht erfordert Administratorrechte.
+- **Pakete** installiert Repository-Pakete und ausgewählte lokale `.deb`-Dateien einschließlich ihrer Abhängigkeiten in einer isolierten MiniOS-Build-Umgebung. Für die Paketinstallation ist eine Administrator-Authentifizierung erforderlich.
+- **Installationsskript** führt ein geprüftes Skript ohne interaktives Terminal aus. Ein optionaler Seed-Ordner kann Anfangsdateien bereitstellen. Das Skript läuft mit Administratorrechten, wird aber nicht im resultierenden Modul gespeichert.
+- **Interaktives Chroot** öffnet eine temporäre Root-Shell im eingebetteten Terminal. Geben Sie `exit` ein, wenn Sie fertig sind. Anschließend können Sie das Modul erstellen, die Shell erneut öffnen oder die Änderungen verwerfen. Das Schließen oder Verwerfen der Sitzung verändert das laufende System nicht.
+- **Ordner** verpackt den Inhalt eines bestehenden Verzeichnisses. Das Quellverzeichnis selbst wird nicht im Modul verschachtelt. Die normale Ordner-Konvertierung erfolgt ohne Root-Rechte, lässt die Quelle unverändert und setzt den Besitz im Modul auf root.
+- **Aktuelle Sitzungsänderungen** erfasst geeignete Dateien und Löschungen aus der aktuellen beschreibbaren Sitzungsschicht. Es verwendet die Standard-MiniOS `savechanges`-Richtlinie, die Protokolle, Caches, Bootdaten und temporäre Laufzeitpfade ausschließt. Das Auslesen der vollständigen beschreibbaren Schicht erfordert Administrator-Authentifizierung.
 
-Wählen Sie für jeden Ablauf einen neuen Ausgabepfad. Vorhandene Dateien werden nie überschrieben. Fortschritt und Backend-Diagnosen bleiben während eines Vorgangs sichtbar, und die Erfassung der aktuellen Sitzung kann abgebrochen werden.
+Wählen Sie für jeden Workflow einen neuen Ausgabepfad. Vorhandene Dateien werden nie überschrieben. Während einer laufenden Operation bleiben Fortschritt und Backend-Diagnosen sichtbar, und die Erfassung der aktuellen Sitzung kann abgebrochen werden.
 
-Für andere Ordner ändert der Standard-Ordner-Workflow gewöhnliche Benutzer- und Gruppen-IDs (1000–60000) außerhalb von `/home` und `/opt`, in root, behält System-IDs bei und macht Standard-Top-Level-Verzeichnisse root-owned. Eigentum, das bei einer früheren nicht privilegierten Extraktion verloren ging, kann mit dieser Option nicht wiederhergestellt werden.
-
-Aktuelle Sitzungsänderungen sind für die bequeme Standard-Erfassung gedacht, nicht zur Überprüfung aller enthaltenen Pfade. Eine laufende beschreibbare Schicht kann persönliche oder vertrauliche Daten enthalten. Für explizite `exact`, `clean` oder pfadbasierte Datenschutzrichtlinien verwenden Sie den Kommandozeilen-`savechanges`-Ablauf, wie beschrieben unter [Aktuelle Sitzungsänderungen erfassen](Managing-Modules-de#capture-current-session-changes).
+Aktuelle Sitzungsänderungen sind für die bequeme Standarderfassung gedacht, nicht für die Überprüfung jedes enthaltenen Pfads. Eine aktive beschreibbare Schicht kann persönliche oder vertrauliche Daten enthalten. Für gezielte `exact`, `clean`, oder pfadbasierte Datenschutzrichtlinien verwenden Sie das Kommandozeilen-`savechanges`-Workflow, wie beschrieben in [Aktuelle Sitzungsänderungen erfassen](Managing-Modules-de#capture-current-session-changes).
 
 <a id="drag-and-drop"></a>
 ## Drag & Drop
@@ -84,25 +82,23 @@ MiniOS-Module sind schreibgeschützte SquashFS-Dateisystem-Images, die üblicher
 Diese Anleitung dokumentiert die aktuellen MiniOS Tools-Kommandozeilen-Workflows. Für die grafische Anwendung siehe [MiniOS-Modulmanager](Managing-Modules-de). Für den vollständigen Image-Bauprozess und die Systemarchitektur siehe [Bau von MiniOS](Building-MiniOS-de). Die beim Bau von MiniOS verwendeten Paketlisten sind in der [CondinAPT-Dokumentation](CondinAPT-de) beschrieben.
 
 <a id="safety-and-privilege-boundaries"></a>
-### Sicherheits- und Privilegiengrenzen
+### Sicherheit und Privilegien
 
-Nicht jede Modul-Operation erfordert Root-Rechte:
+Nicht jede Moduloperation erfordert Root-Rechte:
 
-| Aktion | Rechte |
+| Vorgang | Privileg |
 |---|---|
-| Aktuelle oder nächste Boot-Module auflisten mit `sb` | Ohne Root |
-| Modul untersuchen mit `sb inspect` | Ohne Root |
-| Normale Kommandozeilen-`dir2sb` und `sb2dir`-Konvertierung | Ohne Root |
-| Eigentum beibehalten oder spezielle Dateien bei der Konvertierung erlauben | Root |
+| Aktuell laufend oder Nächster Start mit `sb` auflisten | Ohne Root |
+| Modul mit `sb inspect` inspizieren | Ohne Root |
+| Normale `dir2sb`- und `sb2dir`-Konvertierung | Ohne Root |
+| Eigentümer erhalten oder Spezialdateien bei der Konvertierung zulassen | Root |
 | Bauen mit `apt2sb`, `script2sb` oder `chroot2sb` | Root |
-| Sitzung erfassen mit `savechanges` | Root |
-| Aktivieren, deaktivieren, zu Next Boot hinzufügen oder aus Next Boot entfernen | Root |
+| Sitzung mit `savechanges` erfassen | Root |
+| Aktivieren, deaktivieren, zum nächsten Start hinzufügen oder daraus entfernen | Root |
 
-Die Builder verwenden eine isolierte Union und installieren keine Pakete oder Skriptänderungen im laufenden Root. Auch die Erstellung aktiviert das Ergebnis nicht und wählt es nicht für den nächsten Boot aus.
+Die Builder verwenden ein isoliertes Union-Dateisystem und installieren keine Pakete oder Skriptänderungen ins laufende Root. Auch die Erstellung aktiviert das Ergebnis nicht und wählt es nicht für den nächsten Start aus.
 
-Die grafischen Abläufe "Ordner" und "In Ordner extrahieren" fordern Administratorrechte an, um geschützte Dateien zu verarbeiten und Dateisystemattribute zu erhalten.
-
-Aktuelle Konverter und Builder verwenden eine No-Replace-Publikation. Ein bereits vorhandenes Ziel, auch symbolische Links, wird nicht überschrieben. Wählen Sie einen neuen Ausgabepfad oder entfernen Sie das alte Ziel explizit selbst.
+Aktuelle Konverter und Builder nutzen No-Replace-Publikation. Ein bereits existierendes Ziel, auch symbolische Links, wird nicht überschrieben. Wählen Sie einen neuen Ausgabepfad oder prüfen und entfernen Sie das alte Ziel explizit selbst.
 
 Verwenden Sie die `--help`-Ausgabe jedes Befehls als Referenz für die installierte Version. Die Standard-Komprimierungsoptionen des Builders sind `zstd` (Standard), `gzip`, `lzo` und `xz`; `dir2sb` unterstützt außerdem `lz4`.
 
@@ -171,7 +167,7 @@ Befehle, die in der Shell eingegeben werden, werden beim Laden des Moduls nicht 
 Das aufgeteilte `prepare`, `shell`, `finish` und `cancel` Lebenszyklusmodell existiert für geschützte grafische Frontends. Für die normale Terminalnutzung verwenden Sie den oben gezeigten interaktiven Einzelbefehl.
 
 <a id="create-a-module-from-a-directory"></a>
-### Modul aus Verzeichnis erstellen
+### Ein Modul aus einem Verzeichnis erstellen
 
 `dir2sb` verpackt den Inhalt eines vorbereiteten Verzeichnisses in ein neues Modul. Beide Operanden sind erforderlich:
 
@@ -180,9 +176,7 @@ dir2sb my-app-root 06-my-app.sb
 dir2sb --comp xz my-app-root 06-my-app-xz.sb
 ```
 
-Die normale Konvertierung erfolgt ohne Root-Rechte. Die Quelle bleibt unverändert, gewöhnliche Benutzer- und Gruppen-IDs (1000–60000) werden außerhalb von `/home` und `/opt`, zu root geändert, System-IDs bleiben erhalten und Standard-Top-Level-Verzeichnisse werden root-owned. Geräte-Knoten, Sockets und FIFOs werden abgelehnt, das Ziel wird nie überschrieben. `--keep-ownership` behält alle Quell-Eigentümer und `--allow-special` erlaubt spezielle Dateien; beides erfordert Root.
-
-`sb2dir` schreibt `.minios-module-origin.json` in das extrahierte Verzeichnis. Wenn beim Extrahieren das Eigentum erhalten blieb, `dir2sb` erkennt diesen Nachweis und behält beim erneuten Verpacken automatisch Eigentümer und spezielle Dateien bei; der Nachweis selbst wird nicht in das neue Modul übernommen. Ein Verzeichnis, das ohne Eigentumserhalt extrahiert wurde, kann nicht erneut verpackt werden, da die ursprünglichen Eigentümer nicht mehr bekannt sind. Extrahieren Sie das ursprüngliche Modul stattdessen erneut mit den privilegierten Optionen.
+Die Standard-Konvertierung benötigt keine Root-Rechte. Die Quelle bleibt unverändert, Eigentümer im Modul werden auf root normalisiert, Gerätedateien, Sockets und FIFOs werden abgelehnt und das Ziel wird nie überschrieben. Verwenden Sie `--keep-ownership` oder `--allow-special` nur, wenn diese privilegierten Semantiken benötigt werden.
 
 <a id="capture-current-session-changes"></a>
 ### Änderungen der aktuellen Sitzung erfassen
@@ -236,7 +230,7 @@ sb inspect 06-example.sb
 sb inspect 06-example.sb --json
 ```
 
-Die Inspektion ist ohne Root-Rechte möglich und funktioniert auch außerhalb einer laufenden MiniOS-Sitzung.
+Die Inspektion erfolgt ohne Root-Rechte und funktioniert auch außerhalb einer laufenden MiniOS-Sitzung.
 
 Ein Modul in ein neues Verzeichnis extrahieren:
 
@@ -244,38 +238,38 @@ Ein Modul in ein neues Verzeichnis extrahieren:
 sb2dir 06-example.sb example-root
 ```
 
-Die normale Extraktion ist ohne Root-Rechte möglich und verändert die Quelle nicht. Das Zielverzeichnis darf nicht existieren. Spezielle Dateien werden abgelehnt, es sei denn, `--allow-special` mit ausreichenden Rechten angefordert wird.
+Die normale Extraktion erfolgt ohne Root-Rechte und verändert die Quelle nicht. Das Zielverzeichnis darf nicht existieren. Spezielle Dateien werden abgelehnt, es sei denn,`--allow-special` dies wird mit ausreichenden Rechten angefordert.
 
-Für ein Verzeichnis, das originalgetreu wiederverpackt werden kann, extrahieren Sie mit Administratorrechten und behalten Eigentümer sowie spezielle Dateien bei:
+Um ein Verzeichnis originalgetreu wiederverpacken zu können, extrahieren Sie mit Administratorrechten und behalten Sie Besitzrechte sowie spezielle Dateien bei:
 
 ```bash
 sudo sb2dir --keep-ownership --allow-special 06-example.sb example-root
 ```
 
-Die Extraktion zeichnet den Ursprung des Moduls in `.minios-module-origin.json` im neuen Verzeichnis auf. Eine Extraktion ohne Eigentumserhalt vermerkt, dass das Eigentum nicht erhalten wurde; ein solches Verzeichnis kann nicht an `dir2sb` zurückgegeben werden. Bewahren Sie den Ursprungsnachweis bei einer privilegierten Extraktion bis zum erneuten Verpacken auf.
+Bei der Extraktion wird die Herkunft des Moduls in`.minios-module-origin.json` im neuen Verzeichnis dokumentiert. Bei einer Extraktion ohne Root-Rechte wird vermerkt, dass Besitzrechte nicht erhalten wurden; ein solches Verzeichnis kann nicht zurückgegeben werden an`dir2sb`. Bewahren Sie den Herkunftsnachweis bei einer privilegierten Extraktion bis zum erneuten Verpacken auf.
 
-Von aktuellen `sb2dir` erzeugte Verzeichnisse sind normale Verzeichnisse. `rmsbdir` , `sb rm` und `sb rmdir` sind veraltete Kompatibilitätsbefehle, die das Entfernen immer verweigern; sie führen weder ein Unmount noch ein rekursives Löschen durch. Überprüfen Sie einen extrahierten Pfad und dessen Inhalt, bevor Sie ihn mit Standard-Dateisystemwerkzeugen entfernen.
+Von aktuellen`sb2dir` erzeugte Verzeichnisse sind normale Verzeichnisse.`rmsbdir`, `sb rm`, und `sb rmdir` sind veraltete Kompatibilitätsbefehle, die das Entfernen immer verweigern; sie lösen kein Aushängen oder rekursives Löschen aus. Prüfen Sie einen extrahierten Pfad und dessen Inhalte, bevor Sie ihn mit Standard-Dateisystemwerkzeugen entfernen.
 
 <a id="manage-running-and-next-boot-modules"></a>
 ### Laufende und nächste Boot-Module verwalten
 
-Running Now und Next Boot sind unabhängige Zusammenstellungen. Siehe [Union-Erstellung und Laufzeitaktivierung](Module-Loading-de#union-construction) für die Boot-/Laufzeit-Grenze und warum die beiden Listen unterschiedlich sein können.
+Aktuelle Laufzeit und Nächster Boot sind unabhängige Zusammenstellungen. Siehe[Union-Erstellung und Aktivierung zur Laufzeit](Module-Loading-de#union-construction) für die Trennung zwischen Boot- und Laufzeit sowie die Gründe, warum sich beide Listen unterscheiden können.
 
-Listen Sie die tatsächlich die aktuelle AUFS- oder OverlayFS-Root zusammensetzenden Module von niedrigster zu höchster Priorität auf:
+Zeigt die tatsächlich für das aktuelle AUFS- oder OverlayFS-Root verwendeten Module, von niedrigster bis höchster Priorität:
 
 ```bash
 sb list
 sb list --json
 ```
 
-Listen Sie die durch die aktuellen Boot-Regeln ausgewählten Module auf:
+Zeigt die Module, die nach den aktuellen Boot-Regeln ausgewählt wurden:
 
 ```bash
 sb next-boot
 sb next-boot --json
 ```
 
-Diese Abfragen sind ohne Root-Rechte möglich. Die maßgeblichen [Kandidaten-Tier- und Ersetzungsregeln](Module-Loading-de#candidate-tiers) bestimmen, welche Quelle für jeden Next Boot-Basename verwendet wird.
+Diese Abfragen benötigen keine Root-Rechte. Die offiziellen[Kandidatentier- und Ersetzungsregeln](Module-Loading-de#candidate-tiers) bestimmen, welche Quelle für jeden Next Boot-Basename verwendet wird.
 
 So machen Sie ein Benutzermodul beim nächsten Boot verfügbar:
 
@@ -283,7 +277,7 @@ So machen Sie ein Benutzermodul beim nächsten Boot verfügbar:
 sudo sb next-boot add 50-extra.sb
 ```
 
-MiniOS verwendet geeignetes dauerhaftes beschreibbares Speichermedium, bereitet die Kopie vor und validiert sie und veröffentlicht sie atomar, ohne ein vorhandenes Modul zu ersetzen. Der Dateiname muss die aktuellen Boot-Filter erfüllen. Entfernen Sie ein ausgewähltes Benutzermodul anhand seines exakten Basenamens:
+MiniOS verwendet geeigneten, dauerhaften, beschreibbaren Speicher, bereitet die Kopie vor, prüft sie und veröffentlicht sie atomar, ohne ein bestehendes Modul zu ersetzen. Der Dateiname muss den aktuellen Boot-Filtern entsprechen. Entfernen Sie ein ausgewähltes Benutzermodul anhand seines exakten Basenamens:
 
 ```bash
 sudo sb next-boot remove 50-extra.sb
@@ -291,14 +285,14 @@ sudo sb next-boot remove 50-extra.sb
 
 Das Entfernen wird für Basismodule sowie für Module auf schreibgeschützten oder flüchtigen Quellen verweigert.
 
-Die Laufzeitaktivierung ist ein separater, nur für die Sitzung gültiger Vorgang:
+Die Aktivierung zur Laufzeit ist ein separater, nur für die Sitzung gültiger Vorgang:
 
 ```bash
 sudo sb activate 50-extra.sb
 sudo sb deactivate 50-extra.sb
 ```
 
-Aktivierung und Deaktivierung funktionieren nur, wenn `/` aktuell eine AUFS-Union ist. Sie sind auf OverlayFS nicht verfügbar, und Kernel-AUFS-Unterstützung allein reicht nicht aus. Keiner der Befehle ändert Next Boot.
+Aktivierung und Deaktivierung funktionieren nur, wenn`/` aktuell eine AUFS-Union ist. Sie stehen auf OverlayFS nicht zur Verfügung, und allein Kernel-AUFS-Unterstützung reicht nicht aus. Keiner der Befehle ändert Next Boot.
 
 Der Kompatibilitäts-Konverter-Dispatcher benötigt beide Operanden:
 
@@ -307,7 +301,7 @@ sudo sb conv my-app-root 06-my-app.sb
 sudo sb conv 06-my-app.sb example-root
 ```
 
-Direkte `dir2sb` und `sb2dir`-Verwendung ist vorzuziehen, da die normale Konvertierung ohne Root-Rechte möglich ist.
+Direkte`dir2sb` und `sb2dir`-Verwendung ist vorzuziehen, da die normale Konvertierung auch ohne Root-Rechte ausgeführt werden kann.
 
 <a id="related-documentation-1"></a>
 ### Verwandte Dokumentation

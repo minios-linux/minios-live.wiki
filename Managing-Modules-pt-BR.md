@@ -30,30 +30,28 @@ Alterações para o próximo boot estão disponíveis apenas quando MiniOS encon
 <a id="inspecting-a-module"></a>
 ## Inspecionando um módulo
 
-Selecione um módulo para ver seu código-fonte, tamanho compactado e conteúdo do sistema de arquivos. Se o arquivo de origem estiver disponível, **Extrair para Pasta** cria um novo diretório com os arquivos do módulo.
+Selecione um módulo para ver a localização do arquivo de origem, o tamanho compactado e o conteúdo do sistema de arquivos. Se o arquivo de origem estiver disponível, **Extrair para Pasta** cria um novo diretório contendo os arquivos do módulo.
 
-A inspeção não exige privilégios de administrador. **Extrair para Pasta** solicita autenticação de administrador para manter proprietários, permissões e arquivos especiais. A extração nunca substitui um destino existente nem altera o módulo de origem.
+A inspeção não requer privilégios de administrador. **Extrair para Pasta** solicita autenticação de administrador para manter proprietários, permissões e arquivos especiais. A extração nunca substitui um destino existente nem altera o módulo de origem.
 
 Você também pode abrir um arquivo local `.sb` pelo gerenciador de arquivos. Abrir um arquivo apenas inspeciona; não ativa nem adiciona ao Próxima Inicialização.
 
 <a id="creating-a-module"></a>
 ## Criando um módulo
 
-O espaço de trabalho Criar utiliza um fluxo de **Configurar**, **Revisar**, **Executar**, e **Resultado**. Um módulo criado com sucesso permanece como um arquivo no local de saída. Ele não é ativado nem adicionado automaticamente à Próxima Inicialização.
+O espaço de trabalho Criar utiliza um fluxo de **Configuração**, **Revisão**, **Execução**, e **Resultado**. Um módulo criado com sucesso permanece como um arquivo no local de saída. Ele não é ativado nem adicionado ao Próximo Boot automaticamente.
 
 Os métodos disponíveis são:
 
-- **Pacotes** instala pacotes de repositório e arquivos locais selecionados `.deb`, incluindo suas dependências, em um ambiente de build isolado MiniOS. A instalação de pacotes exige autenticação de administrador.
-- **Script de Instalação** executa um script revisado sem terminal interativo. Uma pasta inicial opcional pode fornecer arquivos iniciais. O script é executado com privilégios de administrador, mas não é armazenado no módulo resultante.
+- **Pacotes** instala pacotes do repositório e arquivos locais selecionados `.deb`, incluindo suas dependências, em um ambiente de build isolado MiniOS. A instalação de pacotes requer autenticação de administrador.
+- **Script de Instalação** executa um script revisado sem terminal interativo. Uma pasta de origem opcional pode fornecer arquivos iniciais. O script é executado com privilégios de administrador, mas não é armazenado no módulo resultante.
 - **Chroot Interativo** abre um shell root temporário no terminal embutido. Digite `exit` ao finalizar, então crie o módulo, reabra o shell ou descarte as alterações. Fechar ou descartar a sessão não altera o sistema em execução.
-- **Pasta** empacota o conteúdo de um diretório existente. O diretório de origem não é aninhado dentro do módulo. O fluxo gráfico solicita autenticação de administrador para ler arquivos protegidos e preservar atributos do sistema de arquivos; a origem permanece inalterada. Pastas extraídas com preservação de propriedade são reconhecidas automaticamente e mantêm seus proprietários. Para uma pasta extraída antiga sem registro de origem, selecione **Preservar propriedade da origem** se for necessário manter os proprietários.
-- **Alterações da Sessão Atual** captura arquivos elegíveis e exclusões da camada gravável atual da sessão. Utiliza a política padrão MiniOS `savechanges` , que omite logs, caches, dados de boot e caminhos temporários de runtime. Ler toda a camada gravável exige autenticação de administrador.
+- **Pasta** empacota o conteúdo de um diretório existente. O diretório de origem não é incluído dentro do módulo. A conversão de pasta padrão não requer root, mantém a origem inalterada e normaliza a propriedade dos arquivos no módulo para root.
+- **Alterações da Sessão Atual** captura arquivos elegíveis e exclusões da camada gravável da sessão atual. Utiliza a política padrão MiniOS `savechanges`, que omite logs, caches, dados de boot e caminhos temporários de runtime. A leitura da camada gravável completa requer autenticação de administrador.
 
 Escolha um novo caminho de saída para cada fluxo de trabalho. Arquivos existentes nunca são sobrescritos. O progresso e diagnósticos do backend permanecem visíveis durante a operação, e a captura da sessão atual pode ser cancelada.
 
-Para outras pastas, o fluxo padrão Pasta altera os IDs de usuário e grupo comuns (1000–60000) para root fora de `/home` e `/opt`, mantém os IDs de sistema e torna diretórios padrão de nível superior pertencentes ao root. Propriedade perdida em uma extração anterior sem privilégios não pode ser recuperada por esta opção.
-
-Alterações da Sessão Atual são voltadas para uma captura padrão prática, não para revisão de cada caminho incluído. Uma camada gravável ativa pode conter dados pessoais ou confidenciais. Para políticas explícitas de `exact`, `clean`, ou seleção de caminhos para privacidade, utilize o fluxo de linha de comando `savechanges` descrito em [Capturar alterações da sessão atual](Managing-Modules-pt-BR#capture-current-session-changes).
+Alterações da Sessão Atual são destinadas à captura padrão e prática, não para revisão detalhada de cada caminho incluído. Uma camada gravável ativa pode conter dados pessoais ou confidenciais. Para políticas explícitas de `exact`, `clean`, ou políticas de privacidade por caminho, utilize o fluxo de trabalho de linha de comando `savechanges` descrito em [Capturar alterações da sessão atual](Managing-Modules-pt-BR#capture-current-session-changes).
 
 <a id="drag-and-drop"></a>
 ## Arrastar e soltar
@@ -84,27 +82,25 @@ Os módulos MiniOS são imagens de sistema de arquivos SquashFS somente leitura,
 Este guia documenta os fluxos de trabalho atuais do MiniOS Tools na linha de comando. Para o aplicativo gráfico, consulte o [Gerenciador de módulos MiniOS](Managing-Modules-pt-BR). Para o processo completo de construção de imagem e arquitetura do sistema, veja [Construindo MiniOS](Building-MiniOS-pt-BR). As listas de pacotes usadas durante a construção do MiniOS são descritas na [documentação CondinAPT](CondinAPT-pt-BR).
 
 <a id="safety-and-privilege-boundaries"></a>
-### Limites de segurança e privilégios
+### Segurança e limites de privilégio
 
 Nem toda operação de módulo exige root:
 
 | Operação | Privilégio |
 |---|---|
-| Listar em Execução Agora ou Próxima Inicialização com `sb` | Sem root |
+| Listar Em Execução Agora ou Próximo Boot com `sb` | Sem root |
 | Inspecionar um módulo com `sb inspect` | Sem root |
-| Conversão comum de linha de comando `dir2sb` e `sb2dir` | Sem root |
-| Preservar propriedade ou permitir arquivos especiais durante a conversão | Root |
-| Build com `apt2sb`, `script2sb` ou `chroot2sb` | Root |
+| Conversão comum `dir2sb` e `sb2dir` | Sem root |
+| Preservar propriedade ou permitir arquivos especiais na conversão | Root |
+| Construir com `apt2sb`, `script2sb` ou `chroot2sb` | Root |
 | Capturar a sessão com `savechanges` | Root |
-| Ativar, desativar, adicionar à Próxima Inicialização ou remover da Próxima Inicialização | Root |
+| Ativar, desativar, adicionar ao Próximo Boot ou remover do Próximo Boot | Root |
 
-Os construtores usam uma união isolada e não instalam pacotes nem alterações de script no root em execução. A criação também não ativa o resultado nem o seleciona para a próxima inicialização.
+Os construtores usam uma união isolada e não instalam pacotes nem alterações de scripts no root em execução. A criação também não ativa o resultado nem o seleciona para o próximo boot.
 
-Os fluxos gráficos Pasta e Extrair para Pasta solicitam autenticação de administrador para lidar com arquivos protegidos e preservar atributos do sistema de arquivos.
+Os conversores e construtores atuais usam publicação sem substituição. Um destino já existente, incluindo links simbólicos, não é sobrescrito. Escolha um novo caminho de saída ou revise e remova explicitamente a saída antiga.
 
-Conversores e construtores atuais utilizam publicação sem substituição. Um destino já existente, incluindo links simbólicos, não é sobrescrito. Escolha um novo caminho de saída ou revise e remova manualmente a saída antiga.
-
-Use a saída `--help` de cada comando como referência da versão instalada. As opções padrão de compactação do construtor são `zstd` (padrão), `gzip` , `lzo` e `xz`; `dir2sb` também suporta `lz4`.
+Use a saída `--help` de cada comando como referência da versão instalada. As opções padrão de compressão do construtor são `zstd` (padrão), `gzip`, `lzo` e `xz`; `dir2sb` também suporta `lz4`.
 
 <a id="module-names-and-filter-levels"></a>
 ### Nomes de módulos e níveis de filtro
@@ -180,9 +176,7 @@ dir2sb my-app-root 06-my-app.sb
 dir2sb --comp xz my-app-root 06-my-app-xz.sb
 ```
 
-A conversão comum é sem root. Mantém a origem inalterada, altera os IDs de usuário e grupo comuns (1000–60000) para root fora de `/home` e `/opt`, mantém IDs de sistema e torna diretórios padrão de nível superior pertencentes ao root. Rejeita nós de dispositivo, sockets e FIFOs, e nunca sobrescreve o destino. `--keep-ownership` preserva todos os proprietários da origem e `--allow-special` permite arquivos especiais; ambos exigem root.
-
-`sb2dir` grava `.minios-module-origin.json` no diretório extraído. Se a extração preservou a propriedade, `dir2sb` reconhece esse registro e preserva automaticamente proprietários e arquivos especiais ao reempacotar; o registro em si não é incluído no novo módulo. Um diretório extraído sem preservação de propriedade não pode ser reempacotado, pois os proprietários originais não são mais conhecidos. Extraia o módulo original novamente com as opções privilegiadas.
+A conversão comum não requer root. Ela mantém a origem inalterada, normaliza a propriedade dos arquivos no módulo para root, rejeita nós de dispositivo, sockets e FIFOs, e nunca sobrescreve o destino. Use `--keep-ownership` ou `--allow-special` apenas quando essas permissões privilegiadas forem necessárias.
 
 <a id="capture-current-session-changes"></a>
 ### Capturar alterações da sessão atual
@@ -229,14 +223,14 @@ A captura da sessão pode manter exclusões de arquivos suportadas e opacidade d
 <a id="inspect-and-extract-modules"></a>
 ### Inspecionar e extrair módulos
 
-Inspecione um módulo sem montar ou extrair:
+Inspecione um módulo sem montá-lo ou extraí-lo:
 
 ```bash
 sb inspect 06-example.sb
 sb inspect 06-example.sb --json
 ```
 
-A inspeção é sem root e também funciona fora de uma sessão MiniOS em execução.
+A inspeção é rootless e também funciona fora de uma sessão MiniOS em execução.
 
 Extraia um módulo para um novo diretório:
 
@@ -244,24 +238,24 @@ Extraia um módulo para um novo diretório:
 sb2dir 06-example.sb example-root
 ```
 
-A extração comum é sem root e não modifica a origem. O diretório de destino não deve existir. Arquivos especiais são rejeitados, a menos que `--allow-special` seja solicitado com privilégio suficiente.
+A extração comum é rootless e não altera a origem. O diretório de destino não pode existir. Arquivos especiais são rejeitados, a menos que `--allow-special` seja solicitado com privilégio suficiente.
 
-Para um diretório que possa ser reempacotado fielmente, extraia com privilégios de administrador e mantenha propriedade e arquivos especiais:
+Para um diretório que possa ser reempacotado fielmente, extraia com privilégios de administrador e mantenha a propriedade e arquivos especiais:
 
 ```bash
 sudo sb2dir --keep-ownership --allow-special 06-example.sb example-root
 ```
 
-A extração registra a origem do módulo em `.minios-module-origin.json` dentro do novo diretório. A extração sem root registra que a propriedade não foi preservada; esse diretório não pode ser devolvido para `dir2sb`. Mantenha o registro de origem com uma extração privilegiada até o reempacotamento.
+A extração registra a origem do módulo em `.minios-module-origin.json` dentro do novo diretório. A extração rootless registra que a propriedade não foi preservada; esse diretório não pode ser enviado de volta para `dir2sb`. Mantenha o registro de origem em uma extração privilegiada até o reempacotamento.
 
-Diretórios produzidos pelos atuais `sb2dir` são diretórios comuns. `rmsbdir` , `sb rm` e `sb rmdir` são comandos de compatibilidade obsoletos que sempre recusam remoção; não desmontam nem excluem nada recursivamente. Revise um caminho extraído e seu conteúdo antes de removê-lo com ferramentas padrão do sistema de arquivos.
+Diretórios produzidos pelo atual `sb2dir` são diretórios comuns. `rmsbdir` , `sb rm` e `sb rmdir` são comandos de compatibilidade descontinuados que sempre recusam remoção; eles não desmontam nem excluem nada recursivamente. Revise um caminho extraído e seu conteúdo antes de removê-lo com ferramentas padrão do sistema de arquivos.
 
 <a id="manage-running-and-next-boot-modules"></a>
-### Gerenciar módulos em execução e na próxima inicialização
+### Gerenciar módulos em execução e no próximo boot
 
-Em Execução Agora e Próxima Inicialização são composições independentes. Veja [construção de união e ativação em tempo de execução](Module-Loading-pt-BR#union-construction) para entender o limite entre boot e runtime e por que as duas listas podem ser diferentes.
+Execução Atual e Próximo Boot são composições independentes. Veja [construção de união e ativação em tempo de execução](Module-Loading-pt-BR#union-construction) para entender o limite entre boot e execução e por que as duas listas podem ser diferentes.
 
-Liste os módulos realmente compondo o root atual AUFS ou OverlayFS, da menor para a maior prioridade:
+Liste os módulos que realmente compõem o root atual de AUFS ou OverlayFS, da menor para a maior prioridade:
 
 ```bash
 sb list
@@ -275,15 +269,15 @@ sb next-boot
 sb next-boot --json
 ```
 
-Essas consultas são sem root. As regras canônicas de [prioridade de candidatos e substituição](Module-Loading-pt-BR#candidate-tiers) determinam qual origem fornece cada nome-base da Próxima Inicialização.
+Essas consultas são rootless. As regras canônicas de [prioridade de candidatos e substituição](Module-Loading-pt-BR#candidate-tiers) determinam qual origem fornece cada nome base do Próximo Boot.
 
-Para disponibilizar um módulo de usuário na próxima inicialização:
+Para disponibilizar um módulo de usuário no próximo boot:
 
 ```bash
 sudo sb next-boot add 50-extra.sb
 ```
 
-MiniOS utiliza armazenamento gravável durável adequado, prepara e valida a cópia, e publica de forma atômica sem substituir um módulo existente. O nome do arquivo deve atender aos filtros de boot atuais. Remova um módulo de usuário selecionado pelo nome-base exato:
+MiniOS utiliza armazenamento gravável e durável apropriado, prepara e valida a cópia, e a publica de forma atômica sem substituir um módulo existente. O nome do arquivo deve atender aos filtros de boot atuais. Remova um módulo de usuário selecionado pelo nome base exato:
 
 ```bash
 sudo sb next-boot remove 50-extra.sb
@@ -298,16 +292,16 @@ sudo sb activate 50-extra.sb
 sudo sb deactivate 50-extra.sb
 ```
 
-A ativação e desativação só funcionam quando `/` está atualmente em uma união AUFS. Não estão disponíveis em OverlayFS, e o suporte do kernel AUFS sozinho não é suficiente. Nenhum dos comandos altera a Próxima Inicialização.
+A ativação e desativação só funcionam quando `/` é atualmente uma união AUFS. Não estão disponíveis em OverlayFS, e apenas o suporte do kernel AUFS não é suficiente. Nenhum desses comandos altera o Próximo Boot.
 
-O despachante de conversão de compatibilidade exige ambos os operandos:
+O despachante do conversor de compatibilidade exige ambos os operandos:
 
 ```bash
 sudo sb conv my-app-root 06-my-app.sb
 sudo sb conv 06-my-app.sb example-root
 ```
 
-O uso direto de `dir2sb` e `sb2dir` é preferível, pois a conversão comum pode ser feita sem root.
+O uso direto de `dir2sb` e `sb2dir` é preferível, pois a conversão comum pode ser feita sem privilégios de root.
 
 <a id="related-documentation-1"></a>
 ### Documentação relacionada

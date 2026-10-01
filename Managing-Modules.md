@@ -28,7 +28,7 @@ Next-boot changes are available only when MiniOS finds suitable durable, writabl
 
 ## Inspecting a module
 
-Select a module to see its source, compressed size, and filesystem contents. If its backing file is available, **Extract to Folder** creates a new directory containing the module files.
+Select a module to see its backing-file location, compressed size, and filesystem contents. If its backing file is available, **Extract to Folder** creates a new directory containing the module files.
 
 Inspection does not require administrator privileges. **Extract to Folder** asks for administrator authentication so it can retain owners, permissions, and special files. Extraction never replaces an existing destination or changes the source module.
 
