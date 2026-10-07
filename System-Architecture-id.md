@@ -1,23 +1,23 @@
 <a id="system-architecture"></a>
 # Arsitektur sistem
 
-MiniOS melakukan boot sistem operasi hanya-baca yang dirakit dari modul-modul SquashFS dan menambahkan satu lapisan yang dapat ditulis untuk sesi saat ini. Initramfs bertanggung jawab untuk menemukan media, memilih modul dan persistensi, membangun root filesystem, menerapkan konfigurasi awal, dan menyerahkan kontrol ke sistem init yang terpasang.
+MiniOS melakukan boot sistem operasi hanya-baca yang dirakit dari modul-modul SquashFS dan menambahkan satu lapisan tulis untuk sesi saat ini. Initramfs bertanggung jawab menemukan media, memilih modul dan persistensi, membangun root filesystem, menerapkan konfigurasi awal, lalu menyerahkan kontrol ke sistem init yang terpasang.
 
 <a id="boot-discovery"></a>
-## Penemuan boot
+## Deteksi boot
 
-Bootloader BIOS atau UEFI memuat kernel Linux dan initramfs MiniOS dari `minios/boot/`. Initramfs kemudian menemukan pohon data MiniOS yang berisi modul live. Sumber bisa lokal, dipilih secara interaktif, atau disediakan melalui jalur jaringan yang didukung; ISO lokal akan di-mount secara loop sebelum pohon datanya digunakan. Urutan prioritas dan bentuk `from=` yang diterima dijelaskan di [Penemuan sistem Initrd](System-Discovery-id).
+Bootloader BIOS atau UEFI memuat kernel Linux dan initramfs MiniOS dari `minios/boot/`. Kemudian initramfs mendeteksi pohon data MiniOS yang berisi modul live. Sumber dapat lokal, dipilih secara interaktif, atau disediakan melalui jalur jaringan yang didukung; ISO lokal akan di-mount loop sebelum pohon datanya digunakan. Urutan prioritas dan bentuk yang diterima dijelaskan dalam `from=` dokumentasi [Penemuan sistem Initrd](System-Discovery-id).
 
-Tahap penemuan yang sama mendukung sumber ISO HTTP dan PXE. Jaringan awal-boot opsional hanya untuk **memuat MiniOS melalui jaringan** (PXE / HTTP ISO). Ini bukan konfigurasi jaringan sesi yang bersifat permanen. Lihat [Boot jaringan](Network-Boot-id).
+Tahap deteksi yang sama mendukung sumber ISO HTTP dan PXE. Jaringan awal-boot opsional hanya digunakan untuk **memuat MiniOS melalui jaringan** (PXE / HTTP ISO). Ini bukan konfigurasi jaringan sesi yang bersifat permanen. Lihat [Boot jaringan](Network-Boot-id).
 
-Setelah penemuan, MiniOS dapat secara opsional menyiapkan salinan RAM. Apakah sumber asli tetap dibutuhkan tergantung pada mode salin, persistensi, dan keberhasilan pelepasan. Lihat [Mode boot](Boot-Modes-id) untuk model operasionalnya.
+Setelah deteksi, MiniOS dapat secara opsional menyiapkan salinan RAM. Apakah sumber asli masih dibutuhkan tergantung pada mode penyalinan, persistensi, dan keberhasilan pemutusan. Lihat [Mode boot](Boot-Modes-id) untuk model operasional.
 
 <a id="module-composition"></a>
 ## Komposisi modul
 
-Setiap file `.sb` adalah filesystem SquashFS hanya-baca. Modul bawaan disimpan langsung di bawah `minios/`; lokasi modul tambahan dapat berkontribusi pada komposisi berurutan. Initramfs memilih, mengurutkan, dan me-mount lapisan hanya-baca yang dihasilkan. Kandidat tier, penggantian basename, filter, ekstensi bundle kustom, dan koordinasi kernel yang sedang berjalan dijelaskan di [Pemrosesan modul Initrd](Module-Loading-id).
+Setiap `.sb` file adalah filesystem SquashFS hanya-baca. Modul bawaan disimpan langsung di bawah `minios/`; lokasi modul tambahan dapat berkontribusi pada komposisi berurutan. Initramfs memilih, mengurutkan, dan me-mount lapisan hanya-baca yang dihasilkan. Kandidat tier, penggantian basename, filter, ekstensi bundle kustom, dan koordinasi kernel berjalan diatur dalam [Pemrosesan modul Initrd](Module-Loading-id).
 
-Citra Xfce yang umum berisi peran berurutan berikut, meskipun nama dan jumlah pastinya tergantung pada build dan modul yang dilewati untuk target tersebut:
+Citra Xfce umumnya berisi peran berurutan berikut, meskipun nama dan jumlah pastinya tergantung pada build dan modul yang dilewati untuk target tersebut:
 
 ```text
 00-core-<arch>.sb
@@ -28,63 +28,64 @@ Citra Xfce yang umum berisi peran berurutan berikut, meskipun nama dan jumlah pa
 05-apps-<arch>.sb or the next applicable module
 ```
 
-Modul yang lebih baru memiliki prioritas lebih tinggi dan dapat menggantikan path yang disediakan oleh modul sebelumnya. Sebuah modul dapat bergantung pada file di setiap modul bernomor lebih rendah, sehingga satu set file modul adalah komposisi berurutan, bukan sekadar kumpulan paket independen.
+Modul yang lebih akhir memiliki prioritas lebih tinggi dan dapat menggantikan path yang disediakan oleh modul sebelumnya. Sebuah modul dapat bergantung pada file di setiap modul bernomor lebih rendah, sehingga satu set file modul merupakan komposisi berurutan, bukan sekadar kumpulan paket independen.
 
 <a id="aufs-and-overlayfs"></a>
 ## AUFS dan OverlayFS
 
-MiniOS menggunakan union filesystem untuk menampilkan modul dan layer yang dapat ditulis sebagai satu root filesystem. Sistem ini akan memilih AUFS jika kernel yang berjalan mendukungnya, dan akan menggunakan OverlayFS jika tidak.`union=aufs` meminta AUFS namun tetap akan kembali ke OverlayFS jika AUFS tidak tersedia;`union=overlayfs` memilih OverlayFS. Pada UEFI Secure Boot, initrd tidak memuat modul yang tidak ditandatangani`aufs-ng` modul dan menggunakan OverlayFS kecuali sudah ada implementasi AUFS lain yang dapat digunakan.
+MiniOS menggunakan union filesystem untuk menyajikan modul dan lapisan tulis sebagai satu root filesystem. Ia memilih AUFS jika kernel yang berjalan mendukungnya, dan akan menggunakan OverlayFS jika tidak. `union=aufs` meminta AUFS namun tetap kembali ke OverlayFS jika AUFS tidak tersedia; `union=overlayfs` memilih OverlayFS. Pada UEFI Secure Boot, initrd tidak memuat modul `aufs-ng` yang belum ditandatangani dan menggunakan OverlayFS kecuali sudah ada implementasi AUFS lain yang dapat digunakan.
 
-Kedua implementasi ini memiliki perbedaan operasional yang penting:
+Kedua implementasi ini memiliki perbedaan operasional penting:
 
-- AUFS dimulai dengan branch yang dapat ditulis dan menambahkan modul yang di-mount sebagai branch hanya-baca. MiniOS dapat mengaktifkan atau menonaktifkan modul di root yang sedang berjalan jika mount AUFS mendukung operasi tersebut.
-- OverlayFS menerima urutan lengkap`lowerdir` daftar saat root di-mount, ditambah satu`upperdir` dan`workdir`. Set modul bawahnya tidak dapat diubah secara langsung oleh**Manajer Modul MiniOS**.
+- AUFS dimulai dengan cabang tulis dan menambahkan modul yang di-mount sebagai cabang hanya-baca. MiniOS dapat mengaktifkan atau menonaktifkan modul di root yang berjalan jika mount AUFS mendukung operasi tersebut.
+- OverlayFS menerima daftar urutan lengkap `lowerdir` saat root di-mount, ditambah satu `upperdir` dan `workdir`. Set modul bawahnya tidak dapat diubah secara langsung oleh **Manajer Modul MiniOS**.
 
-**Manajer Modul MiniOS** sehingga memisahkan**Sedang berjalan sekarang**, kumpulan modul yang telah di-mount, dari**Boot berikutnya**, modul yang dipilih berdasarkan media dan aturan boot saat ini. Menambah atau menghapus modul yang bersifat permanen biasanya hanya memengaruhi boot berikutnya. Membuat atau membuka modul tidak langsung mengaktifkannya. Aktivasi dan deaktivasi saat runtime hanya tersedia dengan AUFS.
+**Manajer Modul MiniOS** memisahkan **Sedang berjalan sekarang**, set modul yang di-mount, dari **Boot berikutnya**, modul yang dipilih oleh media dan aturan boot saat ini. Menambah atau menghapus modul permanen biasanya hanya mengubah boot berikutnya. Membuat atau membuka modul tidak langsung mengaktifkannya. Aktivasi dan deaktivasi runtime hanya tersedia dengan AUFS.
 
-Setelah root dirakit dan proses setup awal selesai, initrd LiveKit menggunakan`pivot_root`, tetap mempertahankan initrd lama untuk proses shutdown, dan mengeksekusi init pada root baru. Jalur dracut menyiapkan root yang sama, namun menyerahkan proses akhir`switch_root` ke dracut. Lihat[Pemuatan modul initrd](Module-Loading-id) untuk detail batas penyerahan proses.
+Setelah root dirakit dan pengaturan awal selesai, initrd LiveKit menggunakan `pivot_root`, mempertahankan initrd lama untuk proses shutdown, dan menjalankan init root baru. Jalur dracut menyiapkan root yang sama, tetapi menyerahkan proses akhir `switch_root` ke dracut. Lihat [Pemrosesan modul Initrd](Module-Loading-id) untuk detail batas penyerahan.
 
 <a id="writable-layer-and-sessions"></a>
 ## Lapisan tulis dan sesi
 
-Tanpa persistensi, lapisan tulis hanya didukung oleh memori dan akan hilang saat dimatikan. Dengan mengaktifkan persistensi, sesi bernomor dapat digunakan dengan backend penyimpanan yang didukung. Pemilihan, kompatibilitas, kegagalan aktivasi, otoritas boot saat ini, dan daya tahan diatur dalam [Persistensi initrd](Persistence-Internals-id).
+Tanpa persistensi, lapisan tulis didukung oleh memori dan akan hilang saat shutdown. Persistensi dapat mengaktifkan sesi bernomor dengan backend penyimpanan yang didukung. Pemilihan, kompatibilitas, kegagalan aktivasi, otoritas boot saat ini, dan daya tahan diatur dalam [Persistensi Initrd](Persistence-Internals-id).
 
 | Mode | Penyimpanan tulis | Catatan |
 |------|------------------|-------|
-| `native` | Berkas disimpan langsung di direktori sesi | Membutuhkan filesystem POSIX yang dapat ditulis dan mampu mempertahankan metadata Linux. |
-| `dynfilefs` | Filesystem ext4 yang dapat diperluas, terbagi dalam beberapa berkas pendukung | Mendukung filesystem POSIX serta media FAT32, NTFS, atau exFAT. |
-| `dynblk` | Filesystem ext4 tipis pada perangkat blok kernel yang didukung oleh `volumeNNN.db` berkas | Membutuhkan kemampuan DynBlk di userspace, kernel, dan initrd. |
+| `native` | File disimpan langsung di direktori sesi | Membutuhkan filesystem POSIX yang dapat ditulis dan mempertahankan metadata Linux. |
+| `dynfilefs` | Filesystem ext4 yang dapat diperluas dan dibagi ke beberapa file backend | Mendukung filesystem POSIX serta media FAT32, NTFS, atau exFAT. |
+| `dynblk` | Filesystem ext4 tipis pada perangkat blok kernel yang didukung oleh `volumeNNN.db` file | Membutuhkan userspace, kernel, dan kemampuan initrd DynBlk. |
+| `vmdk` | Sparse terpisah `volume.vmdk` / `volume-sNNN.vmdk` penyimpanan yang diekspos sebagai perangkat blok oleh driver DynBlk | Membutuhkan kemampuan `vmdk-session-v1` DynBlk/initrd; tanpa kompresi backend. |
 | `raw` | Ukuran tetap `changes.img` berisi ext4 | Mendukung filesystem POSIX serta media FAT32, NTFS, atau exFAT. |
-| `squashfs` | Snapshot `changes.sb` terkompresi | Diekstrak ke RAM untuk digunakan; saat menyimpan, snapshot akan dibangun ulang dan diganti secara atomik. Filesystem persistensi harus mempertahankan metadata Linux selama proses penyimpanan. |
+| `squashfs` | Snapshot `changes.sb` terkompresi | Diekstrak ke RAM untuk digunakan; penyimpanan akan membangun ulang dan mengganti snapshot secara atomik. Filesystem persistensi harus mempertahankan metadata Linux saat penyimpanan. |
 
-Raw, DynFileFS, dan DynBlk dapat secara opsional menggunakan lapisan LUKS2. Metadata mencatat backend penyimpanan dan enkripsi secara terpisah. Saat dimatikan, ext4, mapper, loop yang dimiliki, dan backend akan dilepas sesuai urutan dependensinya.
+Raw, DynFileFS, DynBlk, dan VMDK dapat membawa lapisan LUKS2 secara opsional. Metadata mencatat backend penyimpanan dan enkripsi secara terpisah. Saat shutdown, ext4, mapper, loop yang dimiliki, dan backend dilepas sesuai urutan dependensinya.
 
-Sesi aktif yang dipilih untuk resume di masa depan dan lapisan tulis yang benar-benar diotorisasi untuk boot saat ini adalah dua status yang terkait namun berbeda. Mengubah pilihan untuk masa depan tidak akan menggantikan lapisan tulis yang sedang berjalan.
+Sesi aktif yang dipilih untuk resume di masa depan dan lapisan tulis yang benar-benar diotorisasi untuk boot saat ini adalah dua status yang berbeda. Mengubah pilihan untuk masa depan tidak akan menggantikan lapisan tulis yang sedang berjalan.
 
 Lihat [Manajemen sesi](Sessions-and-Persistence-id) untuk perintah pembuatan, pemilihan, pengaturan ukuran, enkripsi, konversi, ekspor, dan pemulihan.
 
 <a id="configuration-precedence"></a>
 ## Prioritas konfigurasi
 
-Konfigurasi media berada di `minios/config.conf`, dengan fragmen opsional di `minios/config.conf.d/`. Salinan runtime berada di `/etc/live/config.conf` dan `/etc/live/config.conf.d/` dalam root yang sudah terkomposisi.
+Konfigurasi media adalah `minios/config.conf`, dengan fragmen opsional di `minios/config.conf.d/`. Salinan runtime adalah `/etc/live/config.conf` dan `/etc/live/config.conf.d/` di root hasil komposisi.
 
-Saat boot, MiniOS membandingkan waktu modifikasi dan menyalin file media yang lebih baru ke root runtime. Jika media dapat ditulis dan salinan runtime lebih baru, maka akan disalin kembali ke media. File fragmen disinkronkan berdasarkan nama file di kedua arah. Jika jam sistem mundur sejak sinkronisasi sebelumnya, MiniOS menghindari penggantian timestamp dan hanya mengisi tujuan yang belum ada.
+Saat boot, MiniOS membandingkan waktu modifikasi dan menyalin file media yang lebih baru ke root runtime. Jika media dapat ditulis dan salinan runtime lebih baru, maka akan disalin kembali ke media. File fragmen disinkronkan berdasarkan nama file di kedua arah. Jika jam sistem mundur sejak sinkronisasi sebelumnya, MiniOS menghindari penggantian cap waktu dan hanya mengisi tujuan yang belum ada.
 
-Opsi baris perintah kernel akan menimpa nilai yang dibaca dari konfigurasi runtime untuk boot tersebut. Artinya, urutan efektif untuk pengaturan yang didukung secara eksplisit adalah parameter boot, lalu konfigurasi runtime/media yang telah disinkronkan, lalu default bawaan. Edit runtime yang persisten dapat menjadi konfigurasi media jika sumbernya dapat ditulis; media ISO hanya-baca tidak dapat menerima pembaruan tersebut.
+Opsi command-line kernel akan menimpa nilai yang dibaca dari konfigurasi runtime untuk boot tersebut. Artinya, urutan efektif untuk pengaturan yang didukung secara eksplisit adalah parameter boot, lalu konfigurasi runtime/media yang tersinkronisasi, lalu default bawaan. Edit runtime yang persisten dapat menjadi konfigurasi media jika sumbernya dapat ditulis; media ISO hanya-baca tidak dapat menerima pembaruan tersebut.
 
 Lihat [Berkas konfigurasi](config.conf-id) dan [live-config](live-config-id) untuk pengaturan yang didukung.
 
 <a id="shutdown-and-save-lifecycle"></a>
-## Siklus hidup shutdown dan penyimpanan
+## Siklus shutdown dan penyimpanan
 
-Shutdown normal pertama-tama memberi kesempatan pada sistem yang berjalan untuk melakukan flush layanan dan data sesi. Sesi SquashFS dengan penyimpanan saat shutdown diaktifkan akan dibangun ulang dan divalidasi sebelum filesystem dibongkar. Backend penyimpanan menulis penanda penyelesaian untuk sesi yang sedang berjalan; initramfs shutdown memeriksa penanda itu dan akan membiarkan sesi tetap "kotor" jika penyimpanan yang diperlukan gagal.
+Shutdown normal pertama-tama memberi kesempatan pada sistem yang berjalan untuk menyimpan layanan dan data sesi. Sesi SquashFS dengan penyimpanan saat shutdown diaktifkan akan dibangun ulang dan divalidasi sebelum filesystem dibongkar. Backend penyimpanan akan menulis penanda selesai untuk sesi yang sedang berjalan; initramfs shutdown akan memeriksa penanda tersebut dan menandai sesi sebagai kotor jika penyimpanan yang diperlukan gagal.
 
-Initramfs shutdown kemudian melepas perangkat loop yang tidak digunakan, unmount root lama dan lapisan yang dapat ditulis, mencatat sesi yang berhasil sebagai bersih, unmount media, dan menutup pemetaan LUKS milik MiniOS. Media optik kemudian dapat dikeluarkan sebelum poweroff atau reboot. Penyimpanan manual dan periodik SquashFS menggunakan backend snapshot yang sama, tetapi hanya kebijakan shutdown yang dikonfigurasi yang akan memblokir finalisasi bersih jika penyimpanan shutdown hilang.
+Initramfs shutdown kemudian melepas perangkat loop yang tidak digunakan, unmount root lama dan lapisan tulis, mencatat sesi yang sukses sebagai bersih, unmount media, dan menutup mapping LUKS milik MiniOS. Media optik kemudian dapat dikeluarkan sebelum poweroff atau reboot. Penyimpanan manual dan berkala SquashFS menggunakan backend snapshot yang sama, namun hanya kebijakan shutdown yang dikonfigurasi yang akan memblokir finalisasi bersih jika penyimpanan shutdown hilang.
 
 <a id="media-tree"></a>
 ## Pohon media
 
-Struktur gambar saat ini adalah sebagai berikut. Direktori opsional hanya akan muncul jika fitur terkait telah membuat konten.
+Citra terkini diorganisasikan sebagai berikut. Direktori opsional hanya muncul jika fitur terkait telah membuat konten.
 
 ```text
 /
@@ -105,18 +106,18 @@ Struktur gambar saat ini adalah sebagai berikut. Direktori opsional hanya akan m
     `-- log/                       optional exported boot logs
 ```
 
-Path yang dijalankan di bawah `/run/initramfs/memory/` adalah mount implementasi, bukan salinan kedua pohon ini yang bersifat persisten.
+Path yang di-boot di bawah `/run/initramfs/memory/` adalah mount implementasi, bukan salinan kedua pohon ini yang bersifat persisten.
 
 <a id="related-documentation"></a>
 ## Dokumentasi terkait
 
 - [Mode boot](Boot-Modes-id)
-- [Deteksi sistem Initrd](System-Discovery-id)
-- [Pemuat modul Initrd](Module-Loading-id)
+- [Penemuan sistem Initrd](System-Discovery-id)
+- [Pemrosesan modul Initrd](Module-Loading-id)
 - [Persistensi Initrd](Persistence-Internals-id)
 - [Parameter boot](Boot-Parameters-id)
 - [Menu boot](Customizing-the-Boot-Menu-id)
 - [Berkas konfigurasi](config.conf-id)
 - [Manajemen sesi](Sessions-and-Persistence-id)
 - [Boot jaringan](Network-Boot-id)
-- [Membuat modul](Managing-Modules-id#creating-modules)
+- [Pembuatan modul](Managing-Modules-id#creating-modules)
