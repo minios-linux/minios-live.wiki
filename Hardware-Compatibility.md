@@ -71,6 +71,8 @@ For ordinary networking after boot, MiniOS uses NetworkManager. If an adapter is
 
 ## Storage
 
+Choose drive capacity for the installation method. A raw image write needs a device at least as large as the ISO file in bytes. For a file-based installation, allow space for the extracted tree and the sessions and files you plan to keep. For Ventoy, budget for all the ISOs and any persistence images on the data partition. The size of a single ISO is not a useful minimum for a writable daily-use system.
+
 For a live MiniOS boot, the storage controller matters twice: the firmware must be able to start the bootloader, and the MiniOS initramfs must then be able to see the device that contains the `minios/` data tree.
 
 MiniOS intentionally includes only selected storage drivers in its initramfs.

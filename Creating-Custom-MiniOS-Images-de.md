@@ -286,21 +286,23 @@ minios-image-compose \
 <a id="add-artwork-or-a-filesystem-overlay"></a>
 ### Grafiken oder ein Dateisystem-Overlay hinzufügen
 
-Ersetzen Sie den Boot-Hintergrund durch ein validiertes PNG:
+Hintergrundbild beim Booten durch eine geprüfte PNG-Datei ersetzen:
 
 ```bash
 minios-image-compose --boot-background ./art/boot.png \
   --name ./custom-art.iso
 ```
 
-Packen Sie einen vorbereiteten Verzeichnisbaum als root-eigenes Overlay-Modul für das Abbild:
+Einen vorbereiteten Verzeichnisbaum als Overlay-Modul mit Root-Eigentümer verpacken:
 
 ```bash
 minios-image-compose --overlay-directory "$PWD/image-overlay" \
   --name ./custom-overlay.iso
 ```
 
-Das Overlay wird relativ zum Abbild-Root interpretiert. Es werden keine Skripte ausgeführt, keine Pakete installiert und kein chroot geöffnet. Unsichere Links, Spezialdateien, Dateisystemgrenzen und Zielkonflikte werden abgelehnt.
+Das Overlay wird relativ zum Stammverzeichnis des Images interpretiert. Es führt keine Skripte aus, installiert keine Pakete und öffnet keine Chroot-Umgebung. Unsichere Links, spezielle Dateien, Dateisystemgrenzen und Konflikte mit vorhandenen Zielen werden abgelehnt.
+
+Ein Verzeichnis, das nur Grafiken oder Konfigurationsdateien enthält, benötigt keine Paketmetadaten. Wenn es Änderungen am Paketstatus enthält, `minios-image-compose`prüft `var/lib/dpkg/status.d/` und lehnt eine vollständige `var/lib/dpkg/status`ab, die von einem laufenden System kopiert wurde. Erstellen Sie Module mit Paketen mithilfe der [Modul-Tools](Managing-Modules-de) statt die Paketdatenbank des Hosts in das Overlay zu kopieren.
 
 <a id="verification-and-publication"></a>
 ### Verifikation und Veröffentlichung

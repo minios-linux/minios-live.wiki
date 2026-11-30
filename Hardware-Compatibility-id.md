@@ -80,12 +80,14 @@ Untuk jaringan biasa setelah boot, MiniOS menggunakan NetworkManager. Jika adapt
 <a id="storage"></a>
 ## Penyimpanan
 
-Untuk boot MiniOS langsung, pengontrol penyimpanan berperan dua kali: firmware harus dapat memulai bootloader, lalu initramfs MiniOS harus dapat mendeteksi perangkat yang berisi `minios/` pohon data.
+Pilih kapasitas drive sesuai metode instalasi. Penulisan image mentah memerlukan perangkat dengan kapasitas minimal sebesar ukuran file ISO dalam byte. Untuk instalasi berbasis file, sediakan ruang untuk seluruh struktur file hasil ekstraksi serta sesi dan file yang ingin Anda simpan. Untuk Ventoy, sediakan ruang yang cukup untuk semua ISO dan image persistence di partisi data. Ukuran satu ISO saja tidak dapat dijadikan patokan kapasitas minimum untuk sistem yang dapat ditulis dan digunakan sehari-hari.
 
-MiniOS hanya menyertakan driver penyimpanan tertentu di initramfs-nya.
+Untuk boot live MiniOS, pengontrol penyimpanan berperan dua kali: firmware harus dapat memulai bootloader, lalu initramfs MiniOS harus dapat mendeteksi perangkat yang memuat`minios/` struktur data.
+
+MiniOS sengaja hanya menyertakan driver penyimpanan tertentu di initramfs-nya.
 Builder saat ini selalu menyertakan dukungan IDE/PATA/SATA, NVMe, SD/MMC, USB mass storage/UAS, dan penyimpanan Hyper-V. Standard, Toolbox, dan Ultra juga menambahkan dukungan VirtIO block/SCSI dan VMware PVSCSI ke initramfs; Flux tidak.
 
-Pohon modul kernel lengkap berisi driver penyimpanan tambahan yang tidak tersedia selama tahap awal penemuan sumber MiniOS. Jika menu boot muncul, tetapi MiniOS tidak dapat menemukan modulnya, lihat [Penemuan sistem initrd](System-Discovery-id).
+Pohon modul kernel lengkap memuat driver penyimpanan tambahan yang tidak tersedia selama penemuan sumber MiniOS tahap awal. Jika menu boot muncul, tetapi MiniOS tidak dapat menemukan modulnya, lihat [Penemuan sistem oleh Initrd](System-Discovery-id).
 
 <a id="virtual-machines"></a>
 ## Mesin virtual

@@ -7,6 +7,8 @@ MiniOS provides graphical and command-line tools for configuration, installation
 
 The available tools depend on the packages included in the MiniOS image. Check a running live system with `dpkg-query`, or inspect the image modules and [package manifests](Package-and-Edition-Contents).
 
+On Flux, a menu entry does not necessarily mean its application is already installed. For tools such as Installer and Configurator, the launcher offers to install the missing package on first use.
+
 A native installation keeps the familiar MiniOS desktop experience — its visual identity, selected desktop environment, and ordinary applications — but it does not keep the MiniOS-specific management software designed for the live architecture. Sessions, `.sb` modules, modular kernel management, and similar workflows no longer apply, so the installed system uses normal Debian package, kernel, configuration, and bootloader tools instead.
 
 ## Graphical tools

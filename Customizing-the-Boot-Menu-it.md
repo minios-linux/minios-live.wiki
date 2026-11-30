@@ -85,10 +85,10 @@ Per l'elenco completo dei parametri di avvio disponibili, consulta **[Parametri 
 - **File delle lingue:** `/minios/boot/grub/locale/`
 
 <a id="in-running-system"></a>
-### Nel sistema in esecuzione
+### Sistema in esecuzione
 
 - **Parametri di avvio correnti:** `/proc/cmdline`
-- **Directory dei dati di MiniOS:** `/run/initramfs/memory/data/minios/`
+- **Directory dati attiva MiniOS:** esegui `minios-data-path`. Un `from=` personalizzato o un avvio RAM possono selezionare un albero diverso da `/run/initramfs/memory/data/minios/`. Per mantenere una modifica al menu anche dopo il riavvio, modifica la configurazione sul supporto di avvio scrivibile, non sulla sua copia RAM.
 
 <a id="editing-configuration-files"></a>
 ### Modifica dei file di configurazione

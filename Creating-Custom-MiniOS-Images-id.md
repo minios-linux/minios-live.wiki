@@ -284,23 +284,25 @@ minios-image-compose \
 `--menu` menerima `multilang` atau lokal yang didukung seperti `en_US`, `ru_RU`, atau `de_DE`. Argumen kernel divalidasi dan ditambahkan tanpa evaluasi shell. Tata letak menu boot yang tidak didukung atau ambigu akan ditolak, bukan diubah berdasarkan tebakan.
 
 <a id="add-artwork-or-a-filesystem-overlay"></a>
-### Tambahkan artwork atau filesystem overlay
+### Tambahkan artwork atau overlay filesystem
 
-Ganti latar belakang boot dengan PNG yang telah divalidasi:
+Ganti latar belakang boot dengan PNG yang sudah divalidasi:
 
 ```bash
 minios-image-compose --boot-background ./art/boot.png \
   --name ./custom-art.iso
 ```
 
-Kemas satu pohon direktori yang telah disiapkan sebagai modul overlay image milik root:
+Kemas satu direktori yang telah disiapkan sebagai modul overlay image dengan kepemilikan root:
 
 ```bash
 minios-image-compose --overlay-directory "$PWD/image-overlay" \
   --name ./custom-overlay.iso
 ```
 
-Overlay ditafsirkan relatif terhadap root image. Overlay tidak menjalankan skrip, menginstal paket, atau membuka chroot. Tautan yang tidak aman, file khusus, perpindahan lintas filesystem, dan benturan tujuan akan ditolak.
+Overlay diterapkan relatif terhadap root image. Overlay tidak menjalankan skrip, menginstal paket, atau membuka chroot. Tautan yang tidak aman, file khusus, lintas filesystem, dan konflik tujuan akan ditolak.
+
+Direktori yang hanya berisi artwork atau konfigurasi tidak memerlukan metadata paket. Jika berisi perubahan status paket, `minios-image-compose` memvalidasi `var/lib/dpkg/status.d/` dan menolak `var/lib/dpkg/status` lengkap yang disalin dari sistem yang sedang berjalan. Buat modul yang memuat paket menggunakan [alat modul](Managing-Modules-id) daripada menyalin database paket host ke dalam overlay.
 
 <a id="verification-and-publication"></a>
 ### Verifikasi dan publikasi

@@ -85,10 +85,10 @@ Untuk daftar lengkap parameter boot yang tersedia, lihat **[Parameter Boot](Boot
 - **File bahasa:** `/minios/boot/grub/locale/`
 
 <a id="in-running-system"></a>
-### Di Sistem yang Sedang Berjalan
+### Dalam Sistem yang Sedang Berjalan
 
 - **Parameter boot saat ini:** `/proc/cmdline`
-- **Direktori data MiniOS:** `/run/initramfs/memory/data/minios/`
+- **Direktori data MiniOS yang aktif:** jalankan `minios-data-path`. Boot khusus `from=` atau boot RAM dapat memilih tree yang berbeda dari `/run/initramfs/memory/data/minios/`. Agar perubahan menu tetap berlaku setelah reboot, edit konfigurasi pada media boot yang dapat ditulis, bukan salinan RAM-nya.
 
 <a id="editing-configuration-files"></a>
 ### Mengedit File Konfigurasi

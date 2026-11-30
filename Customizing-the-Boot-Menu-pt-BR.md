@@ -88,7 +88,7 @@ Para ver a lista completa de parâmetros de inicialização disponíveis, consul
 ### No sistema em execução
 
 - **Parâmetros de inicialização atuais:** `/proc/cmdline`
-- **Diretório de dados do MiniOS:** `/run/initramfs/memory/data/minios/`
+- **Diretório de dados ativo MiniOS:** executar `minios-data-path`. Um `from=` personalizado ou uma inicialização RAM pode selecionar uma árvore diferente de `/run/initramfs/memory/data/minios/`. Para que uma alteração no menu continue valendo após uma reinicialização, edite a configuração na mídia de inicialização gravável, e não na cópia RAM.
 
 <a id="editing-configuration-files"></a>
 ### Editando arquivos de configuração

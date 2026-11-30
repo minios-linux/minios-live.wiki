@@ -277,6 +277,8 @@ minios-image-compose --overlay-directory "$PWD/image-overlay" \
 
 The overlay is interpreted relative to the image root. It does not run scripts, install packages, or open a chroot. Unsafe links, special files, filesystem crossings, and destination collisions are rejected.
 
+A directory containing only artwork or configuration does not need package metadata. If it contains package-state changes, `minios-image-compose` validates `var/lib/dpkg/status.d/` and rejects a full `var/lib/dpkg/status` copied from a running system. Build package-bearing modules with the [module tools](Managing-Modules) instead of copying the host package database into the overlay.
+
 ### Verification and publication
 
 Before publication, `minios-image-compose` verifies the ISO filesystem tree, volume label, BIOS and UEFI boot records, system area, boot files, modules, and requested customization. Generated overlay and captured-session modules are extracted and checked against their recorded metadata and digests.

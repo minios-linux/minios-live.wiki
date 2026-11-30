@@ -72,7 +72,7 @@ For a complete list of available boot parameters, see **[Boot Parameters](Boot-P
 
 ### In Running System
 - **Current boot parameters:** `/proc/cmdline`
-- **MiniOS data directory:** `/run/initramfs/memory/data/minios/`
+- **Active MiniOS data directory:** run `minios-data-path`. A custom `from=` or a RAM boot can select a different tree from `/run/initramfs/memory/data/minios/`. To make a menu change survive a reboot, edit the configuration on the writable boot medium, not its RAM copy.
 
 ### Editing Configuration Files
 

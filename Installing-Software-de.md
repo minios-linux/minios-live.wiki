@@ -41,16 +41,11 @@ Es kann immer nur ein Daemon-Installationsvorgang gleichzeitig laufen. Das Schli
 <a id="module-mode"></a>
 ### Modulmodus
 
-Im Modulmodus werden `apt2sb` oder `script2sb` in einer isolierten Modul-Bauumgebung ausgeführt. Die erzeugten `.sb`-Dateien werden im ersten beschreibbaren Speicherort unten abgelegt:
+Im Modulmodus werden Module `apt2sb` oder `script2sb` in einer isolierten Build-Umgebung erstellt. Auf einem beschreibbaren Bootmedium speichert Store das resultierende `.sb` unter `modules/` im von `minios-data-path` angegebenen Live-Verzeichnis. Das kann ein anderes Verzeichnis als das übliche `minios/` sein, wenn du mit `from=` startest.
 
-1. `/run/initramfs/memory/data/minios/modules`
-2. `/var/lib/minios-store/modules`
+Kann Store kein beschreibbares Bootmedium verifizieren, etwa nachdem das System nach RAM kopiert wurde oder wenn es von einer schreibgeschützten ISO gestartet wurde, verwendet Store `/var/lib/minios-store/modules`. Wähle **Ordner öffnen** aus, um das Ergebnis zu finden. Die Dateien dort gehören zur laufenden Sitzung: In einer temporären Sitzung verschwinden sie beim Herunterfahren. Um ein Modul für den nächsten Start aufzubewahren, verwende auf beschreibbaren Medien die Option **Zum nächsten Start hinzufügen** im Module Manager oder kopiere die Datei vor dem Herunterfahren in das Verzeichnis `modules/` des vorgesehenen Live-Verzeichnisses. Das Erstellen eines Moduls aktiviert es nicht in der aktuellen Sitzung.
 
-Der erste Pfad ist das effektive Module-Verzeichnis des MiniOS-Datenbaums. Bei einem normalen, beschreibbaren Start befindet es sich auf dem Speicher, nach System-`toram`-Kopieren kann es jedoch RAM-gestützt sein; Store prüft die Schreibbarkeit, nicht die Dauerhaftigkeit. Ein erstelltes Modul wird in der aktuellen Sitzung nicht aktiviert. Es wird erst bei einem späteren Start geladen, wenn es auf dauerhaften `minios/modules/`-Speicher kopiert wurde und von den Boot-Filtern zugelassen ist. Nutzen Sie im Modul-Manager die Option **Zum nächsten Start hinzufügen** oder `sudo sb next-boot add /path/to/module.sb`wenn geeigneter, dauerhafter Speicher verfügbar ist.
-
-Der zweite Pfad ist ein Fallback, der verwendet wird, wenn das normale Module-Verzeichnis nicht beschreibbar ist. Ein Modul im Fallback-Verzeichnis ist nicht automatisch Teil des nächsten Live-Starts. Verwenden Sie `Open folder`, und kopieren Sie das fertige Modul anschließend in das `minios/modules`-Verzeichnis auf einem beschreibbaren MiniOS-Bootmedium, bevor Sie neu starten.
-
-Ein kombiniertes Modul enthält alle ausgewählten Rezepte. Bei getrennter Paketierung kann ein Fehler ein einzelnes Rezept betreffen, während zuvor erfolgreich erstellte Module weiterhin im Zielverzeichnis verbleiben.
+Ein kombiniertes Modul enthält alle ausgewählten Rezepte. Bei separater Paketierung kann ein Fehler ein einzelnes Rezept betreffen, während zuvor im Batch abgeschlossene Module im Zielverzeichnis verbleiben.
 
 <a id="system-mode"></a>
 ### Systemmodus

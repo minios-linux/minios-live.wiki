@@ -87,8 +87,8 @@ Eine vollständige Liste aller verfügbaren Boot-Parameter finden Sie unter **[B
 <a id="in-running-system"></a>
 ### Im laufenden System
 
-- **Aktuelle Boot-Parameter:** `/proc/cmdline`
-- **MiniOS Datenverzeichnis:** `/run/initramfs/memory/data/minios/`
+- **Aktuelle Bootparameter:** `/proc/cmdline`
+- **Aktives MiniOS-Datenverzeichnis:** ausführen `minios-data-path`. Ein benutzerdefinierter `from=` oder ein RAM-Bootvorgang kann einen anderen Verzeichnisbaum auswählen als `/run/initramfs/memory/data/minios/`. Damit eine Menüänderung einen Neustart übersteht, bearbeiten Sie die Konfiguration auf dem beschreibbaren Bootmedium, nicht dessen RAM-Kopie.
 
 <a id="editing-configuration-files"></a>
 ### Konfigurationsdateien bearbeiten
