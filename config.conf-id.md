@@ -76,7 +76,7 @@ Nilai persisnya bergantung pada image dan konfigurasi build.
 | `LIVE_LINK_USER_DIRS` | Ya | Menautkan direktori pengguna terkelola ke lokasi yang dikonfigurasi pada media MiniOS yang dapat ditulisi. Tidak tersedia dengan mode bind, mode `toram`, atau sesi persistensi aktif yang dienkripsi LUKS. |
 | `LIVE_BIND_USER_DIRS` | Ya | Mengaitkan direktori pengguna terkelola menggunakan bind mount dari lokasi yang dikonfigurasi pada media MiniOS yang dapat ditulisi. Tidak tersedia dengan mode link, mode `toram`, atau sesi persistensi aktif yang dienkripsi LUKS. |
 | `LIVE_USER_DIRS_PATH` | Ya | Lokasi yang digunakan oleh mode direktori pengguna link/bind. |
-| `LIVE_MODULE_MODE` | Ya | Memilih integrasi modul live-config `simple` atau `merged`. |
+| `LIVE_MODULE_MODE` | Ya | Memilih `simple` atau `merged` [integrasi modul](live-config-id#module-integration-and-package-state). Kedua mode mendukung APT. Mode `merged` juga memperbarui pengguna dan cache. |
 | `LIVE_LOG_STORAGE` | Ya | `persistent` (default) atau `volatile` untuk log sistem biasa. Diagnostik boot tetap persisten; lihat [Performa](Performance-id#reduce-cache-and-log-writes-with-perch). |
 | `LIVE_APT_CACHE` | Ya | `persistent` (default) atau `volatile` untuk arsip APT yang diunduh; status paket dan daftar repositori tetap persisten. |
 | `LIVE_BROWSER_CACHE` | Ya | `persistent` (default) atau `volatile` untuk jalur cache browser native standar. Profil browser tetap persisten. |

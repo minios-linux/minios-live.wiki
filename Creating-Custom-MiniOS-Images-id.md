@@ -302,7 +302,7 @@ minios-image-compose --overlay-directory "$PWD/image-overlay" \
 
 Overlay diterapkan relatif terhadap root image. Overlay tidak menjalankan skrip, menginstal paket, atau membuka chroot. Tautan yang tidak aman, file khusus, lintas filesystem, dan konflik tujuan akan ditolak.
 
-Direktori yang hanya berisi artwork atau konfigurasi tidak memerlukan metadata paket. Jika berisi perubahan status paket, `minios-image-compose` memvalidasi `var/lib/dpkg/status.d/` dan menolak `var/lib/dpkg/status` lengkap yang disalin dari sistem yang sedang berjalan. Buat modul yang memuat paket menggunakan [alat modul](Managing-Modules-id) daripada menyalin database paket host ke dalam overlay.
+Direktori yang hanya berisi artwork atau konfigurasi tidak memerlukan metadata paket. `minios-image-compose` memvalidasi `var/lib/dpkg/status.d/` jika tersedia dan menerima `var/lib/dpkg/status` monolitik dalam overlay hanya jika image sumber menggunakan format tersebut. Buat modul yang menyertakan paket dengan [alat modul](Managing-Modules-id) agar sesuai dengan format metadata paket image target.
 
 <a id="verification-and-publication"></a>
 ### Verifikasi dan publikasi

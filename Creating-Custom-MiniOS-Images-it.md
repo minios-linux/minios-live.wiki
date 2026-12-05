@@ -302,7 +302,7 @@ minios-image-compose --overlay-directory "$PWD/image-overlay" \
 
 L'overlay viene interpretato rispetto alla radice dell'immagine. Non esegue script, installa pacchetti né apre un ambiente chroot. I collegamenti non sicuri, i file speciali, gli attraversamenti del filesystem e le collisioni nelle destinazioni vengono rifiutati.
 
-Una directory contenente solo elementi grafici o file di configurazione non richiede metadati dei pacchetti. Se contiene modifiche allo stato dei pacchetti, `minios-image-compose` convalida `var/lib/dpkg/status.d/` e rifiuta un intero `var/lib/dpkg/status` copiato da un sistema in esecuzione. Crea moduli che includono pacchetti con gli strumenti per i [moduli](Managing-Modules-it) invece di copiare nell'overlay il database dei pacchetti del sistema host.
+Una directory contenente solo elementi grafici o file di configurazione non richiede metadati dei pacchetti. `minios-image-compose` convalida `var/lib/dpkg/status.d/` se presente e accetta un archivio monolitico `var/lib/dpkg/status` in un overlay solo se l’immagine sorgente usa quel formato. Crea moduli che includono pacchetti con gli [strumenti per i moduli](Managing-Modules-it) per adattarli al formato dei metadati dei pacchetti dell’immagine di destinazione.
 
 <a id="verification-and-publication"></a>
 ### Verifica e pubblicazione

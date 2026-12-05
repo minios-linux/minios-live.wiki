@@ -302,7 +302,7 @@ minios-image-compose --overlay-directory "$PWD/image-overlay" \
 
 Das Overlay wird relativ zum Stammverzeichnis des Images interpretiert. Es führt keine Skripte aus, installiert keine Pakete und öffnet keine Chroot-Umgebung. Unsichere Links, spezielle Dateien, Dateisystemgrenzen und Konflikte mit vorhandenen Zielen werden abgelehnt.
 
-Ein Verzeichnis, das nur Grafiken oder Konfigurationsdateien enthält, benötigt keine Paketmetadaten. Wenn es Änderungen am Paketstatus enthält, `minios-image-compose`prüft `var/lib/dpkg/status.d/` und lehnt eine vollständige `var/lib/dpkg/status`ab, die von einem laufenden System kopiert wurde. Erstellen Sie Module mit Paketen mithilfe der [Modul-Tools](Managing-Modules-de) statt die Paketdatenbank des Hosts in das Overlay zu kopieren.
+Ein Verzeichnis, das nur Grafiken oder Konfiguration enthält, benötigt keine Paketmetadaten. `minios-image-compose` prüft `var/lib/dpkg/status.d/` , sofern vorhanden, und akzeptiert ein monolithisches `var/lib/dpkg/status` in einem Overlay nur, wenn das Quell-Image dieses Format verwendet. Erstellen Sie Module mit Paketen mithilfe der [Modul-Tools](Managing-Modules-de) passend zum Paketmetadatenformat des Ziel-Images.
 
 <a id="verification-and-publication"></a>
 ### Verifikation und Veröffentlichung
