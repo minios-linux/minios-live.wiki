@@ -1,10 +1,10 @@
 <a id="updating-minios"></a>
-# Aktualisierung von MiniOS
+# MiniOS aktualisieren
 
-Für MiniOS gibt es **kein** unterstütztes In-Place-Upgrade-Verfahren von einer MiniOS-Version auf eine andere. Das modulare Live-System wird aus schreibgeschützten SquashFS-Modulen und einer beschreibbaren Sitzungsschicht zusammengesetzt. Das Ändern von Debian-Paketen im laufenden System ersetzt daher nicht die MiniOS-Version selbst.
+Für eine **klassische (native) Installation**, verwenden Sie APT, um installierte Pakete zu aktualisieren. Sie benötigen weder eine neue ISO-Datei noch eine Neuinstallation. Die restlichen Informationen in dieser Einleitung gelten für **modulare Live-Systeme**, auch wenn diese auf einer internen Festplatte installiert sind.
 
-::: warning Eine neuere MiniOS-Version ist eine Neuinstallation
-Es gibt kein MiniOS-Äquivalent zu `dist-upgrade`, das eine installierte oder persistente Kopie einer MiniOS-Version in eine andere Version umwandelt. Der Umstieg auf eine neuere MiniOS-Version bedeutet, diese Version zu installieren und anschließend die gewünschten Daten und Einstellungen zu migrieren.
+::: warning Ein modulares Live-System auf eine neue Version aktualisieren
+Sie können ein modulares Live-System nicht auf ein anderes MiniOS-Release aktualisieren `dist-upgrade` auf eine andere Version aktualisieren. Installieren Sie die neue Version und übertragen Sie anschließend die Dateien und Einstellungen, die Sie behalten möchten.
 :::
 
 <a id="apt-is-allowed"></a>
@@ -36,19 +36,21 @@ Eine native Installation, die mit dem MiniOS Installationsprogramm erstellt wurd
 Das MiniOS Release-Upgrade-Modell findet daher auf das konvertierte System keine Anwendung. Die MiniOS visuelle Identität und die Standard-Desktop-Software können erhalten bleiben, während die laufende Wartung dem normalen Debian-Modell folgt und nicht dem MiniOS Modul-/Sitzungs-Workflow.
 
 <a id="moving-to-a-newer-minios-release"></a>
-## Wechsel zu einer neueren MiniOS-Version
+## Zu einer neueren MiniOS-Version wechseln
+
+Wenn Sie von Version 5.1.1 oder 6.0.0–6.0.4 wechseln, folgen Sie der [Schritt-für-Schritt-Anleitung zum Aktualisieren auf MiniOS 6.0.5](Migrating-to-MiniOS-6-0-5-de).
 
 Behandeln Sie eine neuere MiniOS-Version als separates System:
 
-1. Laden Sie das neue Abbild herunter und [verifizieren](Verifying-Downloads-de) Sie es.
-2. Sichern Sie wichtige Dateien, Konfigurationen, Benutzermodule und persistente Sitzungen wie in [Sicherung von MiniOS](Backing-Up-MiniOS-de) beschrieben.
+1. Laden Sie das neue Image herunter und [überprüfen](Verifying-Downloads-de) Sie es.
+2. Sichern Sie wichtige Dateien, Konfigurationen, Benutzermodule und persistente Sitzungen wie unter [MiniOS sichern](Backing-Up-MiniOS-de).
 3. Installieren Sie die neue Version mit der passenden [Installationsmethode](Installation-Methods-de).
-4. Starten Sie sie zunächst mit einer frischen Sitzung und prüfen Sie, ob die benötigte Hardware und Anwendungen funktionieren.
-5. Migrieren Sie persönliche Dateien und ausgewählte Konfigurationen. Wo der Session Manager die alte Sitzung exportieren kann, importieren Sie dessen Archiv und lassen Sie die Kompatibilitätsprüfungen laufen, statt einen Live-Sitzungsspeicher manuell zu kopieren.
-6. Erstellen oder installieren Sie benutzerdefinierte Module neu, sofern diese nicht nachweislich mit der Zielversion kompatibel sind.
+4. Starten Sie sie zunächst mit einer neuen Sitzung und überprüfen Sie, ob die benötigte Hardware und die Anwendungen funktionieren.
+5. Migrieren Sie persönliche Dateien und ausgewählte Konfigurationen. Wenn der Session Manager die alte Sitzung exportieren kann, importieren Sie das Archiv und lassen Sie die Kompatibilitätsprüfungen laufen, anstatt den aktiven Sitzungsspeicher manuell zu kopieren.
+6. Erstellen Sie benutzerdefinierte Module neu oder installieren Sie sie erneut, wenn ihre Kompatibilität mit der Zielversion nicht bestätigt ist.
 
-Bewahren Sie die alte Installation oder ein Backup auf, bis die neue Version getestet wurde.
-Kombinieren Sie keine Basismodule, Startdateien, Kernel- oder Initramfs-Dateien aus verschiedenen MiniOS-Versionen, um ein Upgrade zu erzwingen.
+Behalten Sie die alte Installation oder Sicherung, bis Sie die neue Version getestet haben.
+Kombinieren Sie keine Basismodule, Bootdateien, Kerneldateien oder initramfs-Dateien verschiedener MiniOS-Versionen, um damit ein Upgrade zu erzwingen.
 
 <a id="modules-and-kernels-are-separate-maintenance-tasks"></a>
 ## Module und Kernel sind separate Wartungsaufgaben

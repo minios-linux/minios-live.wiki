@@ -1,10 +1,10 @@
 <a id="updating-minios"></a>
 # Memperbarui MiniOS
 
-MiniOS **tidak** memiliki prosedur upgrade langsung yang didukung dari satu rilis MiniOS ke rilis lainnya. Sistem modular live dirakit dari modul SquashFS hanya-baca dan lapisan sesi yang dapat ditulis. Karena itu, mengubah paket Debian pada sistem yang sedang berjalan tidak menggantikan rilis MiniOS itu sendiri.
+Untuk instalasi **klasik (Native)**, gunakan APT untuk memperbarui paket yang terpasang. Anda tidak memerlukan ISO baru atau instalasi baru. Bagian selanjutnya dalam pengantar ini berlaku untuk **sistem live modular**, termasuk yang terpasang di disk internal.
 
-::: warning Rilis MiniOS yang lebih baru adalah instalasi baru
-Tidak ada padanan MiniOS untuk `dist-upgrade` yang mengubah salinan terinstal atau persisten dari satu rilis MiniOS menjadi rilis lainnya. Untuk beralih ke rilis MiniOS yang lebih baru, instal rilis tersebut, lalu migrasikan data dan pengaturan yang ingin dipertahankan.
+::: warning Memindahkan sistem live modular ke rilis baru
+Anda tidak dapat meng-upgrade sistem live modular ke rilis MiniOS lain menggunakan `dist-upgrade`. Instal rilis baru, lalu migrasikan file dan pengaturan yang ingin Anda pertahankan.
 :::
 
 <a id="apt-is-allowed"></a>
@@ -38,17 +38,19 @@ Karena itu, model upgrade rilis MiniOS tidak berlaku untuk sistem yang telah dik
 <a id="moving-to-a-newer-minios-release"></a>
 ## Beralih ke rilis MiniOS yang lebih baru
 
+Jika Anda beralih dari versi 5.1.1 atau 6.0.0–6.0.4, ikuti [panduan langkah demi langkah untuk MiniOS 6.0.5](Migrating-to-MiniOS-6-0-5-id).
+
 Perlakukan rilis MiniOS yang lebih baru sebagai sistem terpisah:
 
 1. Unduh dan [verifikasi](Verifying-Downloads-id) image baru.
 2. Cadangkan file penting, konfigurasi, modul pengguna, dan sesi persisten seperti yang dijelaskan di [Mencadangkan MiniOS](Backing-Up-MiniOS-id).
 3. Instal rilis baru menggunakan [metode instalasi](Installation-Methods-id) yang sesuai.
-4. Boot dengan sesi baru terlebih dahulu, lalu verifikasi perangkat keras dan aplikasi yang Anda perlukan.
-5. Migrasikan file pribadi dan konfigurasi yang dipilih. Jika Session Manager dapat mengekspor sesi lama, impor arsipnya dan biarkan pemeriksaan kompatibilitas berjalan daripada menyalin penyimpanan sesi yang sedang aktif secara manual.
-6. Bangun ulang atau instal ulang modul kustom jika kompatibilitasnya dengan rilis target belum diketahui.
+4. Boot sistem dengan sesi baru terlebih dahulu, lalu verifikasi perangkat keras dan aplikasi yang Anda perlukan.
+5. Migrasikan file pribadi dan konfigurasi tertentu. Jika Session Manager dapat mengekspor sesi lama, impor arsipnya dan biarkan pemeriksaan kompatibilitas berjalan, alih-alih menyalin penyimpanan sesi yang sedang digunakan secara manual.
+6. Bangun ulang atau instal ulang modul kustom jika belum diketahui kompatibel dengan rilis tujuan.
 
-Simpan instalasi lama atau cadangannya hingga rilis baru selesai diuji.
-Jangan gabungkan modul dasar, file boot, file kernel, atau file initramfs dari rilis MiniOS yang berbeda untuk mencoba membuat proses upgrade sendiri.
+Pertahankan instalasi lama atau cadangannya sampai rilis baru selesai diuji.
+Jangan gabungkan modul dasar, file boot, file kernel, atau file initramfs dari rilis MiniOS yang berbeda untuk membuat peningkatan versi.
 
 <a id="modules-and-kernels-are-separate-maintenance-tasks"></a>
 ## Modul dan kernel merupakan tugas pemeliharaan terpisah

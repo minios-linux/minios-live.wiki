@@ -1,10 +1,10 @@
 <a id="updating-minios"></a>
 # Mise à jour de MiniOS
 
-MiniOS ne **dispose** pas d’une procédure de mise à niveau sur place prise en charge d’une version MiniOS à une autre. Le système live modulaire est composé de modules SquashFS en lecture seule et d’une couche de session inscriptible. Ainsi, la modification des paquets Debian sur le système en cours d’exécution ne remplace pas la version MiniOS elle-même.
+Pour une **installation classique (Native)**, utilisez APT pour mettre à jour les paquets installés. Vous n’avez pas besoin d’une nouvelle image ISO ni d’une nouvelle installation. Le reste de cette introduction s’applique aux **systèmes live modulaires**, y compris ceux installés sur un disque interne.
 
-::: warning Une nouvelle installation de la version MiniOS
-Il n’existe pas d’équivalent MiniOS de `dist-upgrade` qui transforme une copie installée ou persistante d’une version MiniOS en une autre version. Pour passer à une version MiniOS plus récente, il faut l’installer, puis migrer les données et les paramètres que vous souhaitez conserver.
+::: warning Passer un système live modulaire à une nouvelle version
+Vous ne pouvez pas mettre à niveau un système live modulaire vers une autre version MiniOS avec `dist-upgrade`. Installez la nouvelle version, puis migrez les fichiers et les paramètres que vous souhaitez conserver.
 :::
 
 <a id="apt-is-allowed"></a>
@@ -38,17 +38,19 @@ Le modèle de mise à niveau de version de MiniOS ne s’applique donc pas à ce
 <a id="moving-to-a-newer-minios-release"></a>
 ## Passer à une version plus récente de MiniOS
 
+Si vous passez de la version 5.1.1 ou d’une version comprise entre 6.0.0 et 6.0.4, suivez le [guide pas à pas pour passer à la version 6.0.5 de MiniOS](Migrating-to-MiniOS-6-0-5-fr).
+
 Considérez une version plus récente de MiniOS comme un système distinct :
 
 1. Téléchargez et [vérifiez](Verifying-Downloads-fr) la nouvelle image.
 2. Sauvegardez les fichiers importants, la configuration, les modules utilisateur et les sessions persistantes comme indiqué dans [Sauvegarde de MiniOS](Backing-Up-MiniOS-fr).
-3. Installez la nouvelle version à l’aide de la [méthode d’installation](Installation-Methods-fr) appropriée.
+3. Installez la nouvelle version à l’aide de la [méthode d’installation](Installation-Methods-fr).
 4. Démarrez-la d’abord avec une nouvelle session et vérifiez que le matériel et les applications dont vous avez besoin fonctionnent.
-5. Migrez les fichiers personnels et les éléments de configuration de votre choix. Si Session Manager permet d’exporter l’ancienne session, importez son archive et laissez les vérifications de compatibilité s’exécuter au lieu de copier manuellement une session en cours d’utilisation.
-6. Recréez ou réinstallez les modules personnalisés dont la compatibilité avec la version cible n’est pas confirmée.
+5. Migrez vos fichiers personnels et les éléments de configuration de votre choix. Si Session Manager permet d’exporter l’ancienne session, importez son archive et laissez les vérifications de compatibilité s’exécuter plutôt que de copier manuellement les données d’une session en cours.
+6. Reconstruisez ou réinstallez les modules personnalisés dont la compatibilité avec la version cible n’est pas garantie.
 
 Conservez l’ancienne installation ou sa sauvegarde jusqu’à ce que la nouvelle version ait été testée.
-Ne combinez pas des modules de base, des fichiers de démarrage, des fichiers du noyau ou des fichiers initramfs provenant de différentes versions de MiniOS pour tenter de créer une mise à niveau.
+Ne combinez pas des modules de base, des fichiers de démarrage, des fichiers de noyau ou des fichiers initramfs provenant de différentes versions de MiniOS pour tenter de créer une mise à niveau.
 
 <a id="modules-and-kernels-are-separate-maintenance-tasks"></a>
 ## La gestion des modules et des noyaux est distincte

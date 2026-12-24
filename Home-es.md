@@ -38,6 +38,7 @@ Distribución Linux ligera, portátil y modular basada en Debian.
 
 ## 🛡️ Mantenimiento y recuperación
   - **[Actualizar MiniOS](Updating-MiniOS-es)**
+  - **[Actualización a MiniOS 6.0.5](Migrating-to-MiniOS-6-0-5-es)**
   - **[Copia de seguridad de MiniOS](Backing-Up-MiniOS-es)**
   - **[Solución de problemas](Troubleshooting-es)**
   - **[Seguridad](Security-es)**

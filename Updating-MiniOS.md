@@ -1,9 +1,9 @@
 # Updating MiniOS
 
-MiniOS does **not** have a supported in-place upgrade procedure from one MiniOS release to another. The modular live system is assembled from read-only SquashFS modules plus a writable session layer, so changing Debian packages in the running system does not replace the MiniOS release itself.
+For a **classic (Native) installation**, use APT to update installed packages. You do not need a new ISO or a new installation. The rest of this introduction applies to **modular live systems**, including those installed on an internal disk.
 
-::: warning A newer MiniOS release is a new installation
-There is no MiniOS equivalent of `dist-upgrade` that turns an installed or persistent copy of one MiniOS release into another release. Moving to a newer MiniOS release means installing that release and then migrating the data and settings you want to keep.
+::: warning Moving a modular live system to a new release
+You cannot upgrade a modular live system to another MiniOS release with `dist-upgrade`. Install the new release and then migrate the files and settings you want to keep.
 :::
 
 ## APT is allowed
@@ -32,6 +32,8 @@ A native installation created by MiniOS Installer is a conventional Debian deskt
 The MiniOS release-upgrade model therefore does not apply to that converted system. The MiniOS visual identity and ordinary desktop software can remain, while ongoing maintenance follows the normal Debian model rather than the MiniOS module/session workflow.
 
 ## Moving to a newer MiniOS release
+
+If you are moving from 5.1.1 or 6.0.0–6.0.4, follow the [step-by-step guide to MiniOS 6.0.5](Migrating-to-MiniOS-6-0-5).
 
 Treat a newer MiniOS release as a separate system:
 
