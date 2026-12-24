@@ -1,60 +1,112 @@
 <a id="updating-minios"></a>
 # Memperbarui MiniOS
 
-Untuk instalasi **klasik (Native)**, gunakan APT untuk memperbarui paket yang terpasang. Anda tidak memerlukan ISO baru atau instalasi baru. Bagian selanjutnya dalam pengantar ini berlaku untuk **sistem live modular**, termasuk yang terpasang di disk internal.
+Cara memperbarui bergantung pada cara MiniOS diinstal. Kedua jenis dapat dijalankan dari drive USB atau disk internal.
 
-::: warning Memindahkan sistem live modular ke rilis baru
-Anda tidak dapat meng-upgrade sistem live modular ke rilis MiniOS lain menggunakan `dist-upgrade`. Instal rilis baru, lalu migrasikan file dan pengaturan yang ingin Anda pertahankan.
-:::
+- **Klasik (Native)**: sistem melakukan boot dari sistem file root biasa yang dapat ditulis. Perbarui paket dengan APT.
+- **Modular (Live)**: sistem melakukan boot dari `.sb`modul terkompresi. Anda dapat memperbarui paket dalam satu sesi atau menginstal image baru untuk mengubah rilis MiniOS.
 
-<a id="apt-is-allowed"></a>
-## APT boleh digunakan
+Jika Anda tidak yakin, jalankan `findmnt -no FSTYPE /`. Di MiniOS, `aufs` atau `overlay` biasanya menunjukkan sistem live. Sistem file root seperti `ext4` atau `btrfs` biasanya menunjukkan instalasi klasik. Sesi live yang disimpan dalam direktori juga dapat disebut `native` di Session Manager. Nama tersebut menjelaskan cara perubahan disimpan, bukan jenis instalasinya.
 
-MiniOS tidak memblokir atau melarang APT. Anda dapat menginstal dan memperbarui paket Debian jika diperlukan:
+<a id="classic-native-installation-update-with-apt"></a>
+## Instalasi Classic (Native): perbarui dengan APT
+
+**Anda tidak perlu mengunduh ISO baru, mengganti image, atau menginstal ulang sistem.** Instalasi Native melakukan boot dari sistem file root yang dapat ditulis dan tidak lagi menggunakan image MiniOS. Jalankan:
 
 ```bash
 sudo apt update
 sudo apt upgrade
 ```
 
-<a id="modular-live-minios"></a>
-### MiniOS live modular
+APT menginstal pembaruan yang tersedia untuk paket terinstal dari repositori yang diaktifkan. Tinjau perubahan yang diajukan sebelum mengonfirmasi. Jika image MiniOS yang lebih baru menyertakan aplikasi yang belum Anda miliki, instal aplikasi yang diinginkan secara terpisah. **Untuk pembaruan rutin pada instalasi Native, Anda dapat berhenti sampai di sini.**
 
-Dalam sesi MiniOS live, APT menulis file paket dan metadata paket ke lapisan yang dapat ditulis. Jika menggunakan persistensi, perubahan tersebut dapat tetap ada setelah reboot. Modul `.sb`hanya-baca di bawah lapisan tersebut tidak berubah; file yang diperbarui dalam sesi hanya menimpa file dari modul.
+<a id="live-update-packages-in-one-session"></a>
+## Live: perbarui paket dalam satu sesi
 
-Ini adalah pemeliharaan paket **di dalam sesi tersebut**, bukan pembaruan MiniOS.
-Proses ini juga menghabiskan ruang persistensi dan dapat membuat sesi sangat berbeda dari image yang dipublikasikan. Sesi baru tetap dimulai dengan kumpulan paket yang terdapat dalam modul MiniOS.
+Anda dapat menjalankan perintah APT yang sama dalam sesi live. File yang diperbarui akan menggantikan file di modul hanya-baca dan menggunakan ruang di lapisan yang dapat ditulis. Simpan sesi agar perubahan tetap tersimpan setelah reboot. Sesi baru tetap menggunakan paket dari modul asli.
 
-Jangan ubah sumber APT ke rilis Debian lain lalu jalankan `upgrade`, `full-upgrade`, atau `dist-upgrade` dengan harapan mendapatkan rilis MiniOS yang lebih baru.
-Tindakan itu menghasilkan keadaan sistem campuran; tindakan tersebut tidak mereplikasi kumpulan modul, file boot, pilihan firmware, paket MiniOS, atau pilihan lain dari rilis MiniOS yang dipublikasikan.
+<a id="live-move-to-a-new-minios-release"></a>
+## Live: beralih ke rilis MiniOS baru
 
-<a id="after-native-conversion"></a>
-### Setelah konversi native
+MiniOS tidak mendukung peningkatan instalasi modular secara langsung. Mengubah sumber APT dan menjalankan `dist-upgrade` tidak akan mengganti modul dan file boot. Jangan salin direktori `minios/` baru ke direktori lama. Cara paling aman untuk beralih ke rilis baru adalah menginstalnya di drive kedua, lalu mentransfer file Anda. Jangan hapus data apa pun di drive lama sebelum Anda menguji drive baru.
 
-Instalasi native yang dibuat dengan Penginstal MiniOS adalah desktop Debian konvensional, bukan sistem live modular MiniOS. Instalasi ini mempertahankan pengalaman desktop MiniOS yang familier, termasuk lingkungan desktop yang dipilih, identitas visual, dan aplikasi umum, sementara perangkat lunak live khusus MiniOS dihapus. Sistem yang dihasilkan memiliki sistem file root yang dapat ditulis: APT memperbarui paket seperti biasa, kernel dikelola melalui paket Debian, dan bootloader serta initramfs yang terinstal menggunakan alur kerja Debian konvensional.
+<a id="1-save-your-work-on-the-old-system"></a>
+### 1. Simpan pekerjaan Anda di sistem lama
 
-Karena itu, model upgrade rilis MiniOS tidak berlaku untuk sistem yang telah dikonversi tersebut. Identitas visual MiniOS dan perangkat lunak desktop umum dapat dipertahankan, sementara pemeliharaan selanjutnya mengikuti model Debian standar, bukan alur kerja modul/sesi MiniOS.
+Di sistem live modular, jalankan perintah berikut sebelum mematikan sistem untuk mencatat rilis, edisi, dan sesi saat ini:
 
-<a id="moving-to-a-newer-minios-release"></a>
-## Beralih ke rilis MiniOS yang lebih baru
+```bash
+cat /etc/minios-release
+sudo minios-session running
+sudo minios-session list
+```
 
-Jika Anda beralih dari versi 5.1.1 atau 6.0.0–6.0.4, ikuti [panduan langkah demi langkah untuk MiniOS 6.0.5](Migrating-to-MiniOS-6-0-5-id).
+1. Salin dokumen dan file tersembunyi penting, seperti profil browser dan kunci SSH, ke perangkat lain. Sertakan file yang disimpan di luar direktori home atau di partisi terpisah. Buka beberapa file dari cadangan untuk memeriksanya.
+2. Catat aplikasi yang Anda instal. Simpan modul kustom, resep build, serta perubahan apa pun pada `minios/config.conf` atau menu boot sebagai referensi.
+3. Jika Anda bekerja di RAM, simpan perubahan sebelum mematikan sistem. Untuk sesi SquashFS, gunakan **Simpan Sekarang**. Session Manager tidak dapat mengekspor sesi SquashFS. Untuk Persistence Plugin Ventoy, cadangkan image persistence terpisah beserta konfigurasi Ventoy secara terpisah.
 
-Perlakukan rilis MiniOS yang lebih baru sebagai sistem terpisah:
+::: warning Sebelum membuka container DynFileFS yang lebih lama
+Matikan sistem lama dan cadangkan **seluruh container yang terpisah**, termasuk semua bagiannya. Mount pertama yang dapat ditulis pada container format 400 atau 500 dapat mengonversinya langsung ke format 600. Tool versi lama tidak dapat membukanya kembali. Jika ukuran split berupa angka ganjil dalam MiB, konversi akan ditolak. Gunakan sistem lama untuk menyalin file Anda.
+:::
 
-1. Unduh dan [verifikasi](Verifying-Downloads-id) image baru.
-2. Cadangkan file penting, konfigurasi, modul pengguna, dan sesi persisten seperti yang dijelaskan di [Mencadangkan MiniOS](Backing-Up-MiniOS-id).
-3. Instal rilis baru menggunakan [metode instalasi](Installation-Methods-id) yang sesuai.
-4. Boot sistem dengan sesi baru terlebih dahulu, lalu verifikasi perangkat keras dan aplikasi yang Anda perlukan.
-5. Migrasikan file pribadi dan konfigurasi tertentu. Jika Session Manager dapat mengekspor sesi lama, impor arsipnya dan biarkan pemeriksaan kompatibilitas berjalan, alih-alih menyalin penyimpanan sesi yang sedang digunakan secara manual.
-6. Bangun ulang atau instal ulang modul kustom jika belum diketahui kompatibel dengan rilis tujuan.
+Jika ingin memigrasikan sesi, selesaikan ekspor yang dijelaskan di bawah ini **sebelum menggunakan kembali drive lama**. Jika Anda hanya memiliki satu drive USB, buat [cadangan seluruh perangkat](Backing-Up-MiniOS-id) dari sistem lain. Menulis ISO baru dapat menghapus seluruh drive, termasuk sesi dan file biasa.
 
-Pertahankan instalasi lama atau cadangannya sampai rilis baru selesai diuji.
-Jangan gabungkan modul dasar, file boot, file kernel, atau file initramfs dari rilis MiniOS yang berbeda untuk membuat peningkatan versi.
+<a id="2-install-and-test-the-new-release"></a>
+### 2. Instal dan uji rilis baru
 
-<a id="modules-and-kernels-are-separate-maintenance-tasks"></a>
-## Modul dan kernel merupakan tugas pemeliharaan terpisah
+1. Periksa [kompatibilitas perangkat keras](Hardware-Compatibility-id) dan pilih edisi serta arsitektur. Unduh ISO dan file `.iso.sha256` yang sesuai dari rilis [MiniOS](https://github.com/minios-linux/minios-live/releases). [Verifikasi unduhan](Verifying-Downloads-id) sebelum menulis image.
+2. Putuskan sambungan drive lama dan drive cadangan sebelum menulis ke drive baru. Periksa model dan kapasitas target. Pilih [metode instalasi](Installation-Methods-id). Untuk mempertahankan sesi bernomor dan `.sb` modul, pilih **Live** di [Penginstal MiniOS](MiniOS-Installer-id) dan gunakan penyimpanan yang dapat ditulisi.
+3. Boot dari drive baru dengan **Mulai tanpa menyimpan**. Jalankan `cat /etc/minios-release` dan periksa apakah versi dan edisinya sesuai dengan image yang dipilih. Uji tampilan, jaringan, suara, dan akses ke disk. Perubahan yang dibuat saat boot sementara ini akan hilang.
+4. Boot ulang dan pilih **Mulai sesi baru**. Buat file uji di direktori home, simpan sesi jika diperlukan, lalu boot ulang ke sesi yang sama. Pastikan file tersebut masih ada sebelum memulihkan data.
 
-Modul buatan pengguna `.sb` dapat diganti atau dibangun ulang secara terpisah jika memang diperlukan. Tindakan ini mengubah lapisan kustomisasi; bukan rilis MiniOS. Lihat [Mengelola modul](Managing-Modules-id).
+<a id="3-restore-your-files-and-applications"></a>
+### 3. Pulihkan file dan aplikasi Anda
 
-Kernel MiniOS juga dikelola sebagai satu set modul kernel, `vmlinuz`, dan initramfs yang terkoordinasi. Gunakan [Mengelola kernel](Managing-Kernels-id) untuk operasi tersebut. Memperbarui hanya paket `linux-image` dengan APT bukanlah alur kerja pengelolaan kernel MiniOS, dan mengubah kernel tidak memperbarui rilis MiniOS.
+Mulailah dengan file pribadi. Instal ulang aplikasi di sistem baru, tutup aplikasi tersebut, lalu pulihkan hanya setelan yang diperlukan. Misalnya, pulihkan profil browser alih-alih mengganti seluruh `~/.config`. Cara ini tetap berfungsi meskipun sesi lama tidak kompatibel.
+
+Terapkan kembali perubahan boot dan konfigurasi satu per satu pada file baru. Pastikan kernel, initramfs, dan modul dasar berasal dari rilis yang sama. Sebelum tidak lagi menggunakan drive lama, mulai ulang sistem hanya dengan drive baru yang terhubung. Buka dokumen Anda, periksa aplikasi, dan pastikan perubahan baru tetap tersimpan setelah sistem dimulai ulang.
+
+<a id="optional-recover-a-saved-session"></a>
+## Opsional: pulihkan sesi tersimpan
+
+Jika Anda perlu memulihkan lebih dari sekadar file satu per satu, coba cara ini pada **salinan**. Simpan sesi baru sebagai cadangan. Langkah-langkah ini memerlukan Session Manager dan sesi yang didukung serta tidak aktif.
+
+Di drive lama, pilih **Mulai tanpa menyimpan** (disebut **Mulai baru** pada rilis yang lebih lama). Periksa kembali nomor sesinya:
+
+```bash
+sudo minios-session list
+```
+
+Contoh berikut mengekspor sesi 3 ke drive terpisah yang dipasang di `/media/live/BACKUP`. Ganti dengan nomor dan titik pemasangan Anda sendiri.
+
+```bash
+sudo minios-session export 3 /media/live/BACKUP/session-3.tar.zst
+```
+
+Arsip berisi **file yang tidak dienkripsi**, meskipun sesi menggunakan LUKS. Lindungi cadangan tersebut. Secara default, proses impor membuat sesi yang tidak dienkripsi. Jika Anda memerlukan enkripsi, pilih LUKS secara eksplisit seperti yang dijelaskan di [Sesi dan persistensi](Sessions-and-Persistence-id).
+
+Boot dari drive baru, pasang cadangan, lalu coba impor biasa:
+
+```bash
+sudo minios-session import /media/live/BACKUP/session-3.tar.zst
+```
+
+Jika versi, edisi, atau sistem berkas union berbeda, impor biasa mungkin menolak arsip. Anda dapat kembali menggunakan metode pemulihan file di atas. Untuk mencoba arsip dalam sesi terpisah meskipun ada ketidakcocokan, gunakan:
+
+```bash
+sudo minios-session import /media/live/BACKUP/session-3.tar.zst --auto-convert
+```
+
+`--auto-convert` memilih mode penyimpanan yang sesuai. Tindakan ini **tidak** memutakhirkan perangkat lunak di sesi tersebut. Catat nomor sesi **baru** yang ditampilkan setelah proses berhasil. Boot ulang, buka **Pilih sesi yang disimpan** lalu pilih nomor tersebut. Jika muncul peringatan ketidakcocokan, Anda dapat kembali ke daftar atau mereset salinan yang diimpor:
+
+- **Reset, pertahankan data** menghapus aplikasi yang terpasang bersama sistem dan mereset pengaturan sistem biasa. Pilih opsi ini jika Anda tidak yakin pengaturan lama masih sesuai.
+- **Reset, pertahankan pengaturan** menghapus aplikasi yang terpasang bersama sistem, tetapi mempertahankan pengaturan sistem. Gunakan opsi ini hanya jika Anda yakin pengaturan tersebut masih sesuai.
+
+Kedua opsi mempertahankan `/home`, `/root`, akun, kata sandi, dan pengaturan pribadi. Proses reset memerlukan ruang untuk salinan kedua dari data yang dipertahankan. Jika pengaturan lama menimbulkan masalah, boot dari sesi baru dan pulihkan file secara selektif.
+
+<a id="updating-live-modules-and-the-kernel"></a>
+## Memperbarui modul live dan kernel
+
+Anda dapat mengganti modul kustom satu per satu tanpa mengubah rilis MiniOS. Buat ulang modul yang berisi catatan paket untuk sistem target. Jangan gabungkan file status lama `dpkg` dengan catatan per paket. Uji modul yang hanya berisi data satu per satu. Lihat [Mengelola modul](Managing-Modules-id).
+
+Untuk pembaruan kernel live, gunakan modul kernel, `vmlinuz` dan initramfs secara bersamaan. Menginstal paket `linux-image` dengan APT dalam sesi live tidak memperbarui kernel yang dijalankan oleh bootloader. Ikuti [Mengelola kernel](Managing-Kernels-id).

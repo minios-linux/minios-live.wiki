@@ -1,60 +1,112 @@
 <a id="updating-minios"></a>
 # Mise à jour de MiniOS
 
-Pour une **installation classique (Native)**, utilisez APT pour mettre à jour les paquets installés. Vous n’avez pas besoin d’une nouvelle image ISO ni d’une nouvelle installation. Le reste de cette introduction s’applique aux **systèmes live modulaires**, y compris ceux installés sur un disque interne.
+La procédure de mise à jour dépend de la manière dont MiniOS a été installé. Les deux types peuvent démarrer depuis une clé USB ou un disque interne.
 
-::: warning Passer un système live modulaire à une nouvelle version
-Vous ne pouvez pas mettre à niveau un système live modulaire vers une autre version MiniOS avec `dist-upgrade`. Installez la nouvelle version, puis migrez les fichiers et les paramètres que vous souhaitez conserver.
-:::
+- **Classique (natif)**: le système démarre depuis un système de fichiers racine standard accessible en écriture. Mettez les paquets à jour avec APT.
+- **Modulaire (live)**: le système démarre depuis des `.sb`modules compressés. Vous pouvez mettre les paquets à jour au cours d’une session ou installer une nouvelle image pour passer à la version MiniOS.
 
-<a id="apt-is-allowed"></a>
-## APT est autorisé
+En cas de doute, exécutez `findmnt -no FSTYPE /`. Sur MiniOS, `aufs` ou `overlay` indique généralement un système live. Un système de fichiers racine tel que `ext4` ou `btrfs` indique généralement une installation classique. Une session live stockée dans un répertoire peut également être appelée `native` dans Session Manager. Ce nom décrit la façon dont les modifications sont enregistrées, et non le type d’installation.
 
-MiniOS ne bloque pas APT et ne l’interdit pas. Vous pouvez installer et mettre à jour des paquets Debian lorsque cela est utile :
+<a id="classic-native-installation-update-with-apt"></a>
+## Installation classique (native) : mise à jour avec APT
+
+**Vous n’avez pas besoin de télécharger une nouvelle image ISO, de remplacer l’image ou de réinstaller le système.** Une installation native démarre à partir d’un système de fichiers racine accessible en écriture et n’utilise plus l’image MiniOS. Exécutez :
 
 ```bash
 sudo apt update
 sudo apt upgrade
 ```
 
-<a id="modular-live-minios"></a>
-### MiniOS live modulaire
+APT installe les mises à jour disponibles pour les paquets installés depuis les dépôts activés. Examinez les modifications proposées avant de confirmer. Si une image MiniOS plus récente inclut des applications que vous n’avez pas, installez séparément celles que vous souhaitez. **Pour les mises à jour courantes d’une installation native, vous pouvez vous arrêter ici.**
 
-Dans une session MiniOS live, APT écrit les fichiers des paquets et leurs métadonnées dans la couche inscriptible. Si la persistance est activée, ces modifications peuvent être conservées après un redémarrage. Les modules en lecture seule `.sb` situés sous cette couche ne sont pas modifiés ; les fichiers mis à jour dans la session remplacent simplement ceux des modules.
+<a id="live-update-packages-in-one-session"></a>
+## Live : mettez à jour les paquets dans une session
 
-Il s’agit de la maintenance des paquets **dans cette session**, et non d’une mise à jour de MiniOS.
-Cela consomme également de l’espace de persistance et peut faire diverger considérablement la session de l’image publiée. Une nouvelle session démarre toujours avec l’ensemble de paquets contenu dans les modules MiniOS.
+Vous pouvez exécuter les mêmes commandes APT dans une session Live. Les fichiers mis à jour remplacent ceux des modules en lecture seule et occupent de l’espace dans la couche inscriptible. Enregistrez la session pour conserver les modifications après le redémarrage. Une nouvelle session utilise toujours les paquets des modules d’origine.
 
-Ne modifiez pas les sources APT pour utiliser une autre version de Debian et n’exécutez pas `upgrade`, `full-upgrade` ni `dist-upgrade` dans l’espoir d’obtenir une version MiniOS plus récente.
-Cela crée un état système hybride ; cela ne reproduit ni l’ensemble de modules, ni les fichiers de démarrage, ni la sélection du firmware, ni les paquets MiniOS, ni les autres choix d’une version MiniOS publiée.
+<a id="live-move-to-a-new-minios-release"></a>
+## Live : passer à une nouvelle version de MiniOS
 
-<a id="after-native-conversion"></a>
-### Après la conversion en installation native
+MiniOS ne permet pas de mettre à niveau sur place une installation modulaire. Modifier les sources APT et exécuter `dist-upgrade` ne remplacera pas les modules ni les fichiers d’amorçage. Ne copiez pas un nouveau répertoire `minios/` par-dessus l’ancien. Le moyen le plus sûr de passer à une nouvelle version consiste à l’installer sur un second lecteur et à transférer vos fichiers. N’effacez aucune donnée sur l’ancien lecteur avant d’avoir testé le nouveau.
 
-Une installation native créée par le Programme d’installation MiniOS est un environnement de bureau Debian classique, et non le système live modulaire MiniOS. Elle conserve l’expérience de bureau familière MiniOS, notamment l’environnement de bureau sélectionné, l’identité visuelle et les applications courantes, tandis que les logiciels live spécifiques à MiniOS sont supprimés. Le système obtenu dispose d’un système de fichiers racine inscriptible : APT met à jour les paquets normalement, le noyau est géré au moyen des paquets Debian, et le chargeur d’amorçage ainsi que l’initramfs installés suivent le processus Debian classique.
+<a id="1-save-your-work-on-the-old-system"></a>
+### 1. Enregistrez votre travail sur l’ancien système
 
-Le modèle de mise à niveau de version de MiniOS ne s’applique donc pas à ce système converti. L’identité visuelle MiniOS et les logiciels de bureau courants peuvent être conservés, tandis que la maintenance suit le modèle Debian habituel plutôt que le processus de modules et de sessions de MiniOS.
+Sur un système modulaire en session live, exécutez ces commandes avant de l’arrêter afin d’enregistrer votre version, votre édition et la session en cours :
 
-<a id="moving-to-a-newer-minios-release"></a>
-## Passer à une version plus récente de MiniOS
+```bash
+cat /etc/minios-release
+sudo minios-session running
+sudo minios-session list
+```
 
-Si vous passez de la version 5.1.1 ou d’une version comprise entre 6.0.0 et 6.0.4, suivez le [guide pas à pas pour passer à la version 6.0.5 de MiniOS](Migrating-to-MiniOS-6-0-5-fr).
+1. Copiez vos documents et tous les fichiers cachés importants, tels que les profils de navigateur et les clés SSH, sur un autre appareil. Pensez également aux fichiers stockés en dehors de votre répertoire personnel ou sur des partitions distinctes. Ouvrez quelques fichiers de la sauvegarde pour vérifier qu’ils sont lisibles.
+2. Notez les applications que vous avez installées. Enregistrez vos modules personnalisés, leurs recettes de compilation et toutes les modifications apportées à `minios/config.conf` ou au menu de démarrage, pour pouvoir vous y référer.
+3. Si vous utilisez RAM, enregistrez vos modifications avant l’arrêt. Pour une session SquashFS, utilisez **Enregistrer maintenant**. Session Manager ne peut pas exporter les sessions SquashFS. Pour le Persistence Plugin Ventoy, sauvegardez séparément l’image de persistance détachée et sa configuration Ventoy.
 
-Considérez une version plus récente de MiniOS comme un système distinct :
+::: warning Avant d’ouvrir un ancien conteneur DynFileFS
+Arrêtez l’ancien système et sauvegardez l’**intégralité du conteneur détaché**, y compris toutes ses parties. Le premier montage en écriture d’un conteneur au format 400 ou 500 peut le convertir sur place au format 600. Les anciens outils ne pourront alors plus l’ouvrir. Si la taille des segments est un nombre impair de Mio, la conversion est refusée. Utilisez plutôt l’ancien système pour récupérer vos fichiers.
+:::
 
-1. Téléchargez et [vérifiez](Verifying-Downloads-fr) la nouvelle image.
-2. Sauvegardez les fichiers importants, la configuration, les modules utilisateur et les sessions persistantes comme indiqué dans [Sauvegarde de MiniOS](Backing-Up-MiniOS-fr).
-3. Installez la nouvelle version à l’aide de la [méthode d’installation](Installation-Methods-fr).
-4. Démarrez-la d’abord avec une nouvelle session et vérifiez que le matériel et les applications dont vous avez besoin fonctionnent.
-5. Migrez vos fichiers personnels et les éléments de configuration de votre choix. Si Session Manager permet d’exporter l’ancienne session, importez son archive et laissez les vérifications de compatibilité s’exécuter plutôt que de copier manuellement les données d’une session en cours.
-6. Reconstruisez ou réinstallez les modules personnalisés dont la compatibilité avec la version cible n’est pas garantie.
+Si vous souhaitez migrer une session, effectuez l’export décrit ci-dessous **avant de réutiliser l’ancien lecteur**. Si vous ne disposez que d’une seule clé USB, effectuez une [sauvegarde complète du périphérique](Backing-Up-MiniOS-fr) depuis un autre système. L’écriture de la nouvelle ISO peut effacer tout le lecteur, y compris les sessions et les fichiers ordinaires.
 
-Conservez l’ancienne installation ou sa sauvegarde jusqu’à ce que la nouvelle version ait été testée.
-Ne combinez pas des modules de base, des fichiers de démarrage, des fichiers de noyau ou des fichiers initramfs provenant de différentes versions de MiniOS pour tenter de créer une mise à niveau.
+<a id="2-install-and-test-the-new-release"></a>
+### 2. Installer et tester la nouvelle version
 
-<a id="modules-and-kernels-are-separate-maintenance-tasks"></a>
-## La gestion des modules et des noyaux est distincte
+1. Vérifiez la [compatibilité matérielle](Hardware-Compatibility-fr) et choisissez une édition et une architecture. Téléchargez l’image ISO et le fichier correspondant de la même `.iso.sha256` [MiniOS version](https://github.com/minios-linux/minios-live/releases). [Vérifiez le téléchargement](Verifying-Downloads-fr) avant d’écrire l’image.
+2. Déconnectez l’ancien lecteur et la sauvegarde avant d’écrire sur le nouveau lecteur. Vérifiez le modèle et la capacité du lecteur cible. Choisissez une [méthode d’installation](Installation-Methods-fr). Pour conserver les sessions numérotées et les`.sb` modules, choisissez **Live** dans [Programme d’installation MiniOS](MiniOS-Installer-fr) et utilisez un stockage inscriptible.
+3. Démarrez sur le nouveau lecteur avec **Démarrer sans enregistrer**. Lancez `cat /etc/minios-release` et vérifiez que la version et l’édition correspondent à l’image choisie. Testez l’affichage, le réseau, le son et l’accès à vos disques. Les modifications apportées lors de ce démarrage temporaire seront perdues.
+4. Redémarrez et choisissez **Démarrer une nouvelle session**. Créez un fichier de test dans votre répertoire personnel, enregistrez la session si nécessaire, puis redémarrez dans cette même session. Vérifiez que le fichier est toujours présent avant de restaurer vos données.
 
-Un module créé par l’utilisateur `.sb` peut être remplacé ou recréé indépendamment si cela est intentionnel. Cela modifie une couche de personnalisation, et non la version MiniOS. Voir [Gestion des modules](Managing-Modules-fr).
+<a id="3-restore-your-files-and-applications"></a>
+### 3. Restaurez vos fichiers et vos applications
 
-Le noyau MiniOS est également géré comme un ensemble coordonné comprenant le module du noyau, `vmlinuz` et initramfs. Utilisez [Gestion des noyaux](Managing-Kernels-fr) pour cette opération. La mise à jour d’un simple paquet `linux-image` avec APT ne correspond pas à la procédure de gestion du noyau MiniOS, et la modification du noyau ne met pas à jour la version MiniOS.
+Commencez par vos fichiers personnels. Réinstallez les applications sur le nouveau système, fermez-les et ne restaurez que les paramètres dont vous avez besoin. Par exemple, restaurez un profil de navigateur plutôt que de remplacer l’ensemble de `~/.config`. Cette méthode fonctionne même si l’ancienne session est incompatible.
+
+Réappliquez les modifications individuelles apportées au démarrage et à la configuration aux nouveaux fichiers. Conservez le noyau, l’initramfs et les modules de base de la même version. Avant de mettre l’ancien disque hors service, redémarrez avec uniquement le nouveau disque connecté. Ouvrez vos documents, vérifiez vos applications et confirmez que les nouvelles modifications sont conservées après un redémarrage.
+
+<a id="optional-recover-a-saved-session"></a>
+## Facultatif : récupérer une session enregistrée
+
+Si vous avez besoin de plus que de simples fichiers, essayez cette méthode sur une **copie**. Conservez la nouvelle session comme solution de secours. Cette procédure nécessite Session Manager et une session prise en charge inactive.
+
+Sur l’ancien lecteur, sélectionnez **Démarrer sans enregistrer** (appelé **Nouveau départ** dans les anciennes versions). Vérifiez à nouveau le numéro de session :
+
+```bash
+sudo minios-session list
+```
+
+L’exemple suivant exporte la session 3 vers un lecteur distinct monté sur `/media/live/BACKUP`. Remplacez ces valeurs par votre numéro de session et votre point de montage.
+
+```bash
+sudo minios-session export 3 /media/live/BACKUP/session-3.tar.zst
+```
+
+L’archive contient des **fichiers non chiffrés**, même si la session utilisait LUKS. Protégez la sauvegarde. Par défaut, l’import crée une session non chiffrée. Pour activer le chiffrement, sélectionnez explicitement LUKS, comme indiqué dans [Sessions et persistance](Sessions-and-Persistence-fr).
+
+Démarrez sur le nouveau lecteur, montez la sauvegarde et essayez un import classique :
+
+```bash
+sudo minios-session import /media/live/BACKUP/session-3.tar.zst
+```
+
+Si la version, l’édition ou le système de fichiers union diffère, l’import classique peut refuser l’archive. Vous pouvez revenir à la méthode de restauration des fichiers décrite plus haut. Pour essayer l’archive dans une session distincte malgré cette incompatibilité, utilisez :
+
+```bash
+sudo minios-session import /media/live/BACKUP/session-3.tar.zst --auto-convert
+```
+
+`--auto-convert` sélectionne un mode de stockage adapté. Il **ne** met pas à niveau le logiciel de la session. Notez le numéro de la **nouvelle** session affiché une fois l’opération réussie. Redémarrez, ouvrez **Choisir une session enregistrée** et sélectionnez ce numéro. Si un avertissement d’incompatibilité s’affiche, vous pouvez revenir à la liste ou réinitialiser la copie importée :
+
+- **Réinitialiser en conservant les données** supprime les applications installées par le système et réinitialise les paramètres système ordinaires. Choisissez cette option si vous ne savez pas si les anciens paramètres sont toujours adaptés.
+- **Réinitialiser en conservant les paramètres** supprime les applications installées par le système, mais conserve les paramètres système. N’utilisez cette option que si vous savez que ces paramètres sont toujours adaptés.
+
+Les deux options conservent `/home`, `/root`, les comptes, les mots de passe et les paramètres personnels. La réinitialisation nécessite assez d’espace pour créer une seconde copie des données conservées. Si les anciens paramètres posent problème, démarrez la nouvelle session et restaurez les fichiers dont vous avez besoin.
+
+<a id="updating-live-modules-and-the-kernel"></a>
+## Mise à jour des modules actifs et du noyau
+
+Vous pouvez remplacer des modules personnalisés individuellement sans modifier la version MiniOS. Reconstruisez les modules contenant des enregistrements de paquets pour le système cible. Ne mélangez pas un fichier d’état hérité`dpkg` avec des enregistrements par paquet. Testez les modules contenant uniquement des données un par un. Voir [Gestion des modules](Managing-Modules-fr).
+
+Pour mettre à jour le noyau actif, conservez ensemble le module du noyau, `vmlinuz` et l’initramfs. L’installation d’un paquet `linux-image` avec APT dans une session active ne met pas à jour le noyau démarré par le chargeur d’amorçage. Consultez [Gestion des noyaux](Managing-Kernels-fr).

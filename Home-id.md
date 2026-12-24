@@ -38,7 +38,6 @@ Distribusi Linux berbasis Debian yang ringan, portabel, dan modular.
 
 ## 🛡️ Pemeliharaan dan pemulihan
   - **[Memperbarui MiniOS](Updating-MiniOS-id)**
-  - **[Beralih ke MiniOS 6.0.5](Migrating-to-MiniOS-6-0-5-id)**
   - **[Mencadangkan MiniOS](Backing-Up-MiniOS-id)**
   - **[Pemecahan masalah](Troubleshooting-id)**
   - **[Keamanan](Security-id)**

@@ -38,7 +38,6 @@
 
 ## 🛡️ Обслуживание и восстановление
   - **[Обновление MiniOS](Updating-MiniOS-ru)**
-  - **[Переход на MiniOS 6.0.5](Migrating-to-MiniOS-6-0-5-ru)**
   - **[Резервное копирование MiniOS](Backing-Up-MiniOS-ru)**
   - **[Устранение неполадок](Troubleshooting-ru)**
   - **[Безопасность](Security-ru)**

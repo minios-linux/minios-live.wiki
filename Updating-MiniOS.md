@@ -1,54 +1,103 @@
 # Updating MiniOS
 
-For a **classic (Native) installation**, use APT to update installed packages. You do not need a new ISO or a new installation. The rest of this introduction applies to **modular live systems**, including those installed on an internal disk.
+How you update depends on how MiniOS was installed. Both types can run from a USB drive or an internal disk.
 
-::: warning Moving a modular live system to a new release
-You cannot upgrade a modular live system to another MiniOS release with `dist-upgrade`. Install the new release and then migrate the files and settings you want to keep.
-:::
+- **Classic (Native)**: the system boots from an ordinary writable root filesystem. Update packages with APT.
+- **Modular (Live)**: the system boots from compressed `.sb` modules. You can update packages within a session or install a new image to change the MiniOS release.
 
-## APT is allowed
+If you are unsure, run `findmnt -no FSTYPE /`. On MiniOS, `aufs` or `overlay` normally indicates a live system. A root filesystem such as `ext4` or `btrfs` normally indicates a classic installation. A live session stored in a directory may also be called `native` in Session Manager. That name describes how changes are saved, not the installation type.
 
-MiniOS does not block or forbid APT. You can install and update Debian packages when that is useful:
+## Classic (Native) installation: update with APT
+
+**You do not need to download a new ISO, replace the image or reinstall the system.** A Native installation boots from a writable root filesystem and no longer uses the MiniOS image. Run:
 
 ```bash
 sudo apt update
 sudo apt upgrade
 ```
 
-### Modular live MiniOS
+APT installs available updates for your installed packages from the enabled repositories. Review the proposed changes before confirming. If a newer MiniOS image includes applications you do not have, install the ones you want separately. **For routine updates on a Native installation, you can stop here.**
 
-In a live MiniOS session, APT writes package files and package metadata to the writable layer. With persistence, those changes can survive a reboot. The read-only `.sb` modules below that layer are not changed; updated files in the session simply override files from the modules.
+## Live: update packages in one session
 
-This is package maintenance **inside that session**, not an update of MiniOS.
-It also consumes persistence space and can make the session differ substantially from the published image. A fresh session still starts from the package set contained in the MiniOS modules.
+You can run the same APT commands in a live session. Updated files take precedence over the files in the read-only modules and consume space in the writable layer. Save the session to keep the changes after reboot. A fresh session still uses the packages in the original modules.
 
-Do not change APT sources to another Debian release and run `upgrade`, `full-upgrade`, or `dist-upgrade` expecting to obtain a newer MiniOS release.
-That creates a mixed system state; it does not reproduce the module set, boot files, firmware selection, MiniOS packages, or other choices of a published MiniOS release.
+## Live: move to a new MiniOS release
 
-### After native conversion
+MiniOS does not support upgrading a modular installation in place. Changing APT sources and running `dist-upgrade` will not replace the modules and boot files. Do not copy a new `minios/` directory over the old one. The safest way to move to a new release is to install it on a second drive and transfer your files. Do not erase any data on the old drive until you have tested the new one.
 
-A native installation created by MiniOS Installer is a conventional Debian desktop rather than the modular MiniOS live system. It keeps the familiar MiniOS desktop experience, including the selected desktop environment, visual identity, and ordinary applications, while the MiniOS-specific live software is removed. The resulting system has a writable root filesystem: APT updates packages normally, the kernel is managed through Debian packages, and the installed bootloader and initramfs use the conventional Debian workflow.
+### 1. Save your work on the old system
 
-The MiniOS release-upgrade model therefore does not apply to that converted system. The MiniOS visual identity and ordinary desktop software can remain, while ongoing maintenance follows the normal Debian model rather than the MiniOS module/session workflow.
+On a modular live system, run these commands before shutting down to record your release, edition and current session:
 
-## Moving to a newer MiniOS release
+```bash
+cat /etc/minios-release
+sudo minios-session running
+sudo minios-session list
+```
 
-If you are moving from 5.1.1 or 6.0.0–6.0.4, follow the [step-by-step guide to MiniOS 6.0.5](Migrating-to-MiniOS-6-0-5).
+1. Copy your documents and any important hidden files, such as browser profiles and SSH keys, to a different device. Include files stored outside your home directory or on separate partitions. Open a few files from the backup to check it.
+2. Note which applications you installed. Save your custom modules, their build recipes and any changes to `minios/config.conf` or the boot menu for reference.
+3. If you work in RAM, save changes before shutting down. For a SquashFS session, use **Save Now**. Session Manager cannot export SquashFS sessions. For the Ventoy Persistence Plugin, back up the detached persistence image and its Ventoy configuration separately.
 
-Treat a newer MiniOS release as a separate system:
+::: warning Before opening an older DynFileFS container
+Shut down the old system and back up the **entire detached container**, including all its parts. The first writable mount of a format 400 or 500 container can convert it to format 600 in place. Older tools cannot reopen it. If the split size is an odd number of MiB, conversion is refused. Use the old system to copy your files out instead.
+:::
 
-1. Download and [verify](Verifying-Downloads) the new image.
-2. Back up important files, configuration, user modules, and persistent sessions as described in [Backing up MiniOS](Backing-Up-MiniOS).
-3. Install the new release using the appropriate [installation method](Installation-Methods).
-4. Boot it with a fresh session first and verify the hardware and applications you need.
-5. Migrate personal files and selected configuration. Where Session Manager can export the old session, import its archive and let the compatibility checks run instead of copying a live session store by hand.
-6. Rebuild or reinstall custom modules when they are not known to be compatible with the target release.
+If you want to migrate a session, complete the export described below **before reusing the old drive**. If you have only one USB drive, make a [whole-device backup](Backing-Up-MiniOS) from another system. Writing the new ISO can erase the entire drive, including sessions and ordinary files.
 
-Keep the old installation or backup until the new release has been tested.
-Do not combine base modules, boot files, kernel files, or initramfs files from different MiniOS releases in an attempt to manufacture an upgrade.
+### 2. Install and test the new release
 
-## Modules and kernels are separate maintenance tasks
+1. Check [hardware compatibility](Hardware-Compatibility) and choose an edition and architecture. Download the ISO and matching `.iso.sha256` file from the same [MiniOS release](https://github.com/minios-linux/minios-live/releases). [Verify the download](Verifying-Downloads) before writing the image.
+2. Disconnect the old drive and the backup before writing the new drive. Check the target model and capacity. Choose an [installation method](Installation-Methods). To keep numbered sessions and `.sb` modules, choose **Live** in [MiniOS Installer](MiniOS-Installer) and use writable storage.
+3. Boot the new drive with **Start without saving**. Run `cat /etc/minios-release` and check that the version and edition match the image you chose. Test the display, network, sound and access to your disks. Changes made in this temporary boot will be lost.
+4. Reboot and choose **Start a new session**. Create a test file in your home directory, save the session if required, then reboot into that same session. Check that the file is still there before restoring your data.
 
-A user-created `.sb` module can be replaced or rebuilt independently when that is intentional. That changes a customization layer; it does not change the MiniOS release. See [Managing modules](Managing-Modules).
+### 3. Restore your files and applications
 
-The MiniOS kernel is also managed as a coordinated kernel module, `vmlinuz`, and initramfs set. Use [Managing kernels](Managing-Kernels) for that operation. Updating only a `linux-image` package with APT is not the MiniOS kernel-management workflow, and changing the kernel does not update the MiniOS release.
+Start with personal files. Reinstall applications on the new system, close them and restore only the settings you need. For example, restore a browser profile rather than replacing all of `~/.config`. This approach works even if the old session is incompatible.
+
+Reapply individual boot and configuration changes to the new files. Keep the kernel, initramfs and base modules from the same release. Before retiring the old drive, restart with only the new drive connected. Open your documents, check your applications and confirm that new changes survive a reboot.
+
+## Optional: recover a saved session
+
+If you need more than individual files, try this on a **copy**. Keep the fresh session as a fallback. These steps require Session Manager and a supported, inactive session.
+
+On the old drive, select **Start without saving** (called **Fresh start** in older releases). Check the session number again:
+
+```bash
+sudo minios-session list
+```
+
+The following example exports session 3 to a separate drive mounted at `/media/live/BACKUP`. Substitute your own number and mount point.
+
+```bash
+sudo minios-session export 3 /media/live/BACKUP/session-3.tar.zst
+```
+
+The archive contains **unencrypted files**, even if the session used LUKS. Protect the backup. Import creates an unencrypted session by default. If you need encryption, select LUKS explicitly as described in [Sessions and persistence](Sessions-and-Persistence).
+
+Boot the new drive, mount the backup and try a normal import:
+
+```bash
+sudo minios-session import /media/live/BACKUP/session-3.tar.zst
+```
+
+If the version, edition or union filesystem differs, normal import can refuse the archive. You can return to the file restore method above. To try the archive in a separate session despite the mismatch, use:
+
+```bash
+sudo minios-session import /media/live/BACKUP/session-3.tar.zst --auto-convert
+```
+
+`--auto-convert` selects a suitable storage mode. It does **not** upgrade the software in the session. Note the **new** session number printed on success. Reboot, open **Choose a saved session** and select that number. If you see an incompatibility warning, you can return to the list or reset the imported copy:
+
+- **Reset, keep data** removes system-installed applications and resets ordinary system settings. Choose this if you are unsure whether the old settings still apply.
+- **Reset, keep settings** removes system-installed applications but retains system settings. Use it only if you know those settings still apply.
+
+Both options keep `/home`, `/root`, accounts, passwords and personal settings. Reset needs room for a second copy of the retained data. If old settings cause problems, boot the fresh session and restore files selectively.
+
+## Updating live modules and the kernel
+
+You can replace individual custom modules without changing the MiniOS release. Rebuild modules that contain package records for the target system. Do not mix a legacy `dpkg` status file with per-package records. Test data-only modules one at a time. See [Managing modules](Managing-Modules).
+
+For a live kernel update, keep the kernel module, `vmlinuz` and initramfs together. Installing a `linux-image` package with APT in a live session does not update the kernel that the bootloader starts. Follow [Managing kernels](Managing-Kernels).

@@ -44,7 +44,6 @@
 
 **🛡️ Maintenance and recovery**
   - [Updating MiniOS](Updating-MiniOS)
-  - [Moving to MiniOS 6.0.5](Migrating-to-MiniOS-6-0-5)
   - [Backing up MiniOS](Backing-Up-MiniOS)
   - [Troubleshooting](Troubleshooting)
   - [Security](Security)
@@ -102,7 +101,6 @@
 
 **🛡️ Wartung und Wiederherstellung**
   - [MiniOS aktualisieren](Updating-MiniOS-de)
-  - [Wechsel zu MiniOS 6.0.5](Migrating-to-MiniOS-6-0-5-de)
   - [MiniOS sichern](Backing-Up-MiniOS-de)
   - [Fehlerbehebung](Troubleshooting-de)
   - [Sicherheit](Security-de)
@@ -160,7 +158,6 @@
 
 **🛡️ Mantenimiento y recuperación**
   - [Actualizar MiniOS](Updating-MiniOS-es)
-  - [Actualización a MiniOS 6.0.5](Migrating-to-MiniOS-6-0-5-es)
   - [Copia de seguridad de MiniOS](Backing-Up-MiniOS-es)
   - [Solución de problemas](Troubleshooting-es)
   - [Seguridad](Security-es)
@@ -218,7 +215,6 @@
 
 **🛡️ Maintenance et récupération**
   - [Mise à jour de MiniOS](Updating-MiniOS-fr)
-  - [Passage à MiniOS 6.0.5](Migrating-to-MiniOS-6-0-5-fr)
   - [Sauvegarder MiniOS](Backing-Up-MiniOS-fr)
   - [Dépannage](Troubleshooting-fr)
   - [Sécurité](Security-fr)
@@ -276,7 +272,6 @@
 
 **🛡️ Pemeliharaan dan pemulihan**
   - [Memperbarui MiniOS](Updating-MiniOS-id)
-  - [Beralih ke MiniOS 6.0.5](Migrating-to-MiniOS-6-0-5-id)
   - [Mencadangkan MiniOS](Backing-Up-MiniOS-id)
   - [Pemecahan masalah](Troubleshooting-id)
   - [Keamanan](Security-id)
@@ -334,7 +329,6 @@
 
 **🛡️ Manutenzione e ripristino**
   - [Aggiornamento di MiniOS](Updating-MiniOS-it)
-  - [Passaggio a MiniOS 6.0.5](Migrating-to-MiniOS-6-0-5-it)
   - [Backup di MiniOS](Backing-Up-MiniOS-it)
   - [Risoluzione dei problemi](Troubleshooting-it)
   - [Sicurezza](Security-it)
@@ -392,7 +386,6 @@
 
 **🛡️ Manutenção e recuperação**
   - [Atualizando o MiniOS](Updating-MiniOS-pt-BR)
-  - [Migrando para MiniOS 6.0.5](Migrating-to-MiniOS-6-0-5-pt-BR)
   - [Fazendo backup do MiniOS](Backing-Up-MiniOS-pt-BR)
   - [Solução de problemas](Troubleshooting-pt-BR)
   - [Segurança](Security-pt-BR)
@@ -450,7 +443,6 @@
 
 **🛡️ Обслуживание и восстановление**
   - [Обновление MiniOS](Updating-MiniOS-ru)
-  - [Переход на MiniOS 6.0.5](Migrating-to-MiniOS-6-0-5-ru)
   - [Резервное копирование MiniOS](Backing-Up-MiniOS-ru)
   - [Устранение неполадок](Troubleshooting-ru)
   - [Безопасность](Security-ru)
